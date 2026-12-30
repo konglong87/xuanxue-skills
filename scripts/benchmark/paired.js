@@ -8,7 +8,7 @@ const { buildSuite } = require('./suite');
 const { debuglog } = require('node:util');
 const debug = debuglog('xuanxue-bench');
 const ARMS = Object.freeze(['blind', 'assisted']);
-const USAGE = 'node scripts/benchmark/paired.js --model <label> [--timeout 60000] -- <executable> [args...]';
+const USAGE = 'node scripts/benchmark/paired.js [--hard] --model <label> [--timeout 60000] -- <executable> [args...]';
 
 // Only the public prompt enters this projection. Evidence controls get identical prompts.
 function contextFor({ task, system, input }) {
@@ -65,13 +65,15 @@ function compare(suite, { blind, assisted }) {
 }
 
 async function main(args) {
+  const hard = args[0] === '--hard';
+  if (hard) args = args.slice(1);
   const options = parseArgs(args);
   if (options?.jobs !== 1) {
     console.error(USAGE);
     if (args.length !== 1 || args[0] !== '--help') process.exitCode = 2;
     return;
   }
-  const suite = buildSuite();
+  const suite = buildSuite(hard);
   const submissions = await collectPair(suite.packet, options);
   if (process.exitCode) return;
   const report = compare(suite, submissions);

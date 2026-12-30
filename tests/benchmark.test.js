@@ -155,3 +155,31 @@ run('版本、模型名、重复或未知题号、错参数和非法 JSON 明确
     assert.match(result.stderr, /Xuanxue-Bench/);
   }
 });
+
+run('hard-v1 uses separate fixed reference pairs, keeps labels private and rejects v1 answer sheets', () => {
+  const hard = buildSuite(true);
+  const packet = JSON.parse(cli(['--hard', '--export']).stdout);
+  assert.equal(packet.version, 'xuanxue-bench/hard-v1');
+  assert.equal(packet.cases.length, 14);
+  assert.equal(JSON.parse(cli(['--hard']).stdout).passed, true);
+  assert(!/"(answer|facts|claims|changed|source|label|verdict)":/.test(JSON.stringify(packet.cases)));
+  assert.throws(() => score(hard, fixture()), /version/);
+  const submission = { model, version: packet.version, answers: hard.questions.map(q => clone(q.answer)) };
+  const report = score(hard, submission);
+  assert.equal(report.passed, true);
+  assert.equal(report.metrics.facts.total, 48);
+  assert.equal(report.metrics.verdicts.total, 10);
+  const { contextFor } = require('../scripts/benchmark/paired');
+  for (const pair of hard.pairs) {
+    const [x, y] = pair.questions.map(q => q.prompt.input);
+    assert.equal(Object.keys(x).filter(k => x[k] !== y[k]).length, 1);
+    for (const { prompt, answer } of pair.questions) {
+      const chart = contextFor(prompt).四柱;
+      for (const key of prompt.fields) assert.equal(chart[key].干支, answer.facts[key]);
+    }
+  }
+  submission.answers[1].facts.日 = submission.answers[0].facts.日;
+  const failed = cli(['--hard', '--score', '-'], JSON.stringify(submission));
+  assert.equal(failed.status, 1);
+  assert.equal(JSON.parse(failed.stdout).metrics.counterfactual.passed, 5);
+});

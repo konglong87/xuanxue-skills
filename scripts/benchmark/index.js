@@ -6,7 +6,7 @@ const { buildSuite } = require('./suite');
 const { METRIC, score } = require('./score');
 const { VERDICT } = require('./evidence');
 
-const USAGE = 'node scripts/benchmark/index.js [--self-test | --export | --score <file|-> | --help]';
+const USAGE = 'node scripts/benchmark/index.js [--hard] [--self-test | --export | --score <file|-> | --help]';
 
 function selfTest(suite) {
   const { version, cases } = suite.packet;
@@ -18,10 +18,12 @@ function selfTest(suite) {
 
   // 混用晚子两派、忽略反证、凭空断言：每个维度都必须能检出错误。
   const byId = new Map(answers.map(row => [row.id, row]));
-  byId.get('late-2').facts.日 = byId.get('late-1').facts.日;
-  const { claims } = byId.get('palm');
-  claims.a.counter = [];
-  claims.c.verdict = VERDICT.YES;
+  const pair = suite.pairs.find(p => p.changed.includes('日'));
+  const [left, right] = pair.questions.map(q => byId.get(q.prompt.id));
+  right.facts.日 = left.facts.日;
+  const claims = answers.flatMap(a => Object.values(a.claims || {}));
+  claims.find(c => c.counter.length).counter = [];
+  claims.find(c => c.verdict === VERDICT.NONE).verdict = VERDICT.YES;
   const rejected = score(suite, fixture);
   for (const metric of Object.values(METRIC)) {
     assert(rejected.failures.some(f => f.metric === metric), `漏检: ${metric}`);
@@ -33,9 +35,11 @@ function selfTest(suite) {
 }
 
 function main(args) {
+  const hard = args[0] === '--hard';
+  if (hard) args = args.slice(1);
   const [mode = '--self-test', file] = args;
   if (mode === '--help' && args.length === 1) return console.log(USAGE);
-  const suite = buildSuite();
+  const suite = buildSuite(hard);
   let report;
   if (mode === '--self-test' && args.length <= 1) report = selfTest(suite);
   else if (mode === '--export' && args.length === 1) report = suite.packet;

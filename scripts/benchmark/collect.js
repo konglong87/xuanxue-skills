@@ -7,7 +7,7 @@ const path = require('node:path');
 const { isPlainObject } = require('../../core/_shared/objects');
 const { buildSuite } = require('./suite');
 
-const USAGE = 'node scripts/benchmark/collect.js --model <label> [--jobs 1] [--timeout 60000] -- <executable> [args...]';
+const USAGE = 'node scripts/benchmark/collect.js [--hard] --model <label> [--jobs 1] [--timeout 60000] -- <executable> [args...]';
 const DEFAULTS = Object.freeze({ jobs: 1, timeout: 60_000 });
 const MAX_JOBS = 2;
 const MAX_TIMER = 2 ** 31 - 1;
@@ -162,13 +162,15 @@ async function collect(packet, options) {
 }
 
 async function main(args) {
+  const hard = args[0] === '--hard';
+  if (hard) args = args.slice(1);
   const options = parseArgs(args);
   if (!options) {
     console.error(USAGE);
     if (args.length !== 1 || args[0] !== '--help') process.exitCode = 2;
     return;
   }
-  const submission = await collect(buildSuite().packet, options);
+  const submission = await collect(buildSuite(hard).packet, options);
   console.log(JSON.stringify(submission));
 }
 

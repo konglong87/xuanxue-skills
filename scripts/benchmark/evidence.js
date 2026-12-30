@@ -68,4 +68,4 @@ function evidenceCases() {
   ];
 }
 
-module.exports = { VERDICT, evidenceCases };
+module.exports = { VERDICT, evidenceCases, dossier };

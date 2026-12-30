@@ -21,13 +21,13 @@ const instructions = {
   ].join(''),
 };
 
-function buildSuite() {
-  const pairs = chartPairs();
-  const evidence = evidenceCases();
+function buildSuite(hard = false) {
+  const { version, pairs, evidence } = hard ? require('./hard').hardCases()
+    : { version: VERSION, pairs: chartPairs(), evidence: evidenceCases() };
   const questions = [...pairs.flatMap(p => p.questions), ...evidence];
   const cases = questions.map(q => q.prompt);
   assert.equal(new Set(cases.map(c => c.id)).size, cases.length, '题号重复');
-  return deepFreeze({ pairs, evidence, questions, packet: { version: VERSION, instructions, cases } });
+  return deepFreeze({ pairs, evidence, questions, packet: { version, instructions, cases } });
 }
 
 module.exports = { buildSuite };
