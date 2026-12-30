@@ -72,19 +72,49 @@ test('optional CLI adapter fails closed on tool availability, tool use, missing 
   }
 });
 
-test('matrix runner validates adapter rows and preserves sequential model labels', async () => {
-  const { readConfig, runMatrix } = require('../scripts/benchmark/matrix');
-  expect(() => readConfig('/definitely/missing')).toThrow();
-  expect(() => readConfig(require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(), 'xs-matrix-')))).toThrow();
-  const suite = buildSuite();
-  const answer = JSON.stringify(suite.questions[0].answer);
-  const adapter = require('node:path').join(require('node:os').tmpdir(), `xs-matrix-adapter-${process.pid}.js`);
-  require('node:fs').writeFileSync(adapter, `process.stdin.resume();process.stdin.on('end',()=>process.stdout.write(${JSON.stringify(answer)}));`);
+const { readConfig, parseMatrix, runMatrix } = require('../scripts/benchmark/matrix');
+const { responseText } = require('../scripts/benchmark/ccr-adapter');
+
+test('matrix uses strict timeout bounds and unique flags', () => {
+  for (const args of [['--other'], ['--timeout','0'], ['--timeout','2147483648'], ['--config','b'], ['--timeout','1','--timeout','2']]) {
+    expect(() => parseMatrix(['--config','a', ...args])).toThrow();
+  }
+  expect(parseMatrix(['--hard','--config','a','--timeout','125'])).toMatchObject({ hard:true, file:'a', timeout:125 });
+});
+test('matrix resolves paths beside the config and rejects duplicate labels', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'xs-matrix-'));
+  const file = path.join(dir, 'config.json');
+  const row = { label:' test ', command:'./node', args:['./adapter.js','--flag'] };
   try {
-    const report = await runMatrix([{ label: 'fixture-a', command: process.execPath, args: [adapter] }], { hard: false, timeout: 5000 });
-    expect(report.results).toHaveLength(1);
-    expect(report.results[0].model).toBe('fixture-a');
-    expect(report.results[0].blind.submitted).toBe(1);
-    expect(report.results[0].assisted.submitted).toBe(1);
-  } finally { require('node:fs').rmSync(adapter, { force: true }); }
+    for (const invalid of [[],[null],[{...row, command:' '}],[row,{...row,label:'test'}]]) {
+      fs.writeFileSync(file, JSON.stringify(invalid));
+      expect(() => readConfig(file)).toThrow();
+    }
+    fs.writeFileSync(file, JSON.stringify([row]));
+    expect(readConfig(file)).toEqual([{label:'test',command:path.join(dir,'node'),args:[path.join(dir,'adapter.js'),'--flag']}]);
+  } finally { fs.rmSync(dir, { recursive:true, force:true }); }
+});
+test('matrix serializes adapters and labels small pilots separately', async () => {
+  const seen = [];
+  const report = await runMatrix([{label:'a'},{label:'b'}], {pilot:true, timeout:5000}, async (p, opts) => {
+    expect(opts.jobs).toBe(1);
+    expect(p.cases.map(q=>q.id)).toEqual(['b01-1','b01-2','r01']);
+    seen.push(opts.model);
+    await Promise.resolve();
+    seen.push('done');
+    const empty = { model:opts.model, version:p.version, answers:[] };
+    return { blind:empty, assisted:empty };
+  });
+  expect(report.version).toContain('pilot');
+  expect(seen).toEqual(['a','done','b','done']);
+  expect(report.results[1].facts.missing).toHaveLength(8);
+});
+test('CCR rejects mismatched routes, tools, partial or ambiguous replies', () => {
+  const text = {type:'text',text:'{}'};
+  const body = {model:'fixture',stop_reason:'end_turn',content:[text]};
+  expect(responseText(body,'fixture')).toBe('{}');
+  for (const patch of [{model:'other'},{stop_reason:'max_tokens'},{content:[text,text]},{content:[text,{type:'tool_use'}]}]) {
+    expect(responseText({...body,...patch},'fixture')).toBeNull();
+  }
 });

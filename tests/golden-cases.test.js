@@ -109,3 +109,25 @@ describe('内部规则回归 · 不代表外部事实或唯一判法', () => {
     if ('bridge' in row) expect(取用.通关.候选).toEqual([...row.bridge]);
   });
 });
+
+describe('民用钟和太阳钟边界 · 见 docs/GOLDEN-CASES.md', () => {
+  const { zones, solar } = require('./fixtures/time-boundaries.json');
+  const { birthTimeContext } = require('../core/calendar/time-context');
+  test.each(zones)('%s %s offset=%i 核对 UTC 瞬间或拒绝跳时', (timeZone, at, utcOffsetMinutes, utc) => {
+    const [date, time] = at.split('T');
+    const civil = parseCivilDateTime({ date, time });
+    const context = () => birthTimeContext(civil, { timeZone, utcOffsetMinutes }, false);
+    if (!utc) return expect(context).toThrow(/timeZone 与出生时间/);
+    const clock = context().termClock;
+    const wall = Date.UTC(clock.getFullYear(), clock.getMonth(), clock.getDate(), clock.getHours(), clock.getMinutes(), clock.getSeconds());
+    expect(wall - UTC8 * MINUTE_MS).toBe(Date.parse(utc));
+  });
+  test.each(solar)('%s 23:03 前后核对 JPL 均时差和换日方向', (date, seconds, today, tomorrow) => {
+    const chart = time => fourPillars({ datetime: parseCivilDateTime({ date, time }), longitude: 120,
+      options: { utcOffsetMinutes: UTC8, dayBoundary: '23:00', useTrueSolar: true } });
+    const before = chart('23:03:00');
+    expect(Math.abs(before.真太阳时信息.均时差 * 60 - seconds)).toBeLessThan(0.05);
+    expect(before).toMatchObject({ 日: today, 另一派: { 日: today, 是否不同: false } });
+    expect(chart('23:03:20')).toMatchObject({ 日: tomorrow, 另一派: { 日: today, 是否不同: true } });
+  });
+});

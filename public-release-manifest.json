@@ -509,8 +509,8 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "1473dc22a44ede7e5d75c0830cfe1c0a87931e8dd415512b60a65caa737456d8",
-      "bytes": 8469
+      "sha256": "bdf143dcde1f4f4472d87687549daccde0611ca23dae584da5150077791b1fcd",
+      "bytes": 9374
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -529,8 +529,8 @@
     },
     {
       "path": "docs/GOLDEN-CASES.md",
-      "sha256": "d0af32a784dccc367fb757a34492513aadc120ebc7a030592be610a6dcea3927",
-      "bytes": 7078
+      "sha256": "c776fc079255c25f28c2c2acb338f49754d9e797208b96cecbca762f731cff55",
+      "bytes": 8161
     },
     {
       "path": "docs/RELEASE-AUDIT.md",
@@ -688,6 +688,11 @@
       "bytes": 4363
     },
     {
+      "path": "scripts/benchmark/ccr-adapter.js",
+      "sha256": "a9a84d9157a1dbaacc6ad1a11f303fc0bcc323a276239ea18fd6d432cb1a69b1",
+      "bytes": 1697
+    },
+    {
       "path": "scripts/benchmark/charts.js",
       "sha256": "4ea5a1e2cd57a57bde87bd936e21f80f221f160b6e6836d0137af25aa6d82b42",
       "bytes": 3423
@@ -719,8 +724,8 @@
     },
     {
       "path": "scripts/benchmark/matrix.js",
-      "sha256": "a15d3ef8745bda519733814b28ac804a7059907aa1bf431c32788d15e5879cf4",
-      "bytes": 2285
+      "sha256": "16e1b16b0eff4fe59a56330d02434160a3a3eba6c74bd88e88ab38206aac8e1b",
+      "bytes": 3401
     },
     {
       "path": "scripts/benchmark/paired.js",
@@ -1279,8 +1284,8 @@
     },
     {
       "path": "tests/benchmark-paired.test.js",
-      "sha256": "e73db20bd97d551de8831020d103ea9cd1c3e6400cf2b238f0561c9e1b9d449f",
-      "bytes": 5058
+      "sha256": "1f907ac837927caaaf6f0e303f9a7ecd83d2f8427db8e9ab14155fe92143ff98",
+      "bytes": 6396
     },
     {
       "path": "tests/benchmark.test.js",
@@ -1353,9 +1358,14 @@
       "bytes": 5153
     },
     {
+      "path": "tests/fixtures/time-boundaries.json",
+      "sha256": "094595a0779f9a33a78071f9962e008a26af0cbfa53004628e63858cd6c21dea",
+      "bytes": 1890
+    },
+    {
       "path": "tests/golden-cases.test.js",
-      "sha256": "8607be4a14e1d1874924d17469aa5729cdb633c4f999228027870cfa5cb806df",
-      "bytes": 5195
+      "sha256": "72029361b333afb34f1c3e971bdeeb3bbabd1a6711c5aa327e10130d7d25fcf9",
+      "bytes": 6684
     },
     {
       "path": "tests/interpretation-boundaries.test.js",
