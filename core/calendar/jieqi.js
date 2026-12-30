@@ -25,11 +25,21 @@ function termsOfYear(year) {
     }).sort((a, b) => a.solar.toYmdHms().localeCompare(b.solar.toYmdHms()));
 }
 
+// A birth chart repeatedly asks for adjacent years. Cache only the public term
+// calendar, never a person's input. CivilDateTime is immutable; return fresh rows.
+const MAX_CIVIL_YEARS = 8;
+const civilYears = new Map();
 function civilJieList(year) {
-  return termsOfYear(year).filter(item => item.是节).map(({ 名, solar }) => {
-    const [date, time] = solar.toYmdHms().split(' ');
-    return { 名, 时刻: parseCivilDateTime({ date, time }) };
-  });
+  let rows = civilYears.get(year);
+  if (!rows) {
+    rows = termsOfYear(year).filter(item => item.是节).map(({ 名, solar }) => {
+      const [date, time] = solar.toYmdHms().split(' ');
+      return { 名, 时刻: parseCivilDateTime({ date, time }) };
+    });
+    if (civilYears.size >= MAX_CIVIL_YEARS) civilYears.delete(civilYears.keys().next().value);
+    civilYears.set(year, rows);
+  }
+  return rows.map(row => ({ ...row }));
 }
 
 // 兼容旧历表查询接口，仍以本地 Date 承载表上读数；排盘内部不使用该接口。

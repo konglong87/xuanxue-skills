@@ -89,8 +89,8 @@
     },
     {
       "path": "core/calendar/__tests__/jieqi.test.js",
-      "sha256": "ff5d1383e6bda9ecc52f1b7ea8a85721920aa4f157a28a6a712822a3183c5a2b",
-      "bytes": 1531
+      "sha256": "6a0b9ebd3380c046493b9f9469a93e72702439c77344d3c23c31a7cadf400e31",
+      "bytes": 2130
     },
     {
       "path": "core/calendar/__tests__/lunar.test.js",
@@ -144,8 +144,8 @@
     },
     {
       "path": "core/calendar/jieqi.js",
-      "sha256": "5f8a3156dbc056cd53dd8ae57aedab5e4626c93ac8de0bbf406e1367d0cf05b6",
-      "bytes": 2994
+      "sha256": "4d51e5cc038bff1a0f5f9710537d91f553e30dea7f3866d937f787de47172639",
+      "bytes": 3444
     },
     {
       "path": "core/calendar/lunar.js",
@@ -154,8 +154,8 @@
     },
     {
       "path": "core/calendar/pillars.js",
-      "sha256": "a77eb700527399a736288a8105dcd520c13b675dc302f68a0c8019b835559fad",
-      "bytes": 4781
+      "sha256": "3974f697dde6f822ab9d7304951946d9aaf561100f70b589d45ffa8abe665d16",
+      "bytes": 4903
     },
     {
       "path": "core/calendar/solar-equation.js",
@@ -526,6 +526,11 @@
       "path": "docs/CONTENT-POLICY.md",
       "sha256": "498d6bf6cb2e7c93ded2150b6ceb02b13f4934e826dd9341191d5e497373b1b4",
       "bytes": 2871
+    },
+    {
+      "path": "docs/GOLDEN-CASES.md",
+      "sha256": "d0af32a784dccc367fb757a34492513aadc120ebc7a030592be610a6dcea3927",
+      "bytes": 7078
     },
     {
       "path": "docs/RELEASE-AUDIT.md",
@@ -1258,6 +1263,11 @@
       "bytes": 2070
     },
     {
+      "path": "tests/fixtures/golden-cases.json",
+      "sha256": "9a6b5ff239e40eb9ee58dcc7d8b7d1b3e9acc4fb0b1023a59619ba5e79f3c111",
+      "bytes": 35800
+    },
+    {
       "path": "tests/fixtures/palm/README.md",
       "sha256": "daf308876bdf5b7238ffc107fc317c1938f295d2e0cef2b0f0502801d4da2157",
       "bytes": 5097
@@ -1266,6 +1276,11 @@
       "path": "tests/fixtures/skill-inputs.js",
       "sha256": "e2250eacd9459e9df5a508969946f31ac6eb299420720f0997937cf5c169ca63",
       "bytes": 5153
+    },
+    {
+      "path": "tests/golden-cases.test.js",
+      "sha256": "8607be4a14e1d1874924d17469aa5729cdb633c4f999228027870cfa5cb806df",
+      "bytes": 5195
     },
     {
       "path": "tests/interpretation-boundaries.test.js",

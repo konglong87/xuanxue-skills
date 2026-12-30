@@ -37,3 +37,18 @@ describe('二十四节气', () => {
     expect(next.相差天数).toBeGreaterThan(0);
   });
 });
+
+test('reused civil terms cannot be poisoned by caller edits or mutable local Date objects', () => {
+  const { civilJieList } = require('../jieqi');
+  const rows = civilJieList(2024);
+  const initial = JSON.stringify(rows);
+  const legacy = jieqiTable(2024);
+  expect(Object.isFrozen(rows[0].时刻)).toBe(true);
+  rows[0].名 = '改写';
+  rows[0].时刻 = null;
+  rows.pop();
+  legacy[0].时刻.setFullYear(2000);
+  expect(JSON.stringify(civilJieList(2024))).toBe(initial);
+  expect(jieqiTable(2024)[0].时刻.getFullYear()).toBe(2024);
+  expect(() => civilJieList('2024')).toThrow('整数');
+});

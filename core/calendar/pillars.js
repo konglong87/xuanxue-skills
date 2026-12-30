@@ -87,7 +87,9 @@ function pillarsForTime({ termClock, referenceTime, solar }, dayBoundary = DAY_B
   const yearMonth = yearMonthPillars(termClock);
   const selected = calculateSchool({ referenceTime, dayBoundary, yearMonth });
   const otherBoundary = dayBoundary === '23:00' ? '00:00' : '23:00';
-  const other = calculateSchool({ referenceTime, dayBoundary: otherBoundary, yearMonth });
+  // Both conventions reference the same civil day until the late Zi hour.
+  const other = referenceTime.getHours() < 23 ? selected
+    : calculateSchool({ referenceTime, dayBoundary: otherBoundary, yearMonth });
 
   return {
     ...selected,
