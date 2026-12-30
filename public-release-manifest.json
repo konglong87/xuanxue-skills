@@ -633,6 +633,16 @@
       "bytes": 4716
     },
     {
+      "path": "skills/_shared/chart-cli.js",
+      "sha256": "11e00510e5b17c93579a1083ad69d2361c46fd67cb19e52ef204827470fbe4c9",
+      "bytes": 576
+    },
+    {
+      "path": "skills/_shared/chart-files.js",
+      "sha256": "18e3da9a5ef4c3ff318f7df8646d5cbf1f7fda5ce7b8d16dd40d90cfbde0aaf3",
+      "bytes": 1453
+    },
+    {
       "path": "skills/_shared/json-cli.js",
       "sha256": "2a23dc0e8c040a9a07f175666bc9756d4f72df04fcc32228b88d39bb74e65bdf",
       "bytes": 755
@@ -694,8 +704,8 @@
     },
     {
       "path": "skills/bazi/lib/visuals/index.js",
-      "sha256": "d844f1bf993a7720e4624924ce48a6c6f20889f71d1046601634107bf0d78f13",
-      "bytes": 1383
+      "sha256": "36d13e931875a4450621719d646bf75686c753fb6666f00d2917253238096c1f",
+      "bytes": 620
     },
     {
       "path": "skills/bazi/lib/visuals/model.js",
@@ -734,8 +744,8 @@
     },
     {
       "path": "skills/bazi/scripts/calculate.js",
-      "sha256": "85d3f69599086a0ed6b046a4b51ef33ff3f95fce198231c213b59a06cd9e86d5",
-      "bytes": 741
+      "sha256": "f03c4f0333cf6a68842e3f47e606e5c47f7a3dd343fd22107ed0aae15dec07a1",
+      "bytes": 365
     },
     {
       "path": "skills/bazi/templates/report.md",
@@ -891,6 +901,11 @@
       "path": "tests/calendar-comparison.test.js",
       "sha256": "be5c1646add72cd844e7142e50e32581063b0c3ca65b18d1a57fa579ad672014",
       "bytes": 4368
+    },
+    {
+      "path": "tests/chart-files.test.js",
+      "sha256": "5d9daffa133cdf75a3c83cd68c79bf88c186cec8f66d788a2c23ed257e5eae55",
+      "bytes": 1326
     },
     {
       "path": "tests/contracts/bazi.test.js",
