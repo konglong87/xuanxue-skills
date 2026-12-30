@@ -11,7 +11,7 @@ description: Use when the user supplies or wants to supply a 出生日期 and �
 
 ## 执行流程
 
-1. 把用户资料整理为 JSON：`birthDate`、`birthTime`、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`。`targetYear`（目标年份）可选，未提供时脚本按调用时当前干支年（立春为界）注入并在结果中披露。出生时间必须保留出生地当时的民用墙钟语义。
+1. 把用户资料整理为 JSON：`birthDate`、`birthTime`、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`。`targetYear`（目标年份）可选，未提供时脚本按调用时当前干支年（立春为界）注入并在结果中披露。出生时间必须保留出生地当时的民用墙钟语义。只传已声明字段；可选 `latitude`、`options`（只接受 `dayBoundary`、`useTrueSolar`）和 `timeZone`（IANA 名称，如 `Asia/Shanghai`）。时区名仅校验当日偏移或标准经线，不能替代它们；夏令时回拨时须明确实际偏移。交节与起运差统一按 UTC+8 比较，真太阳时只影响日、时。
 2. 默认先形成简短结构化研究计划，再把计划和资料一起送入脚本。计划只允许选择 `dayBoundary` 和 `useTrueSolar`；换日对照、起运对照和一致性校验是研究内核固定开启的门禁，模型不能关闭。不要输出长篇内部推理，也不要自定义公式：
 
 ```json
@@ -33,7 +33,7 @@ printf '%s\n' '{"birthDate":"1955-02-24","birthTime":"19:15","longitude":-122.41
 printf '%s\n' '{"birthDate":"1955-02-24","birthTime":"19:15","longitude":-122.4194,"utcOffsetMinutes":-480,"gender":"male"}' | node "${CLAUDE_PLUGIN_ROOT}/skills/bazi/scripts/calculate.js"
 ```
 
-4. 若返回 `needs_input`，按 `questions` 一次性追问全部缺失信息并停止判读。信息不足时询问，不得猜测经度、历史时区或性别。
+4. 若返回 `needs_input`，按 `questions` 一次性追问全部缺失信息并停止判读。补齐时沿用返回的 `input.options`，不要丢失换日与真太阳时口径。信息不足时询问，不得猜测经度、历史时区或性别。
 5. 若返回 `ready`，先检查 `research.一致性校验.status` 是否为 `passed`，再读取 [methodology.md](methodology.md)，严格使用 `calculation`、`alternateCalculation`、`research` 与 `analysisContext`；按 [templates/report.md](templates/report.md) 输出。输出前逐项核对报告四柱与 `calculation.四柱结果.{年,月,日,时}` 完全一致。
 6. `alternateCalculation` 不为 `null` 时，说明日柱存在换日分歧；脚本已经用不同 `dayBoundary` 调用 core 复算另一派完整命盘。两派必须分别分析，禁止模型从主派心算或改写另一派十神、大运和流年。
 7. 每个判断都写出“算出 -> 依据 -> 可供判读”，并引用 `research.证据包` 中对应的证据来源；没有证据时写“不足以判断”。换日、起运、旺衰、格局、喜用神的流派分歧全部呈现。

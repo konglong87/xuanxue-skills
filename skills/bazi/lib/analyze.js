@@ -1,3 +1,4 @@
+const { validateBaziInput } = require('../../../core/calendar/bazi-input');
 const { baziChart, ganzhiYearOf } = require('../../../core/calendar');
 const { DISCLAIMER_BASE, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
 const { deepFreeze, isPlainObject } = require('../../_shared/lib/objects');
@@ -176,22 +177,20 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
   if (!isPlainObject(input)) {
     throw new Error('input 必须是非数组的普通对象');
   }
+  const { researchPlan: requestedResearchPlan, ...sourceInput } = input;
+  validateBaziInput(sourceInput);
+  const researchPlan = normalizeResearchPlan(requestedResearchPlan, sourceInput.options);
+  const options = { dayBoundary: researchPlan.dayBoundary, useTrueSolar: researchPlan.useTrueSolar };
   const missing = missingFields(input);
   if (missing.length > 0) {
-    return { status: 'needs_input', missing, questions: questionsFor(missing) };
+    return { status: 'needs_input', input: { ...sourceInput, options }, missing, questions: questionsFor(missing) };
   }
 
-  const { researchPlan: requestedResearchPlan, ...sourceInput } = input;
-  const researchPlan = normalizeResearchPlan(requestedResearchPlan, sourceInput.options);
   const targetYearInjected = isMissing(input.targetYear);
   const effectiveInput = {
     ...sourceInput,
     targetYear: targetYearInjected ? (currentYear ?? ganzhiYearOf(now)) : input.targetYear,
-    options: {
-      ...(sourceInput.options || {}),
-      dayBoundary: researchPlan.dayBoundary,
-      useTrueSolar: researchPlan.useTrueSolar,
-    },
+    options,
   };
   const calculation = baziChart(effectiveInput);
   const alternateCalculation = calculation.四柱结果.另一派.是否不同

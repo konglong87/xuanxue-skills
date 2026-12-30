@@ -378,8 +378,8 @@ describe('八字计算脚本协议', () => {
     }));
   });
 
-  test('上限内的 UTF-8 中文 JSON 输入正常处理', () => {
-    const input = JSON.stringify({ ...COMPLETE_INPUT, padding: '中'.repeat(20_000) });
+  test('上限内的合法 JSON 输入正常处理', () => {
+    const input = JSON.stringify(COMPLETE_INPUT).padEnd(64 * 1024, ' ');
     expect(Buffer.byteLength(input, 'utf8')).toBeLessThanOrEqual(64 * 1024);
 
     const run = spawnSync(process.execPath, [script], { input, encoding: 'utf8' });

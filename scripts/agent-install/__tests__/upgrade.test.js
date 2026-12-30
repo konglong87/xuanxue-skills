@@ -13,7 +13,7 @@ const { createLegacyInstallation } = require('./fixtures/legacy-install');
 
 const SOURCE_ROOT = path.resolve(__dirname, '../../..');
 const LEGACY_VERSION = '0.2.1';
-const FIX_VERSION = '0.3.1';
+const FIX_VERSION = require('../../../package.json').version;
 const NEW_SKILL = 'ziwei';
 const fixtures = [];
 
@@ -152,15 +152,15 @@ describe('real isolated five-to-six skill migration', () => {
     const options = fixture();
     const old = legacyInstall(options);
     const before = fs.readFileSync(manifestPath(options), 'utf8');
-    expect(() => installSkills({ ...options, version: '0.3.2' })).toThrow(/version 不受支持/);
+    expect(() => installSkills({ ...options, version: '0.3.3' })).toThrow(/version 不受支持/);
     expect(fs.readFileSync(manifestPath(options), 'utf8')).toBe(before);
     assertLiveLinks(old.links);
     expect(verifyInstallation(options).linkCount).toBe(5);
   });
 
-  test('0.3.0 upgrades into a new 0.3.1 runtime instead of short-circuiting', () => {
+  test.each(['0.3.0', '0.3.1'])('%s upgrades into a new patched runtime instead of short-circuiting', version => {
     const options = fixture();
-    const old = installSkills({ ...options, version: '0.3.0' });
+    const old = installSkills({ ...options, version });
     fs.writeFileSync(path.join(old.runtimeRoot, 'skills', NEW_SKILL, 'scripts', 'calculate.js'),
       'process.stdout.write(JSON.stringify({status: "ready"}));');
     expect(() => verifyInstallation(options)).toThrow(/紫微命身\/五行局探针不匹配/);

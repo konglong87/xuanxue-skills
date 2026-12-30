@@ -3,9 +3,9 @@ const { TIANGAN, DIZHI } = require('../ganzhi/constants');
 const { addDateTimeDays, wallClockKey } = require('./civil-time');
 const { civilJieList } = require('./jieqi');
 const { birthTimeContext } = require('./time-context');
+const { DAY_BOUNDARIES, PILLAR_OPTIONS, validateOptions } = require('./bazi-input');
 
 const SHICHEN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
-const DAY_BOUNDARIES = ['23:00', '00:00'];
 // 十二「节」各自开启的月支。「气」不参与月柱分界。
 const JIE_MONTH_BRANCH = {
   立春: '寅', 惊蛰: '卯', 清明: '辰', 立夏: '巳', 芒种: '午', 小暑: '未',
@@ -75,6 +75,7 @@ function calculateSchool({ referenceTime, dayBoundary, yearMonth }) {
 }
 
 function fourPillars({ datetime, longitude, options = {} } = {}) {
+  validateOptions(options, PILLAR_OPTIONS);
   const time = birthTimeContext(datetime, { ...options, longitude }, options.useTrueSolar !== false);
   return pillarsForTime(time, options.dayBoundary);
 }

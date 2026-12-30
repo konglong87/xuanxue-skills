@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.3.1",
+  "projectVersion": "0.3.2",
   "currentSkills": [
     "bazi",
     "palm",
@@ -63,6 +63,18 @@
         "https://developers.openai.com/codex/skills"
       ],
       "evidence": [
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2026-12-30",
+          "detail": "在隔离项目中实际从 ad30603 升级至 0.3.2。Codex CLI 0.180.0-alpha.5.1 app-server 的 skills/list 强制刷新发现六个 repo 技能，均已启用，未报告项目错误。"
+        },
+        {
+          "type": "runtime",
+          "status": "blocked",
+          "checkedAt": "2026-12-30",
+          "detail": "按宿主返回路径直接执行八字和紫微脚本均 ready，立春年界同为甲辰；codex exec 因未登录未进入模型调用。脚本执行不替代模型自动调用和报告验收。"
+        },
         {
           "type": "install",
           "status": "passed",

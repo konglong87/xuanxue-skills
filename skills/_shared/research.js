@@ -5,7 +5,7 @@ const { TIANGAN, DIZHI } = require('../../core/ganzhi/constants');
 
 const RESEARCH_MODE = 'research';
 const RESEARCH_PLAN_VERSION = 1;
-const DAY_BOUNDARIES = Object.freeze(['23:00', '00:00']);
+const { DAY_BOUNDARIES, DEFAULT_OPTIONS, validateOptions } = require('../../core/calendar/bazi-input');
 const MANDATORY_RESEARCH_CHECKS = deepFreeze({
   compareDayBoundaries: true,
   compareLuckMethods: true,
@@ -21,8 +21,7 @@ const ALLOWED_PLAN_FIELDS = Object.freeze([
 const DEFAULT_RESEARCH_PLAN = deepFreeze({
   mode: RESEARCH_MODE,
   version: RESEARCH_PLAN_VERSION,
-  dayBoundary: '23:00',
-  useTrueSolar: true,
+  ...DEFAULT_OPTIONS,
   ...MANDATORY_RESEARCH_CHECKS,
 });
 
@@ -65,9 +64,7 @@ function validatePlanObject(plan) {
 }
 
 function normalizeResearchPlan(requestedPlan, inputOptions = {}) {
-  if (!isPlainObject(inputOptions)) {
-    throw new TypeError('options 必须是普通对象');
-  }
+  validateOptions(inputOptions);
   if (requestedPlan !== undefined) validatePlanObject(requestedPlan);
 
   const source = requestedPlan || {};

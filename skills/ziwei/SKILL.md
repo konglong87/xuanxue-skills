@@ -5,6 +5,8 @@ description: Use when the user explicitly asks for 紫微斗数、紫微命盘�
 
 # 紫微斗数命盘
 
+可选 `timeZone`（IANA 名称，如 `Asia/Shanghai`）仅用于核对出生时刻的实际 UTC 偏移或标准经线，不能替代它们。历史夏令时跳时或偏移冲突时，先核实原始记录再排盘。
+
 ## 核心原则
 
 必须调用 `scripts/calculate.js`。历法转换和安星由 `core/ziwei` 执行；模型不得心算、修改星曜或把符号当作现实事实。结构校验通过不代表术数具有科学预测能力。

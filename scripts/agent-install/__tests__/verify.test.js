@@ -16,7 +16,7 @@ let script;
 beforeEach(() => {
   base = fs.mkdtempSync(path.join(os.tmpdir(), 'xuanxue probe '));
   options = {
-    target: 'codex', scope: 'user', version: '0.3.1', sourceRoot: SOURCE_ROOT,
+    target: 'codex', scope: 'user', version: require('../../../package.json').version, sourceRoot: SOURCE_ROOT,
     homeDir: path.join(base, 'home'), projectDir: path.join(base, 'project'),
   };
   const installed = installSkills(options);
