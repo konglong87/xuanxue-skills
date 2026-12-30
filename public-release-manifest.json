@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.2",
+  "version": "0.5.0",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "a806dd1d52bacf234dbed322083b105a9cfe489eace78a625ec0c2985e799457",
+      "sha256": "4f5fc2ddcd6ee2bd759349cd705fd54a69bb97215cbec7efd2610d16f9deafa3",
       "bytes": 777
     },
     {
@@ -24,17 +24,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "5136189da2c882e0c7622db6e4fcd3cce19032d367ea99435b4ddf132ad25014",
-      "bytes": 11883
+      "sha256": "1bf2700386f4bde72bc1e13d2f0a2339f7c22db2dc381a5a9e22cce058a1b1bd",
+      "bytes": 12347
     },
     {
       "path": "README_EN.md",
-      "sha256": "c9d3d96be806b56acd9168f6394c7cc259f1aed818b276ef5c6f4b188e3ccc8b",
-      "bytes": 11782
+      "sha256": "595088d1059ed70dd9c01e683f7f5eb59ecf5ce2be38c13af132108f487685b1",
+      "bytes": 12072
     },
     {
       "path": "VERSION",
-      "sha256": "e2f7bb608ebc9e24092ffcb796ad0aa83f0015afe23635f017df52273150f00d",
+      "sha256": "a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8",
       "bytes": 6
     },
     {
@@ -539,8 +539,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "e7e9661fcf09f2c5e342205a45981e9ee606b08956bf3ae3c2385ebc3e366296",
-      "bytes": 33269
+      "sha256": "976b45f65d9b8195a854dfaa888879e860b5cdfcadb2a2d593e839e68d4bbd69",
+      "bytes": 33538
     },
     {
       "path": "docs/SKILL-CONTRACTS.md",
@@ -549,7 +549,7 @@
     },
     {
       "path": "docs/SKILL-TAXONOMY.md",
-      "sha256": "cbbc33c7edf9ecfbff156299110ba82b525b4d0a0d28eafb41828d0798e11571",
+      "sha256": "995b6e7a91524d136e265ab880884302d82d702838b15ef784cd3fef6dad5426",
       "bytes": 10611
     },
     {
@@ -579,7 +579,7 @@
     },
     {
       "path": "docs/agent-compatibility.json",
-      "sha256": "05cb5ba5b37e1ffe5739bfc2de41f55e1e29df2f24969ee630a85909cff2a5cf",
+      "sha256": "179904909c91679d9819742b4ff41a2decfc7993fd7abffd3c131f466b65c2eb",
       "bytes": 8198
     },
     {
@@ -594,17 +594,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "1c0951291ccf0cbb8f97888f21bfb285bd3e585595cf9a5558da190bc4993db3",
+      "sha256": "149a6cf8899ef759617959962a71b1cdf30d16162f0a827569d46780f3d7442f",
       "bytes": 161627
     },
     {
       "path": "package.json",
-      "sha256": "d718fffbfb66d2e9e1a143822e714bf0982ed319a29c2a3b623fd907aa535b58",
+      "sha256": "0d291a47bd0e7e283ab37125631e328b959bf5c3dc86ccb1726235def6670b1d",
       "bytes": 1508
     },
     {
       "path": "plugin.json",
-      "sha256": "f95366db32e704c9ceed13d8ff23964d8205b94a7b83290163b5388224bf6091",
+      "sha256": "43f13a8349712c6f6f4b4e95e8afc254d07385742bb9d8dc6d0ade07dedb8a9a",
       "bytes": 1171
     },
     {
@@ -629,8 +629,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/manifest.test.js",
-      "sha256": "06cd3c96f2c9ab0957e8a15c5e4cb1ad795bb3a0decf84999bcbfd144d533a36",
-      "bytes": 3684
+      "sha256": "23e83303272554127bde523fc5b0e825dd56ed51e80bee9fab5138a37a52ffb8",
+      "bytes": 3693
     },
     {
       "path": "scripts/agent-install/__tests__/paths.test.js",
@@ -639,8 +639,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/upgrade.test.js",
-      "sha256": "1ccdde56cbd327f0675b39c9721e9ce9a75896b7b09c891256928540c2037237",
-      "bytes": 11793
+      "sha256": "a42bcbd7acbf9248e0b908e5798d14e8be56d1cf2b8664075a47aba7541a88b4",
+      "bytes": 11802
     },
     {
       "path": "scripts/agent-install/__tests__/verify.test.js",
@@ -654,8 +654,8 @@
     },
     {
       "path": "scripts/agent-install/constants.js",
-      "sha256": "3d729be5c513d0031830a08d502857c3d42507d89357c74ca14060a22ab52273",
-      "bytes": 2995
+      "sha256": "7d0a08da7c8f4ef345f8600fb7919b2c92fadaa930ba07c659d1810e62824dcf",
+      "bytes": 3028
     },
     {
       "path": "scripts/agent-install/install.js",
