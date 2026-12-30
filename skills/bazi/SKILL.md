@@ -42,6 +42,8 @@ printf '%s\n' '{"birthDate":"1955-02-24","birthTime":"19:15","longitude":-122.41
 
 有私有附件能力且用户未要求纯文字时，默认一次计算同时交付图文报告 `visuals.report`、交互盘 `visuals.page`、大运图 `visuals.image`、四柱图 `visuals.natal`、人生阶段图 `visuals.life`、事业财运图 `visuals.career` 和文字版 `visuals.text`，核验后优先展示报告链接和图片。不要把完整 JSON 当作用户报告。若只需交付附件，不需要模型再判读，可用本技能绝对路径 `scripts/calculate.js --deliver "<新目录>"` 从 stdin 读取同一 JSON；成功只返回状态与路径。需要核对结构化证据时用 `--chart`，不重复排盘。静态报告以原始请求为准，避免把切换后的视图当作报告原始口径。
 
+用户需要 PDF 时，在上述出图命令末尾加 `--pdf`。仅当 `pdf.status` 为 `ready` 才交付 `visuals.pdf`；否则说明未生成 PDF，仍交付已生成的离线报告和图片。不要上传命盘到第三方转换服务。
+
 宿主能交付文件时，完整八字排盘默认附一张大运流年图和离线页面。用户要求纯文字、明确不保存或没有合适的私有输出位置时，只运行原 JSON 入口。优先使用宿主的私有附件目录或用户指定的新目录，不写入技能安装目录、共享仓库或公共网盘。
 
 - 把第 3 步同一条命令改为 `node "<absolute-bazi-skill-directory>/scripts/calculate.js" --chart "<新的结果目录>"`，仍从 stdin 传 JSON。**一次排盘同时出图**，无需另拼八字或将完整 JSON 交给外部服务。只请求八字大运、流年图片也使用此入口。

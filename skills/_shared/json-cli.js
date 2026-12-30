@@ -13,7 +13,7 @@ async function runJsonCli(analyze) {
     let input;
     try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
     catch { throw new Error('输入必须是有效 JSON'); }
-    process.stdout.write(`${JSON.stringify(analyze(input))}\n`);
+    process.stdout.write(`${JSON.stringify(await analyze(input))}\n`);
   } catch (error) {
     process.stderr.write(`${JSON.stringify({ status: 'error', error: error.message })}\n`);
     process.exitCode = 1;

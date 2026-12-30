@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.5.1" src="https://img.shields.io/badge/version-v0.5.1-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.6.0" src="https://img.shields.io/badge/version-v0.6.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -100,7 +100,7 @@
 printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js deliver --out ./chart-output/demo
 ```
 
-报告会自动附带白话术语说明。使用 `xuanxue-skills pdf --input report.html --out report.pdf` 可以把已有报告导出为本地 PDF。点「人生阶段」查看八步大运的 80 个年份，深浅只表示流年关联的柱对数，不代表吉凶。点「事业财运」查看所选十年的复盘主题、尝试方向与代价。要直接打开专题，用 `deliver --skill wealth-career --out ./chart-output/career`，沿用同一份出生输入。紫微交互页点选宫位后，可对照星曜组合、三方四正、本命与限年四化。
+在 `deliver` 命令末尾加 `--pdf`，可同时获得带页码的离线 PDF（需要本机 Chrome 或 Chromium）。查看 `pdf.status` 确认成功；不可用时仍保留网页、图片和文字。报告首页列出年度摘要、版本和主盘口径，末尾提供白话术语和自愿反馈模板。使用 `xuanxue-skills pdf --input report.html --out report.pdf` 可以把已有报告导出为本地 PDF。点「人生阶段」查看八步大运的 80 个年份，深浅只表示流年关联的柱对数，不代表吉凶。点「事业财运」查看所选十年的复盘主题、尝试方向与代价。要直接打开专题，用 `deliver --skill wealth-career --out ./chart-output/career`，沿用同一份出生输入。紫微交互页点选宫位后，可对照星曜组合、三方四正、本命与限年四化。
 
 用浏览器打开 `chart-output/demo/report.html` 读图文报告，可打印或另存为 PDF。点击“打开交互盘”进入 `index.html`，切换年份查看[原局、大运和流年关系](docs/BAZI-LAYERS.md)，或者直接看 `dayun.svg`、`natal.svg`。`deliver` 成功时只返回状态与文件路径，`chart` 额外返回完整计算 JSON。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
 

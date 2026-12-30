@@ -9,7 +9,7 @@ const CHART_RUNNERS = Object.freeze({
   'wealth-career': argv => require('../../skills/wealth-career/scripts/calculate').run(argv),
   'love-marriage': argv => require('../../skills/love-marriage/scripts/calculate').run(argv),
 });
-const CHART_USAGE = `<${Object.keys(OUTPUT).join('|')}> [--skill ${Object.keys(CHART_RUNNERS).join('|')}] --out <new-directory>`;
+const CHART_USAGE = `<${Object.keys(OUTPUT).join('|')}> [--skill ${Object.keys(CHART_RUNNERS).join('|')}] --out <new-directory> [--pdf]`;
 const HELP = `Usage: xuanxue-skills <command> [options]
 
 Commands:
@@ -49,24 +49,16 @@ function run(argv = process.argv.slice(2), environment = {}) {
 
 if (require.main === module && Object.hasOwn(OUTPUT, process.argv[2])) {
   const args = process.argv.slice(3);
+  const pdf = args.at(-1) === '--pdf' ? [args.pop()] : [];
   const skill = args[0] === '--skill' ? args.splice(0, 2)[1] : 'bazi';
   if (!Object.hasOwn(CHART_RUNNERS, skill) || args.length !== 2 || args[0] !== '--out') {
     process.stderr.write(`Usage: xuanxue-skills ${CHART_USAGE} < input.json\n`);
     process.exitCode = 1;
   } else {
-    CHART_RUNNERS[skill]([OUTPUT[process.argv[2]], args[1]]);
+    CHART_RUNNERS[skill]([OUTPUT[process.argv[2]], args[1], ...pdf]);
   }
 } else if (require.main === module && process.argv[2] === 'pdf') {
-  try {
-    const { exportPdf } = require('../../skills/_shared/pdf-export');
-    const args = process.argv.slice(3);
-    const inputAt = args.indexOf('--input'), outAt = args.indexOf('--out');
-    if (inputAt < 0 || outAt < 0 || !args[inputAt + 1] || !args[outAt + 1] || args.length !== 4) throw new Error('用法：xuanxue-skills pdf --input report.html --out report.pdf');
-    process.stdout.write(`${JSON.stringify(exportPdf(args[inputAt + 1], args[outAt + 1]))}\n`);
-  } catch (error) {
-    process.stderr.write(`${JSON.stringify({ status: 'error', error: error.message })}\n`);
-    process.exitCode = 1;
-  }
+  require('../../skills/_shared/pdf-cli').runPdf(process.argv.slice(3));
 } else if (require.main === module) {
   try {
     const result = run();

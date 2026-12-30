@@ -117,8 +117,16 @@ function pairReport(result) {
     v[key].warnings.map(warning => `${label}：${warning}`)));
   return standardReport({
     input: { mode: MODE, targetYear, targetYearSource }, calculated: variants,
-    evidence: [...context.报告契约.evidenceRules, context.一致性校验, ...context.证据, variants[0].compatibility.依据],
-    interpretation: variants.flatMap(variant => themeParagraphs(variant.interaction)),
+    evidence: [
+      ...context.报告契约.evidenceRules,
+      ...Object.entries(SIDES).map(([key, label]) => `${label}一致性校验：${context.一致性校验[key]}。`),
+      ...context.证据,
+      ...Object.entries(variants[0].compatibility.依据).map(([name, rule]) => `${name}：${rule}`),
+    ],
+    interpretation: variants.flatMap(({ personA, personB, interaction }, index) => [
+      `第${index + 1}组换日：甲方${personA.dayBoundary}，乙方${personB.dayBoundary}。`,
+      ...themeParagraphs(interaction),
+    ]),
     actions: ['各自写下最近一次分歧中希望对方做的一件事，交换后请对方复述，再商量下次的做法。'],
     boundaries: [...new Set(warnings), ...context.报告契约.disclaimer],
   });

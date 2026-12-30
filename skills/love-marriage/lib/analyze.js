@@ -9,15 +9,15 @@ const { EVIDENCE_RULES, REDLINES, disclaimerFor, FORBIDDEN_CLAIMS } = require('.
 const { deepFreeze, isPlainObject } = require('../../_shared/lib/objects');
 const { domainReport, publicPalace, uniquePalace, publicSymbol } = require('../../_shared/qimen-report');
 const { MODE: PAIR_MODE, isPairInput, analyzePair, pairReport } = require('./pair');
-const REPORT_SECTIONS = Object.freeze([
+const reportSections = modeSection => Object.freeze([
   '输入与口径',
   '八字婚恋信号',
-  '双人互动主题',
-  '奇门可选增强',
+  modeSection,
   '现实核验与行动',
   '流派与限制',
   '免责声明',
 ]);
+const REPORT_SECTIONS = reportSections('奇门可选增强');
 
 const REPORT_CONTRACT = deepFreeze({
   章节: [...REPORT_SECTIONS],
@@ -25,6 +25,10 @@ const REPORT_CONTRACT = deepFreeze({
   evidenceRules: [...EVIDENCE_RULES],
   redlines: [...REDLINES.婚恋],
   禁止断语: FORBIDDEN_CLAIMS,
+});
+const PAIR_REPORT_CONTRACT = deepFreeze({
+  ...REPORT_CONTRACT,
+  章节: reportSections('双人互动主题'),
 });
 const QIMEN_SHARED_CONTRACT = deepFreeze({
   disclaimer: [...QIMEN_REPORT_CONTRACT.disclaimer],
@@ -166,7 +170,7 @@ function signalsOf(calculation, gender) {
 
 function analyze(input, options) {
   if (!isPlainObject(input)) throw new Error('input 必须是非数组的普通对象');
-  if (isPairInput(input)) return analyzePair(input, options, REPORT_CONTRACT);
+  if (isPairInput(input)) return analyzePair(input, options, PAIR_REPORT_CONTRACT);
   const hasQimen = Object.prototype.hasOwnProperty.call(input, 'qimen');
   const { qimen, ...baziInput } = input;
   const bazi = analyzeBazi(baziInput, options);

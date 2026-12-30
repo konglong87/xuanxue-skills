@@ -17,6 +17,8 @@ description: Use when the user supplies 出生资料 and an explicit 婚恋问�
 
 仅限双人模式。有私有附件能力且用户未要求纯文字时，默认一次计算同时交付图文报告 `visuals.report`、交互盘 `visuals.page`、结果图 `visuals.image` 和文字版 `visuals.text`，核验后优先展示报告链接和图片。不要把完整 JSON 当作用户报告。若只需交付附件，不需要模型再判读，可用本技能绝对路径 `scripts/calculate.js --deliver "<新目录>"` 从 stdin 读取同一 JSON；成功只返回状态与路径。需要核对结构化证据时用 `--chart`，不重复排盘。静态报告以原始请求为准，避免把切换后的视图当作报告原始口径。
 
+用户需要 PDF 时，在上述出图命令末尾加 `--pdf`。仅当 `pdf.status` 为 `ready` 才交付 `visuals.pdf`；否则说明未生成 PDF，仍交付已生成的离线报告和图片。不要上传命盘到第三方转换服务。
+
 询问两个人的合婚、相处或婚恋合盘图时，先确认双方同意使用资料。用本技能 `lib/analyze.js` 的 `analyze({ personA, personB, targetYear })`，不要把两人合成一个八字，也不要让甲乙顺序代表性别。每一方独立传 `birthDate`（公历）、`birthTime`（当地民用时）、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`（male/female），可各设 `options.dayBoundary`（23:00 或 00:00）及 `options.useTrueSolar`。共同的 `targetYear` 写在顶层，省略时披露 `targetYearSource`，流年以立春为界。外部奇门局只用于单人流程，不能推定同一个局代表双方。
 
 1. 只要出现 `personA` 或 `personB` 就走双人模式。缺一方也不回退单人；`needs_input` 时按 `questions` 一次问全，区分甲乙，不判读、不出图。只在 `ready` 且 `analysisContext.一致性校验` 双方均为 `passed` 时继续。
@@ -26,9 +28,11 @@ description: Use when the user supplies 出生资料 and an explicit 婚恋问�
 4. v0.5.1 双人深度判读由 `lib/interaction.js` 统一生成。每个换日组合独立生成五类互动主题，包含互动主题、支持面、冲突面、核验问题、限制和依据路径。依据路径至少覆盖双方独立日主关系、夫妻宫日支、16 组甲乙柱位、甲看乙与乙看甲的十神互看、明五行对照。静态文字报告和离线交互页都读取同一份 `variant.interaction`，不得在输出层重新推导或合并换日组合。
 
 5. 深度判读中的支持面与冲突面都只是现实核验入口。不得输出匹配分、必婚、必离、第三者、控制他人或由单个关系直接推出事件的结论。限制必须和主题一起呈现，换日组合之间不得借用日柱、日支、十神或柱位关系。
-4. 宿主能交付私有附件且用户未要求纯文字时，从 stdin 输入双方 JSON，调用 `node "<absolute-love-marriage-skill-directory>/scripts/calculate.js" --chart "<新的私有目录>"`；纯文本时省略 `--chart` 和目录。只在文件实际存在时交付 `visuals.page`（离线 `index.html`，分别切换换日、点选交互矩阵、按当前组合保存 PNG）和 `visuals.image`（首组静态 `pair.svg`）。图页不写入原始出生资料，但四柱仍属个人信息，未经同意不要公开转发。
+6. 宿主能交付私有附件且用户未要求纯文字时，从 stdin 输入双方 JSON，调用 `node "<absolute-love-marriage-skill-directory>/scripts/calculate.js" --chart "<新的私有目录>"`；纯文本时省略 `--chart` 和目录。只在文件实际存在时交付 `visuals.page`（离线 `index.html`，分别切换换日、点选交互矩阵、按当前组合保存 PNG）和 `visuals.image`（首组静态 `pair.svg`）。图页不写入原始出生资料，但四柱仍属个人信息，未经同意不要公开转发。
 
 ## 单人执行流程
+
+单人只按 `analysisContext.报告契约.章节` 输出本人信号和可选奇门增强。不得输出“双人互动主题”、甲乙互看或合盘附件，也不要为缺少的另一方补写占位内容。
 
 1. 一次性收齐 `bazi` 所需出生字段；目标年未给时沿用 `bazi` 技能边界注入并披露来源。
 2. 调用本技能 `lib/analyze.js`。`status: needs_input` 时原样展示全部补充问题并停止。

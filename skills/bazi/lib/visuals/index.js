@@ -10,6 +10,18 @@ const { page } = require('./page');
 const { atlas } = require('./atlas');
 const { poster } = require('./poster');
 
+function overview({ plan, method, period, flow, note }, model, career) {
+  const policy = ['立春年界', plan.solar ? '真太阳时' : '民用时', `${plan.boundary} 换日`, method.label];
+  if (model.plans.length > 1) policy.push('另有换日分盘');
+  if (plan.warnings.length) policy.push('临界时间待核');
+  const timing = period ? `${period.from}–${period.to} 年的${period.gz}大运` : note;
+  const topic = model.career[flow.god];
+  const guide = career ? `复盘「${topic.topic}」时，可以试着${topic.opportunity}，也要留意${topic.cost}。`
+    : `先在图中找到${flow.gz}年，再看它与四柱的关系。颜色深浅表示关联数量，不是吉凶。`;
+  const summary = flow.age ? `${flow.year} 年（${flow.gz}）｜${timing}。${guide}` : '目标年份早于出生年，不作个人岁运解读。';
+  return { summary, policy: policy.join(' · ') };
+}
+
 function writeChart(result, directory, { careerSections } = {}) {
   const model = chartModel(result);
   const art = `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'mountains.jpg'), 'base64')}`;
@@ -31,7 +43,9 @@ function writeChart(result, directory, { careerSections } = {}) {
   return writeChartFiles(directory, {
     'index.html': page(model, art, careerSections ? 'career' : 'cycles'),
     ...(careerSections ? { 'career.svg': career } : {}), ...images,
-    ...readingFiles({ title: careerSections ? '事业与财运' : '四柱与岁运', year: model.target, sections, figures }),
+    ...readingFiles({ skill: careerSections ? 'wealth-career' : 'bazi',
+      title: careerSections ? '事业与财运' : '四柱与岁运', year: model.target, sections, figures,
+      ...overview(view, model, careerSections) }),
   });
 }
 module.exports = { writeChart };

@@ -69,7 +69,7 @@ function themes(view) {
     <h3>${e(theme.title)}</h3><p>${e(theme.summary)}</p>
     <div class="theme-columns">${themeList(theme.support, '支持面')}${themeList(theme.conflict, '冲突面')}</div>
     <div class="theme-check"><b>核验问题</b><ul>${theme.questions.map(question => `<li>${e(question)}</li>`).join('')}</ul></div>
-    <p class="theme-limit"><b>限制</b> ${e(theme.limitations.join('；'))}</p>
+    <p class="theme-limit"><b>限制</b> ${e(theme.limitations.join(''))}</p>
     <details><summary>查看依据路径（${theme.evidence.length} 条）</summary><ul class="evidence-list">${theme.evidence.map(ref => `<li>${e(ref)}</li>`).join('')}</ul></details>
   </section>`).join('')}</div><p class="hint">主题、支持面、冲突面和核验问题均来自当前换日组合，依据路径用于回到原局或跨盘字段核对。</p>`;
 }

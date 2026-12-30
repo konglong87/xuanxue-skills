@@ -41,6 +41,19 @@ test('写入离线图页，脚本和样式哈希匹配，所有视图仅含展�
   expect(html).toContain('支持面');
   expect(html).toContain('冲突面');
   expect(html).toContain('查看依据路径');
+  expect(html).toContain('compatibility.跨盘四柱[0].天干五合.成立');
+  expect(html).toContain('compatibility.跨盘四柱[0].地支关系');
+  expect(html).not.toMatch(/跨盘四柱\[\d+\]\.关系|· (?:true|false)</);
+  for (const file of [paths.report, paths.text]) {
+    const text = fs.readFileSync(file, 'utf8');
+    expect(text).toContain('合盘：');
+    expect(text).toContain('十神互看：');
+    expect(text).not.toContain('月令：');
+    expect(text).toContain('甲方看乙方日主');
+    expect(text).toContain('乙方看甲方日主');
+    expect(text).not.toMatch(/甲方看甲方|乙方看乙方|[。？！；]{2}|\[object Object\]/);
+  }
+  expect(html).not.toMatch(/甲方看甲方|乙方看乙方|[。？！；]{2}|\[object Object\]/);
   expect(html).toContain('image/png');
   expect(html).toContain('戊午');
   expect(svg).toContain('己土日主');

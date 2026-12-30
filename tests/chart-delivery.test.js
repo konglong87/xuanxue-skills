@@ -28,6 +28,9 @@ test.each([['bazi',birth,'三合'],['ziwei',birth,'四化'],['wealth-career',bir
   const md = fs.readFileSync(visuals.text,'utf8');
   for (const text of [html,md]) {
     expect(text).toContain('2026');
+    expect(text).toContain('这一年怎么看');
+    expect(text).toContain(`岁序 v${require('../package.json').version}`);
+    expect(text).toContain('换日');
     expect(text).toContain(needle);
     expect(text).toContain('传统术数');
   }
@@ -39,4 +42,16 @@ test('incomplete request stays private and produces no directory', () => {
   expect(JSON.parse(res.stdout)).toMatchObject({ status:'needs_input', questions:expect.any(Array) });
   expect(res.stdout).not.toContain(birth.birthDate);
   expect(fs.readdirSync(dir)).toEqual([]);
+});
+
+test('optional PDF degrades explicitly without dropping the rest of the delivery', () => {
+  const res = spawnSync(process.execPath,[cli,'deliver','--out','no-browser','--pdf'],{
+    cwd:dir, input:JSON.stringify(birth), encoding:'utf8',timeout:10000,
+    env:{...process.env, XUANXUE_CHROME_PATH:path.join(dir,'missing-browser')},
+  });
+  expect(res.status).toBe(0);
+  const receipt = JSON.parse(res.stdout);
+  expect(receipt).toMatchObject({status:'ready',pdf:{status:'unsupported'}});
+  expect(receipt.visuals.pdf).toBeUndefined();
+  expect(Object.values(receipt.visuals).every(file => fs.existsSync(file))).toBe(true);
 });

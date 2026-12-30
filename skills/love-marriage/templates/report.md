@@ -1,18 +1,18 @@
 # 婚恋与情感报告
 
-> 确定性闸门：四柱和时间校正只能原样引用 `bazi.calculation` / `bazi.alternateCalculation`。不得根据出生资料自行换算；计算脚本失败或字段缺失时停止判读。
+> 确定性闸门：按 `analysisContext.报告契约.章节` 选择章节。四柱和时间校正只能原样引用：单人取 `bazi.calculation` / `bazi.alternateCalculation`，双人取当前换日组合的 `personA`、`personB` 独立快照。不得根据出生资料自行换算；计算脚本失败或字段缺失时停止判读。
 
 ## 输入与口径
 
-列出出生民用时间、地点经度、历史时区、性别、目标年、换日口径与目标年来源。外部奇门局盘存在时列出来源和校验状态。
+单人列出出生民用时间、地点经度、历史时区、性别、目标年、换日口径与目标年来源。外部奇门局盘存在时列出来源和校验状态。双人只列甲乙各自的换日与校时口径、共同目标年及来源，不回填出生资料。
 
 ## 八字婚恋信号
 
-分别引用主派 `marriageSignals` 与可选 `alternateMarriageSignals`，展示配偶宫、配偶星位置、两套桃花、红鸾天喜及夫妻宫关系。每项按 `REPORT_CONTRACT.evidenceRules` 装配。
+单人分别引用主派 `marriageSignals` 与可选 `alternateMarriageSignals`；双人按当前组合分别引用两份快照中的 `marriageSignals`。展示配偶宫、配偶星位置、两套桃花、红鸾天喜及夫妻宫关系。每项按 `REPORT_CONTRACT.evidenceRules` 装配。
 
-## 双人互动主题
+### 仅双人：双人互动主题
 
-每组换日组合独立展示 `variant.interaction` 的五类主题。每类按以下顺序装配。
+仅 `mode: pair` 且双方校验通过时，用「双人互动主题」替换下方「奇门可选增强」整节。单人跳过此说明，不输出双人标题、正文或占位符。每组换日组合独立展示 `variant.interaction` 的五类主题。每类按以下顺序装配。
 
 1. 互动主题和事实摘要。
 2. 支持面，说明可借力的沟通或分工入口。

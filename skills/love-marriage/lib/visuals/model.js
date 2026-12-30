@@ -40,11 +40,13 @@ function side(person, label, master, direction, cross, elements) {
   };
 }
 
-function evidenceText(ref) {
-  const value = Array.isArray(ref.value)
-    ? ref.value.join('、')
-    : (ref.value && typeof ref.value === 'object' ? JSON.stringify(ref.value) : String(ref.value));
-  return `${ref.path} · ${ref.role} · ${value}`;
+function evidenceValue(value) {
+  if (Array.isArray(value)) return list(value);
+  if (typeof value === 'boolean') return value ? '是' : '否';
+  if (value && typeof value === 'object') {
+    return list(Object.entries(value).map(([key, count]) => `${key}：${count}`));
+  }
+  return String(value);
 }
 
 function projectThemes(variant) {
@@ -57,7 +59,7 @@ function projectThemes(variant) {
     conflict: theme.冲突面.map(item => ({ text: item.text, direction: item.direction })),
     questions: [...theme.核验问题],
     limitations: [...theme.限制],
-    evidence: theme.依据.map(evidenceText),
+    evidence: theme.依据.map(ref => `${ref.path} · ${ref.role} · ${evidenceValue(ref.value)}`),
   }));
 }
 

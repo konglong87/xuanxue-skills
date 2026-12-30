@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.5.1",
+  "version": "0.6.0",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "9ea3e4b8b348d7f779acd45bb25419419f73749ec0dd192664b823703c1385e2",
+      "sha256": "65c0fa18ce4358250008e5d84769f646b1a27e919aaa9ae4d5883cfd8c0728ea",
       "bytes": 777
     },
     {
@@ -24,17 +24,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "5445ca965fa4c0345b9241586730fa22e437213f48f97a2bb4b0933a5fdd67ab",
-      "bytes": 12497
+      "sha256": "0fa17180def42f9d03f68293663ff1698e498e5bffcfe6c152c46696039ed49e",
+      "bytes": 12761
     },
     {
       "path": "README_EN.md",
-      "sha256": "01b17501eb57cccb461acfe5209bdfdf70655297d80ec73f6af4701548fb2168",
-      "bytes": 12213
+      "sha256": "9b1f6cb3f97aa861ddd256bbb6c05fdc00cb591c96c7d13ed443b4b4620ac6b2",
+      "bytes": 12403
     },
     {
       "path": "VERSION",
-      "sha256": "aba951626c8690ce493cbc8f018205bb468003f61fbf00fd3d3c71cebabc0177",
+      "sha256": "97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce",
       "bytes": 6
     },
     {
@@ -509,8 +509,8 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "bdf143dcde1f4f4472d87687549daccde0611ca23dae584da5150077791b1fcd",
-      "bytes": 9374
+      "sha256": "b9fff2df9514344607eb1564d9874951c88b0497cadd587041f3d0f3b24ee02a",
+      "bytes": 10313
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -519,8 +519,8 @@
     },
     {
       "path": "docs/CHARTS.md",
-      "sha256": "52f160b47d4b1822f8f2219d9446cd25a16ef70c40ac94081e0554e17c5637f1",
-      "bytes": 8894
+      "sha256": "54131ca7f3b2dd63edc9e6aeb108eec23a26795bb12ed283c2e8f1c9c7db2207",
+      "bytes": 10161
     },
     {
       "path": "docs/CONTENT-POLICY.md",
@@ -539,8 +539,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "9a0976f8e12c8e305f8252410dd521907f0f4aeb78cd8dc8288e24d0407ff554",
-      "bytes": 33675
+      "sha256": "3827112a7ba7b0d791f5d150322838ed60951c4c141dc70237bada21086ef0d9",
+      "bytes": 33914
     },
     {
       "path": "docs/SKILL-CONTRACTS.md",
@@ -549,7 +549,7 @@
     },
     {
       "path": "docs/SKILL-TAXONOMY.md",
-      "sha256": "1ae18a72521e751383be56499f60ad51482b6cb9deeece658f45090ba283f824",
+      "sha256": "437434cfd5f5f5013abb4097d38dc7c63ec0ab03b4112e243eed14a262676823",
       "bytes": 10611
     },
     {
@@ -579,7 +579,7 @@
     },
     {
       "path": "docs/agent-compatibility.json",
-      "sha256": "4fa1ca2b8cc39132f204b44a93f0a70a4e50fef719ee2f568845e6cdc33831e3",
+      "sha256": "6d684f5615c82b347027ff0932a6afc481df0a82b8b4bf0d523b771409bc097c",
       "bytes": 8198
     },
     {
@@ -594,17 +594,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "b1ba3eaec1e0ca0ba936e0cf102c8fda5785291845c88651ece217456ebaddca",
+      "sha256": "34b3ea924ef486f5aed15996a0e3fdb3cc8e6a7d189eceac17e8080801fdce28",
       "bytes": 161627
     },
     {
       "path": "package.json",
-      "sha256": "ff97feb337da96e62b015c8288b0f2ac378325b554f4296ba8bff816ec63e2c1",
+      "sha256": "24cf37e4f5eae8228b806445c38bb64c3fd81a3dd542a4153acf2f3441e13881",
       "bytes": 1508
     },
     {
       "path": "plugin.json",
-      "sha256": "2e2b2a6ad8844cb11e7422ec30231da091e048263e53c3167c1076af8aed0026",
+      "sha256": "2a44a783fdf28461ac9e8efedaaf31fe94d4d10ac1563b343a439a1d5f9aa421",
       "bytes": 1171
     },
     {
@@ -629,8 +629,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/manifest.test.js",
-      "sha256": "c0098f8387ca5c4654f6623e723d50d82e0fcd99ff336229504e8cf843771637",
-      "bytes": 3702
+      "sha256": "385cbaa0cb2039408eed88d1609579614e647112c69421fa1869651cfc3b245a",
+      "bytes": 3711
     },
     {
       "path": "scripts/agent-install/__tests__/paths.test.js",
@@ -639,8 +639,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/upgrade.test.js",
-      "sha256": "5417f6e0764f917614d7a8ad779bfc39c449a9ef89c96662bea82cfe204dba6a",
-      "bytes": 11811
+      "sha256": "5f852c38a7e56466c5ac522a3fd4ac4a2583fd3ab26fb5a613d238f7bedabf60",
+      "bytes": 11820
     },
     {
       "path": "scripts/agent-install/__tests__/verify.test.js",
@@ -649,13 +649,13 @@
     },
     {
       "path": "scripts/agent-install/cli.js",
-      "sha256": "ecf3d4a6aec152cd595729822e5159cf105d25b818a27dbfdac5133501d3f5f7",
-      "bytes": 3596
+      "sha256": "e9607d07ba7c2244c7f8169b0093f46a673c8641948c3917749cf00ea2eaa164",
+      "bytes": 3130
     },
     {
       "path": "scripts/agent-install/constants.js",
-      "sha256": "e9a1e3decdcaf342b288aec88a2731a60b8d79361887dc3f0ba2b8f592e59ef2",
-      "bytes": 3061
+      "sha256": "e62ca9b1b4621b56284cb9823d38af4bda4f4335053af37d82936cf3200a5ff2",
+      "bytes": 3094
     },
     {
       "path": "scripts/agent-install/install.js",
@@ -684,8 +684,8 @@
     },
     {
       "path": "scripts/audit-release.js",
-      "sha256": "2b1bcff28be3733acbaf6cde4cb021de9f92b015c0ec115af01123de1dc0e7ad",
-      "bytes": 4363
+      "sha256": "f9ff8139c62b9b23dfca72c4fd973fe6f7f362fbd4d248c857fb1be2b637f7b9",
+      "bytes": 4472
     },
     {
       "path": "scripts/benchmark/ccr-adapter.js",
@@ -759,8 +759,8 @@
     },
     {
       "path": "scripts/export-pdf.js",
-      "sha256": "98052fb3a5564663a663832a92ed26ce400ec9c68ee93950f47e44872aaa0e39",
-      "bytes": 932
+      "sha256": "ef9a0cdd6d67d4e266a1b51aeacb34bd7c7f83bb3fe75082f6b081e05e88dfda",
+      "bytes": 170
     },
     {
       "path": "scripts/gen-bazigo-golden.md",
@@ -784,13 +784,13 @@
     },
     {
       "path": "skills/_shared/__tests__/pdf-export.test.js",
-      "sha256": "f586fb2b7ca519ccbe0d5e7f7bc29c26eeeee1b507aa360f6c9b6b4ab639ab2a",
-      "bytes": 1200
+      "sha256": "7ecdf674c60ac9ad2bdf9caaf8ae80953f0c6acd172fb33174fd4f83e1ff6e5c",
+      "bytes": 4526
     },
     {
       "path": "skills/_shared/__tests__/plain-language.test.js",
-      "sha256": "c48bfd94d71a25242de73303c1f28a65f6e95fb263e2d4a73da3adda4c9f6c97",
-      "bytes": 626
+      "sha256": "5c8b3097cd57d91e702b7341dff35e9ac90b18b97a532a3925e1070c9bb77658",
+      "bytes": 1748
     },
     {
       "path": "skills/_shared/__tests__/safety.test.js",
@@ -804,8 +804,8 @@
     },
     {
       "path": "skills/_shared/chart-cli.js",
-      "sha256": "10e057d04dfa1fb9f91cd7c867c17ad5817f71a29cfa6d13495957f0f0d87101",
-      "bytes": 1165
+      "sha256": "6d4906af673d69ae6298be9dcdcb345c27349347b64d892f5c64ec55b135edb9",
+      "bytes": 1828
     },
     {
       "path": "skills/_shared/chart-export.js",
@@ -824,8 +824,8 @@
     },
     {
       "path": "skills/_shared/json-cli.js",
-      "sha256": "2a23dc0e8c040a9a07f175666bc9756d4f72df04fcc32228b88d39bb74e65bdf",
-      "bytes": 755
+      "sha256": "13b5b62d5a72bc716d1d57e0e21e13df66afc6982bc1bc5c0532baefd683dd48",
+      "bytes": 761
     },
     {
       "path": "skills/_shared/lib/objects.js",
@@ -833,14 +833,19 @@
       "bytes": 151
     },
     {
+      "path": "skills/_shared/pdf-cli.js",
+      "sha256": "26db6f0e41c722efc68a94a313bd6949ceed6bc273dae96f036c0fb13430d9f9",
+      "bytes": 1032
+    },
+    {
       "path": "skills/_shared/pdf-export.js",
-      "sha256": "2fb5994d4fd379b88bc498066b8dea007adb185669f3343f103794b199dec3e9",
-      "bytes": 3573
+      "sha256": "3b7e52ada5c4d5a10bb127ac00d63b53b149cbe266b67fa7aed0b4cf39cdc3ed",
+      "bytes": 6160
     },
     {
       "path": "skills/_shared/plain-language.js",
-      "sha256": "178b81bcf4d01b28275970830aa9cc6db2a77ce9772344ff69530ee450f0f5d8",
-      "bytes": 3679
+      "sha256": "b9b5c6a94c64220de18f5ce7895e8ebdafb80c84ad9acd293b90b17805b2a3b2",
+      "bytes": 3883
     },
     {
       "path": "skills/_shared/qimen-report.js",
@@ -849,13 +854,18 @@
     },
     {
       "path": "skills/_shared/reading-page.js",
-      "sha256": "f4882ec8d455f3d0dd4a7ce297b6e54c72a7870f9d958fa6868eea6979db64f7",
-      "bytes": 3115
+      "sha256": "a4f83e3dcacaab0713a0b320242b660d47474e7775bd736ec3eb8b8167fc7bbc",
+      "bytes": 3549
     },
     {
       "path": "skills/_shared/reading.css",
-      "sha256": "fe214e271e76e10558c7d30a34317d963fd3917ffd2358aa15d14bacb1d1b973",
-      "bytes": 3339
+      "sha256": "518f5cd0362f8d8a0bd75d6ff1e09c046f1ae496c8a9b410651e78c33ee23148",
+      "bytes": 4579
+    },
+    {
+      "path": "skills/_shared/report-format.js",
+      "sha256": "0185d0d5f1c713959a55c785755983070cb806cebabcf431b5c7147782164744",
+      "bytes": 765
     },
     {
       "path": "skills/_shared/report.js",
@@ -874,8 +884,8 @@
     },
     {
       "path": "skills/bazi/SKILL.md",
-      "sha256": "61125cd9f2d8f870e991eb9c4ef7d9f3f8bcca4ba77ff1141e40fa1d7e076844",
-      "bytes": 8261
+      "sha256": "75b40b84f9badb1d72f2da7732cddcfd499d45112e000a6a3469ced3ee6113e8",
+      "bytes": 8503
     },
     {
       "path": "skills/bazi/__tests__/analyze.test.js",
@@ -939,8 +949,8 @@
     },
     {
       "path": "skills/bazi/lib/visuals/index.js",
-      "sha256": "b4414b1d5b60b1954c57a52c1c41c495f1e186554a05ca0e7038c4ab0c7a2965",
-      "bytes": 1796
+      "sha256": "e0a1538e7ebb8993771127ed535d5d86f6dd2a041240f379847cfcb604146b29",
+      "bytes": 2800
     },
     {
       "path": "skills/bazi/lib/visuals/model.js",
@@ -999,18 +1009,18 @@
     },
     {
       "path": "skills/love-marriage/SKILL.md",
-      "sha256": "7990190276554738dffe49486295222cb6d6a85874b8d89a18f1550097e13c59",
-      "bytes": 8130
+      "sha256": "223770746eef3d970f76f5e1a7aa367674c8d93860aac92421939d435cfe8755",
+      "bytes": 8587
     },
     {
       "path": "skills/love-marriage/__tests__/analyze.test.js",
-      "sha256": "8aa761e3028babfd8d7c1687273d00c33df652dfe017d187df0699b5200a7352",
-      "bytes": 9455
+      "sha256": "2777f73ae3bec22dc13c3a2fb977375fb176703e84bbf6cdc66cd62d3d467310",
+      "bytes": 10048
     },
     {
       "path": "skills/love-marriage/__tests__/pair.test.js",
-      "sha256": "e61c071220a6d28a236334983c3955875dfb6545ebface773443c94174de8b76",
-      "bytes": 5369
+      "sha256": "bba00f0a80b1527953154cb7c7aced14c91b714e8f2f83432257c597714f6327",
+      "bytes": 7559
     },
     {
       "path": "skills/love-marriage/__tests__/reading.test.js",
@@ -1019,23 +1029,23 @@
     },
     {
       "path": "skills/love-marriage/__tests__/visuals.test.js",
-      "sha256": "236d40686ecb5ffd2d4c8698a13177f0269e23b29f98449b70197fb609cd3ee6",
-      "bytes": 3196
+      "sha256": "0b3851c7f0653b4045cbf82856552438ecb87673288838f437ad86dc9110d495",
+      "bytes": 3967
     },
     {
       "path": "skills/love-marriage/lib/analyze.js",
-      "sha256": "b1de730d1055e1f9c93e05c65a3e3dbe75d1af26074fb6a912f4f023f745a1ac",
-      "bytes": 9486
+      "sha256": "64b0604121aeac310a3d2cf7561a649bac3f288d767c98f286aedc54618d1c22",
+      "bytes": 9650
     },
     {
       "path": "skills/love-marriage/lib/interaction.js",
-      "sha256": "0b0f3c5f853c7ca1d303d31d44d8c9fd58ce3879336184346af79988de11bb54",
-      "bytes": 15950
+      "sha256": "f551460fbe3e0f27e40eb176f5dd45bbe10ccf4ab8c87775cab6cdec976a8103",
+      "bytes": 15836
     },
     {
       "path": "skills/love-marriage/lib/pair.js",
-      "sha256": "dae4dfa19b248b4b8c176ad1afeaed8f0fca12ed392e029db3279b940e9ea210",
-      "bytes": 5952
+      "sha256": "6249b814bc76bf5b1a20d86063eec01b29324d5d6e08da251a5ceb472d333ff0",
+      "bytes": 6276
     },
     {
       "path": "skills/love-marriage/lib/reading.js",
@@ -1049,18 +1059,18 @@
     },
     {
       "path": "skills/love-marriage/lib/visuals/index.js",
-      "sha256": "f41c7020f9a44d8b6b2f116779b70b756f79fb7465a2e3900bcce2cc3315d62d",
-      "bytes": 761
+      "sha256": "62ba7c8c19ed8008c48543222a16cfe9a56d9f2a4b4bc86591805654ce2a0994",
+      "bytes": 1319
     },
     {
       "path": "skills/love-marriage/lib/visuals/model.js",
-      "sha256": "6525a783ed4a4db4fc8d4cee72f7808b8385f8d467a7dd3d2eee10c34b85355e",
-      "bytes": 5158
+      "sha256": "28eef5e134f999770052967fe663895a308e1d75921aecf0c336b7ab17f0a012",
+      "bytes": 5262
     },
     {
       "path": "skills/love-marriage/lib/visuals/page.js",
-      "sha256": "4972ed934a10d6617ae14a88af2cd16a3f75a9af5fa5113f34a7e64337735b1c",
-      "bytes": 8663
+      "sha256": "ebca2162a35804b31744a8686b8d5badac89cc45a910b1f0640f70f073115b21",
+      "bytes": 8660
     },
     {
       "path": "skills/love-marriage/lib/visuals/poster.js",
@@ -1089,8 +1099,8 @@
     },
     {
       "path": "skills/love-marriage/templates/report.md",
-      "sha256": "5f2f5f63f55402ec5bdec22649592c6b18d4d58f037df9b220f6a45d1ab8b472",
-      "bytes": 2545
+      "sha256": "19d2d5dcaf371963be66f60a0657772aab06222c5c0a6c9c2d423a1ef3820623",
+      "bytes": 3066
     },
     {
       "path": "skills/palm/SKILL.md",
@@ -1149,8 +1159,8 @@
     },
     {
       "path": "skills/wealth-career/SKILL.md",
-      "sha256": "b646e8e45a3bc3daded89addfbd9e7eafab199e7513661dadb4de7303d079412",
-      "bytes": 4968
+      "sha256": "a792e3703a50917ae5dd0e3104f6a16ee8173acb1f678717dfa7a36156883910",
+      "bytes": 5210
     },
     {
       "path": "skills/wealth-career/__tests__/analyze.test.js",
@@ -1189,8 +1199,8 @@
     },
     {
       "path": "skills/ziwei/SKILL.md",
-      "sha256": "48bf374cc470786dc1bbe0ff749006347df8cc258e535f20ba1a69ae2dec187c",
-      "bytes": 6956
+      "sha256": "fc806a8d8e25c1ad4a94e71e697d8d08524b73abaa8db60f68c2cd755ff6c6ce",
+      "bytes": 7198
     },
     {
       "path": "skills/ziwei/__tests__/analyze.test.js",
@@ -1234,8 +1244,8 @@
     },
     {
       "path": "skills/ziwei/lib/visuals/index.js",
-      "sha256": "674316af453a240c2569be1c36ea0635ecdfb2116c404dd4b4c4b08154383306",
-      "bytes": 1002
+      "sha256": "ba8cfdb31b05d23a91e89ebbbbe5ed0c41159d028968c8261cb84132f83f9a70",
+      "bytes": 1287
     },
     {
       "path": "skills/ziwei/lib/visuals/model.js",
@@ -1299,8 +1309,8 @@
     },
     {
       "path": "tests/chart-delivery.test.js",
-      "sha256": "925734dd86f8f233cb61fc614577530b8ac6d3c3d28a9a65f629a583ee8df0cb",
-      "bytes": 2277
+      "sha256": "a2998a46540486fec79573ef0ce54947d3e17fcbca6733c84fe58eef66dffc08",
+      "bytes": 3070
     },
     {
       "path": "tests/chart-files.test.js",

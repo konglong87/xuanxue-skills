@@ -1,10 +1,14 @@
 'use strict';
 
 const { deepFreeze } = require('../../_shared/lib/objects');
+const { PILLARS: PILLAR_NAMES } = require('../../../core/ganzhi/constants');
 
 const CONNECTIVE_RELATIONS = Object.freeze(['同支', '六合', '暗合']);
 const NEGOTIATION_RELATIONS = Object.freeze(['六冲', '相刑', '相害', '相破']);
-const PILLAR_NAMES = Object.freeze(['年', '月', '日', '时']);
+const DIRECTIONS = deepFreeze([
+  { direction: '甲看乙', observer: '甲方', target: '乙方' },
+  { direction: '乙看甲', observer: '乙方', target: '甲方' },
+]);
 
 const TEN_GOD_GUIDES = Object.freeze({
   比肩: Object.freeze({
@@ -52,7 +56,7 @@ const TEN_GOD_GUIDES = Object.freeze({
   正官: Object.freeze({
     title: '规则与约定',
     support: '适合把双方认可的边界写成可重复执行的约定。',
-    conflict: '一方默认的规矩若未经过共同确认，可能被另一方感到受限。',
+    conflict: '如果把自己默认的规矩当成共同约定，另一方可能会感到受限。',
     question: '当前最重要的一条关系规则，是双方明确同意的还是一方自行推定的？',
   }),
   偏印: Object.freeze({
@@ -96,6 +100,7 @@ function relationText(cell) {
 
 function relationEvidence(cell, index) {
   const relations = relationText(cell);
+  const path = `compatibility.跨盘四柱[${index}]`;
   return {
     index: index + 1,
     甲柱: cell.甲柱,
@@ -106,11 +111,13 @@ function relationEvidence(cell, index) {
     连接线索: relations.filter(item => item === '干合' || CONNECTIVE_RELATIONS.includes(item)),
     重协商线索: relations.filter(item => NEGOTIATION_RELATIONS.includes(item)),
     依据: [
-      source(`compatibility.跨盘四柱[${index}].甲柱`, cell.甲柱, '柱位'),
-      source(`compatibility.跨盘四柱[${index}].乙柱`, cell.乙柱, '柱位'),
-      source(`compatibility.跨盘四柱[${index}].甲干支`, cell.甲干支, '原局'),
-      source(`compatibility.跨盘四柱[${index}].乙干支`, cell.乙干支, '原局'),
-      source(`compatibility.跨盘四柱[${index}].关系`, relations, '关系'),
+      source(`${path}.甲柱`, cell.甲柱, '甲方柱位'),
+      source(`${path}.乙柱`, cell.乙柱, '乙方柱位'),
+      source(`${path}.甲干支`, cell.甲干支, '甲方干支'),
+      source(`${path}.乙干支`, cell.乙干支, '乙方干支'),
+      source(`${path}.天干五合.成立`, cell.天干五合.成立, '干合'),
+      source(`${path}.同支`, cell.同支, '同支'),
+      source(`${path}.地支关系`, cell.地支关系, '地支关系'),
     ],
   };
 }
@@ -120,23 +127,25 @@ function item(id, text, evidence, direction) {
 }
 
 function dayMasterTheme(c) {
-  const directions = [
-    ['甲看乙', c.日主关系.甲看乙, '甲方'],
-    ['乙看甲', c.日主关系.乙看甲, '乙方'],
-  ];
   const support = [];
   const conflict = [];
+  const questions = [];
   const evidence = [];
-  directions.forEach(([direction, relation, observer]) => {
+  DIRECTIONS.forEach(({ direction, observer, target }) => {
+    const relation = c.日主关系[direction];
     const god = relation.十神;
     const rule = TEN_GOD_GUIDES[god];
     const refs = [
+      source(`compatibility.日主关系.${observer}.天干`, c.日主关系[observer].天干, '观察方日干'),
+      source(`compatibility.日主关系.${target}.天干`, c.日主关系[target].天干, '对方日干'),
       source(`compatibility.日主关系.${direction}.生克`, relation.生克, '生克'),
       source(`compatibility.日主关系.${direction}.十神`, god, '十神'),
     ];
+    const lead = `${observer}看${target}日主，生克为“${relation.生克}”，十神为${god}。`;
     evidence.push(...refs);
-    support.push(item(`${direction}-support`, `${observer}看乙方日主为${relation.生克}、${god}，可把“${rule.title}”中的做法先变成双方都能执行的步骤：${rule.support}`, refs, direction));
-    conflict.push(item(`${direction}-conflict`, `${observer}看乙方日主为${relation.生克}、${god}，同一主题的提醒是：${rule.conflict}`, refs, direction));
+    support.push(item(`${direction}-support`, `${lead}${rule.title}：${rule.support}`, refs, direction));
+    conflict.push(item(`${direction}-conflict`, `${lead}${rule.title}：${rule.conflict}`, refs, direction));
+    questions.push(`${observer}可以问自己：${rule.question}`);
   });
   return {
     id: 'day-master',
@@ -144,7 +153,7 @@ function dayMasterTheme(c) {
     summary: '双方日主分别从两个方向观察，十神含义随观察方变化。',
     支持面: support,
     冲突面: conflict,
-    核验问题: directions.map(([direction, relation]) => TEN_GOD_GUIDES[relation.十神].question),
+    核验问题: questions,
     限制: [LIMITATIONS.dayMaster, LIMITATIONS.boundary],
     依据: evidence,
   };
@@ -162,8 +171,8 @@ function palaceTheme(c) {
     source('compatibility.夫妻宫关系.同支', house.同支, '同支'),
     source('compatibility.夫妻宫关系.关系', house.关系, '日支关系'),
   ];
-  const support = relations.filter(item => item === '同支' || CONNECTIVE_RELATIONS.includes(item))
-    .map(name => item(`palace-support-${name}`, `夫妻宫日支${name}，可以把已有的靠近感落实为具体的时间、分工或回应方式。`, refs, '夫妻宫'));
+  const support = relations.filter(name => CONNECTIVE_RELATIONS.includes(name))
+    .map(name => item(`palace-support-${name}`, `夫妻宫日支${name}，可以各自说说哪种陪伴最有帮助，再商量时间和分工。`, refs, '夫妻宫'));
   const conflict = relations.filter(name => NEGOTIATION_RELATIONS.includes(name))
     .map(name => item(`palace-conflict-${name}`, `夫妻宫日支${name}，需要把分歧落到具体议题，再确认双方都接受的调整步骤。`, refs, '夫妻宫'));
   if (!support.length) support.push(item('palace-support-none', '夫妻宫未见所列连接关系，仍可从现实中的共同安排找出可复用的相处方式。', refs, '夫妻宫'));
@@ -206,17 +215,14 @@ function pillarTheme(c) {
 }
 
 function tenGodTheme(c) {
-  const directions = [
-    ['甲看乙', c.互看十神.甲看乙, '甲方'],
-    ['乙看甲', c.互看十神.乙看甲, '乙方'],
-  ];
-  const rows = directions.flatMap(([direction, pillars, observer]) => pillars.map((pillar, index) => ({
+  const rows = DIRECTIONS.flatMap(({ direction, observer, target }) => c.互看十神[direction].map((pillar, index) => ({
     direction,
     observer,
+    target,
     pillar,
     index,
     依据: [
-      source(`compatibility.互看十神.${direction}[${index}].柱`, pillar.柱, '柱位'),
+      source(`compatibility.互看十神.${direction}[${index}].柱`, pillar.柱, `${target}柱位`),
       source(`compatibility.互看十神.${direction}[${index}].天干`, pillar.天干, '显干'),
       source(`compatibility.互看十神.${direction}[${index}].十神`, pillar.十神, '显干十神'),
       ...pillar.藏干.map((hidden, hiddenIndex) => source(
@@ -227,9 +233,9 @@ function tenGodTheme(c) {
   const conflict = [];
   rows.forEach(row => {
     const visible = TEN_GOD_GUIDES[row.pillar.十神];
-    const target = row.direction === '甲看乙' ? '乙方' : '甲方';
-    support.push(item(`ten-god-support-${row.direction}-${row.index}`, `${row.observer}看${target}${row.pillar.柱}柱显干为${row.pillar.天干}、${row.pillar.十神}，可从“${visible.title}”先问清对方需要的支持方式。`, row.依据, row.direction));
-    conflict.push(item(`ten-god-conflict-${row.direction}-${row.index}`, `${row.observer}看${target}${row.pillar.柱}柱显干为${row.pillar.天干}、${row.pillar.十神}，若直接代入自己的理解，可能忽略对方对这件事的实际定义。`, row.依据, row.direction));
+    const lead = `${row.observer}看${row.target}${row.pillar.柱}柱，显干${row.pillar.天干}为${row.pillar.十神}。`;
+    support.push(item(`ten-god-support-${row.direction}-${row.index}`, lead + visible.support, row.依据, row.direction));
+    conflict.push(item(`ten-god-conflict-${row.direction}-${row.index}`, lead + visible.conflict, row.依据, row.direction));
   });
   return {
     id: 'ten-gods',
@@ -237,10 +243,9 @@ function tenGodTheme(c) {
     summary: '双方分别以自己的日干查看对方四柱显干和藏干，保留甲看乙、乙看甲两个方向。',
     支持面: support,
     冲突面: conflict,
-    核验问题: directions.map(([direction, pillars, observer]) => {
-      const gods = [...new Set(pillars.map(pillar => pillar.十神))];
-      const questions = gods.map(god => TEN_GOD_GUIDES[god].question);
-      return `${observer}${direction === '甲看乙' ? '看乙' : '看甲'}出现${gods.join('、')}时，先从这些问题中选一条向自己核对：${questions[0]}`;
+    核验问题: DIRECTIONS.map(({ direction, observer, target }) => {
+      const [example] = c.互看十神[direction];
+      return `${observer}看${target}${example.柱}柱，以显干${example.天干}（${example.十神}）为例：${TEN_GOD_GUIDES[example.十神].question}`;
     }),
     限制: [LIMITATIONS.tenGods, LIMITATIONS.boundary],
     依据: rows.flatMap(row => row.依据),
@@ -250,10 +255,8 @@ function tenGodTheme(c) {
 
 function elementsTheme(c) {
   const differences = Object.keys(c.五行对照.甲方).filter(name => c.五行对照.甲方[name] !== c.五行对照.乙方[name]);
-  const refs = [
-    source('compatibility.五行对照.甲方', c.五行对照.甲方, '甲方明五行'),
-    source('compatibility.五行对照.乙方', c.五行对照.乙方, '乙方明五行'),
-  ];
+  const refs = DIRECTIONS.flatMap(({ observer }) => Object.entries(c.五行对照[observer]).map(([name, count]) =>
+    source(`compatibility.五行对照.${observer}.${name}`, count, `${observer}明五行 · ${name}`)));
   const summary = differences.length
     ? `明五行计数有差异的项目为${differences.join('、')}，只作为双方表达和安排的观察入口。`
     : '两方明五行计数逐项相同，仍需用现实互动核对彼此的需要。';
@@ -261,7 +264,7 @@ function elementsTheme(c) {
     id: 'elements',
     title: '明五行对照：节奏差异的观察入口',
     summary,
-    支持面: [item('elements-support', '可以把明五行差异转成具体的作息、表达和分工问题，逐项询问而不替对方下结论。', refs, '五行对照')],
+    支持面: [item('elements-support', '不论计数是否相同，都可以各自说说理想的作息和分工，再比较哪些安排适合两个人。', refs, '五行对照')],
     冲突面: [item('elements-conflict', '明五行计数不能直接说明谁应补足谁，也不能把数量差异改写成相处好坏。', refs, '五行对照')],
     核验问题: ['选一个最近反复出现的生活安排，分别写下自己的节奏和需要，再协商一个一周内可试行的做法。'],
     限制: [LIMITATIONS.elements, LIMITATIONS.boundary],
@@ -294,10 +297,10 @@ function buildInteractionReading({ personA, personB, compatibility }) {
 function themeParagraphs(reading) {
   return reading.interactionThemes.flatMap(theme => [
     `${theme.title}。${theme.summary}`,
-    `支持面：${theme.支持面.map(item => item.text).join('；')}`,
-    `冲突面：${theme.冲突面.map(item => item.text).join('；')}`,
-    `核验问题：${theme.核验问题.join('；')}`,
-    `限制：${theme.限制.join('；')}`,
+    `支持面：${theme.支持面.map(item => item.text).join('')}`,
+    `冲突面：${theme.冲突面.map(item => item.text).join('')}`,
+    `核验问题：${theme.核验问题.join('')}`,
+    `限制：${theme.限制.join('')}`,
   ]);
 }
 

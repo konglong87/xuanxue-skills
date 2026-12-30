@@ -93,3 +93,16 @@ node skills/love-marriage/scripts/calculate.js --chart ./chart-output/pair < pai
 - `skills/bazi/lib/visuals/model.js` 只投影通过研究校验的盘；五行、十神与地支关系复用 `core/ganzhi`。不由页面或模型重排四柱，不生成吉凶分数。
 - 生成时和浏览器使用同一套选择和海报渲染函数。运行 `npm test -- --runInBand skills/bazi`，检查两种折算法下的全部 160 个年份位置、两派日主、超范围、未知输入与防覆盖。`npm run test:e2e` 从 CLI 验证四个出图入口与各类结果图。
 - 版本 0.3.3 人工验收：1280、390、320 像素浏览器宽度，切换 2035–2044 大运 → 2041 辛酉 → 定位 2026 丙午；换日分盘从庚申切至己未；临界时间 2017-08-21 23:03 显示核实提示。实测 PNG 下载后复查图片尺寸、字符与四柱。此处测试的是命盘绘制，不是手相或奇门的真实图片识别。
+
+## 安装后打印与反馈
+
+```sh
+node "<技能目录>/scripts/calculate.js" --deliver "<新目录>" --pdf < input.json
+xuanxue-skills deliver --skill bazi --out ./result --pdf < input.json
+# 已有可信的本项目离线报告，无需再次计算
+xuanxue-skills pdf --input ./result/report.html --out ./another.pdf
+```
+
+`--pdf` 仅跟在 `--deliver` 或 `--chart` 的目录后。顶层 `status` 表示主交付状态。可选 PDF 单独看 `pdf.status`：`ready` 带 `path`、`bytes` 并填入 `visuals.pdf`；`unsupported` 表示无可用浏览器；`error` 表示打印失败。后两者仍可手动打印 HTML。单独 `pdf` 命令直接返回 PDF 回执，错误时非零退出。输出文件不得已存在。Chrome/Chromium 可设置 `XUANXUE_CHROME_PATH` 绝对路径；打印采用独立临时配置，不关闭沙箱。仅处理本项目生成的可信报告，格式检查不是对第三方 HTML 的安全认证。页码依赖浏览器的 CSS 分页支持。
+
+首页摘要标注初始视图的年界、换日和时钟等口径，不代替其他分盘；报告末尾展开「发现问题」可自行复制反馈模板。没有自动提交、远程表单或跟踪脚本。分享前删去姓名、时间、地点和文件路径，不要附完整命盘。

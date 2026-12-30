@@ -28,6 +28,8 @@ test('两侧问题一次性返回，不暴露已收集资料或回退成单人',
 
 test('四组换日组合逐项与独立完整排盘交叉核验，保留双方主派顺序', () => {
   const result = analyze({ personA, personB, targetYear });
+  expect(result.analysisContext.报告契约.章节).toContain('双人互动主题');
+  expect(result.analysisContext.报告契约.章节).not.toContain('奇门可选增强');
   expect(result.variants.map(v => v.id)).toEqual(['23:00/00:00', '23:00/23:00', '00:00/00:00', '00:00/23:00']);
   const charts = { personA: single({ ...personA, targetYear }), personB: single({ ...personB, targetYear }) };
   for (const variant of result.variants) {
@@ -68,10 +70,47 @@ test('四组换日组合逐项与独立完整排盘交叉核验，保留双方�
   const report = toStandardReport(result);
   expect(report.算出).toHaveLength(4);
   expect(report.边界).toEqual(expect.arrayContaining(REPORT_CONTRACT.disclaimer));
-  expect(report.依据).toContain(result.variants[0].compatibility.依据);
+  expect(report.依据.every(line => typeof line === 'string')).toBe(true);
+  for (const [name, rule] of Object.entries(result.variants[0].compatibility.依据)) {
+    expect(report.依据).toContain(`${name}：${rule}`);
+  }
+  expect(report.可供判读.filter(line => line.includes('组换日：'))).toEqual(result.variants.map((v, i) =>
+    `第${i + 1}组换日：甲方${v.personA.dayBoundary}，乙方${v.personB.dayBoundary}。`));
+  expect(report.可供判读.join('')).not.toMatch(/[。？！；]{2}|\[object Object\]/);
   expect(report.可供判读.join('')).toContain('支持面');
   expect(report.可供判读.join('')).toContain('冲突面');
   expect(report.可供判读.join('')).toContain('限制');
+});
+
+test('每组的支持、冲突和核验问题均以观察方看对方，证据路径可回到该组原值', () => {
+  const { variants } = analyze({ personA, personB, targetYear });
+  for (const variant of variants) {
+    const themes = variant.interaction.interactionThemes;
+    for (const theme of themes) {
+      for (const ref of theme.依据) {
+        expect(ref.value).toBeDefined();
+        expect(variant).toHaveProperty(ref.path, ref.value);
+      }
+    }
+    const day = themes.find(theme => theme.id === 'day-master');
+    const gods = themes.find(theme => theme.id === 'ten-gods');
+    for (const [key, observer, target] of [['甲看乙', '甲方', '乙方'], ['乙看甲', '乙方', '甲方']]) {
+      const relation = variant.compatibility.日主关系[key];
+      const pillars = variant.compatibility.互看十神[key];
+      for (const column of ['支持面', '冲突面']) {
+        const dayText = day[column].find(item => item.direction === key).text;
+        expect(dayText).toContain(`${observer}看${target}日主`);
+        expect(dayText).toContain(relation.生克);
+        expect(dayText).toContain(relation.十神);
+        const rows = gods[column].filter(item => item.direction === key);
+        expect(rows).toHaveLength(4);
+        pillars.forEach(({ 柱, 天干, 十神 }, i) => {
+          expect(rows[i].text).toContain(`${observer}看${target}${柱}柱，显干${天干}为${十神}`);
+        });
+      }
+      expect(gods.核验问题.some(text => text.startsWith(`${observer}看${target}`))).toBe(true);
+    }
+  }
 });
 
 test('仅一方分歧、同一性别、均无分歧和共用注入流年都支持', () => {

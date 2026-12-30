@@ -4,6 +4,7 @@ const {
   REPORT_CONTRACT,
   REPORT_SECTIONS,
   analyze,
+  toStandardReport,
 } = require('../lib/analyze');
 
 const BIRTH_INPUT = {
@@ -206,6 +207,17 @@ describe('婚恋领域判读上下文', () => {
     expect(JSON.stringify(enhancement)).not.toContain(injection);
     expect(enhancement.六害观察.find(item => item.名称 === '门破').provenance)
       .toEqual(expect.objectContaining({ provenanceRef: 'qimen:九宫[0].标记[0]' }));
+  });
+
+  test('单人有无奇门都不输出双人章节或互动判读', () => {
+    for (const input of [BIRTH_INPUT, { ...BIRTH_INPUT, qimen: qimenChart() }]) {
+      const result = analyze(input);
+      const sections = result.analysisContext.报告契约.章节;
+      expect(sections).toContain('奇门可选增强');
+      expect(sections).not.toContain('双人互动主题');
+      expect(result).not.toHaveProperty('variants');
+      expect(toStandardReport(result).可供判读.join('')).not.toMatch(/双人互动主题|甲看乙|乙看甲|16 组柱位/);
+    }
   });
 
   test('报告上下文只复用共享婚恋安全、证据规则与免责声明', () => {

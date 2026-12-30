@@ -28,6 +28,8 @@ printf '%s\n' '{"birthDate":"2024-02-10","birthTime":"00:30","longitude":120,"ut
 
 有私有附件能力且用户未要求纯文字时，默认一次计算同时交付图文报告 `visuals.report`、交互盘 `visuals.page`、结果图 `visuals.image` 和文字版 `visuals.text`，核验后优先展示报告链接和图片。不要把完整 JSON 当作用户报告。若只需交付附件，不需要模型再判读，可用本技能绝对路径 `scripts/calculate.js --deliver "<新目录>"` 从 stdin 读取同一 JSON；成功只返回状态与路径。需要核对结构化证据时用 `--chart`，不重复排盘。静态报告以原始请求为准，避免把切换后的视图当作报告原始口径。
 
+用户需要 PDF 时，在上述出图命令末尾加 `--pdf`。仅当 `pdf.status` 为 `ready` 才交付 `visuals.pdf`；否则说明未生成 PDF，仍交付已生成的离线报告和图片。不要上传命盘到第三方转换服务。
+
 支持私有附件且用户未要求纯文字时，第 2 步用 `node "<absolute-ziwei-skill-directory>/scripts/calculate.js" --chart "<新的私有目录>"`。输入可加整数 `targetYear`，不能早于所选排盘年。未指定时默认以 UTC+8 按对应的春节或立春取当前年，不早于排盘年。仅当两层校验通过且文件存在，交付 `visuals.image`（十二宫 SVG）和 `visuals.page`（离线 HTML，可点击宫位、切换大限流年、导出 PNG）。不把出生资料放入公开路径；不支持附件时只交付可核验文字。
 
 图页只画所选口径。点击宫位、切换大限或年份后，图下判读以标题中的本命宫、干支和年份为准；静态报告仍是生成时的目标年。另有分盘时必须说明差异。如需另一盘的图页或深入判读，以对应 `options` 独立重排，不把主盘的 `advanced` 套给分盘。
