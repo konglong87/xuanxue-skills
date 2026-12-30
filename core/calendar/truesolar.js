@@ -32,6 +32,9 @@ function resolveStandardMeridian({ utcOffsetMinutes, standardMeridian }) {
     throw new Error(`standardMeridian 须为有限数字，收到：${standardMeridian}`);
   }
 
+  if (hasStandardMeridian && (standardMeridian < -180 || standardMeridian > 210)) {
+    throw new Error('standardMeridian 须为 -180~210 之间的有限数字');
+  }
   if (utcOffsetMinutes === null && hasStandardMeridian) return standardMeridian;
   const derived = standardMeridianOf({ utcOffsetMinutes });
   if (!hasStandardMeridian) return derived;
@@ -70,4 +73,4 @@ function trueSolarTime({ datetime, longitude, utcOffsetMinutes, standardMeridian
   };
 }
 
-module.exports = { trueSolarTime, equationOfTime };
+module.exports = { trueSolarTime, equationOfTime, resolveStandardMeridian };

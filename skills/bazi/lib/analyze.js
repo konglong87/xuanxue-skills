@@ -126,7 +126,7 @@ function evidenceChain(chart, alternateChart) {
     },
     {
       算出: `起运、大运与 ${chart.目标流年.年份} 流年已计算，起运同时保留 ${cycles.起运流派.map(item => item.折算法).join('、')} 两派`,
-      依据: `大运顺逆取年干阴阳与性别，起运折算精度为 ${JSON.stringify(cycles.起运精度)}；流年以立春为界。`,
+      依据: `大运顺逆取年干阴阳与性别；交节差按固定 UTC+8 比较，起运公历按出生地民用时间加算。起运折算精度为 ${JSON.stringify(cycles.起运精度)}；流年以立春为界。`,
       可供判读: alternateChart
         ? '用于讨论主派阶段趋势；另一换日派必须从 alternateCalculation 的独立起运、大运与流年继续分析，两套结果并列披露。'
         : '用于讨论阶段趋势和目标年份的结构变化；两种起运折算法的时间差异必须并列披露。',
@@ -173,7 +173,6 @@ function buildAnalysisContext(chart, alternateChart, targetYearInjected) {
 // 默认目标年取「当前干支年」而非当前公历年：每年 1 月 1 日到立春之间两者相差一位，
 // 直接用公历年会把流年整体报错一位。用户显式给 targetYear 时原样采用，不做换算。
 function analyze(input, { now = new Date(), currentYear } = {}) {
-  const effectiveCurrentYear = currentYear ?? ganzhiYearOf(now);
   if (!isPlainObject(input)) {
     throw new Error('input 必须是非数组的普通对象');
   }
@@ -187,7 +186,7 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
   const targetYearInjected = isMissing(input.targetYear);
   const effectiveInput = {
     ...sourceInput,
-    targetYear: targetYearInjected ? effectiveCurrentYear : input.targetYear,
+    targetYear: targetYearInjected ? (currentYear ?? ganzhiYearOf(now)) : input.targetYear,
     options: {
       ...(sourceInput.options || {}),
       dayBoundary: researchPlan.dayBoundary,

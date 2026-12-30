@@ -3,7 +3,8 @@ const { TIANGAN, DIZHI, JIAZI } = require('../ganzhi/constants');
 const { shiShen } = require('../ganzhi/shishen');
 const { relation } = require('../ganzhi/relation');
 const { isValidDateTime, wallClockKey } = require('./civil-time');
-const { jieList } = require('./jieqi');
+const { civilJieList } = require('./jieqi');
+const { termClockAt } = require('./time-context');
 
 const GENDER_CODES = { male: 1, female: 0 };
 const SECTS = [
@@ -53,50 +54,11 @@ function exactSect2Start(solar, eightChar, genderCode) {
   return { year, month, day, hour: remaining * 2, forward };
 }
 
-function flowYearDetails(flowYear) {
+function sect1Start(eightChar, genderCode) {
+  const yun = eightChar.getYun(genderCode, 1);
   return {
-    年份: flowYear.getYear(),
-    虚岁: flowYear.getAge(),
-    干支: flowYear.getGanZhi(),
-  };
-}
-
-function cyclePeriod(daYun, includeFlowYears = true) {
-  const period = {
-    起始年份: daYun.getStartYear(),
-    结束年份: daYun.getEndYear(),
-    起始虚岁: daYun.getStartAge(),
-    结束虚岁: daYun.getEndAge(),
-  };
-  if (!includeFlowYears) return period;
-  return {
-    干支: daYun.getGanZhi(),
-    ...period,
-    流年: daYun.getLiuNian(10).map(flowYearDetails),
-  };
-}
-
-function normalizeChildhood(period) {
-  return period.结束年份 < period.起始年份 || period.结束虚岁 < period.起始虚岁
-    ? null
-    : period;
-}
-
-function schoolDetails(eightChar, genderCode, { sect, 折算法 }, count, birthYear) {
-  const yun = eightChar.getYun(genderCode, sect);
-  const allPeriods = yun.getDaYun(count + 1);
-  return {
-    sect,
-    折算法,
-    起运年: yun.getStartYear(),
-    起运月: yun.getStartMonth(),
-    起运日: yun.getStartDay(),
-    起运时: yun.getStartHour(),
-    顺排: yun.isForward(),
-    起运公历: yun.getStartSolar().toYmdHms(),
-    出生年份: birthYear,
-    童限: normalizeChildhood(cyclePeriod(allPeriods[0], false)),
-    大运: allPeriods.slice(1, count + 1).map(period => cyclePeriod(period)),
+    year: yun.getStartYear(), month: yun.getStartMonth(), day: yun.getStartDay(),
+    hour: yun.getStartHour(), forward: yun.isForward(),
   };
 }
 
@@ -139,10 +101,10 @@ function buildCyclePeriods({ birthYear, startYear, monthPillar, forward, count }
   return { 童限, 大运 };
 }
 
-function sect2SchoolDetails(solar, eightChar, genderCode, school, count) {
-  const start = exactSect2Start(solar, eightChar, genderCode);
-  const startSolar = addStartOffset(solar, start);
-  const birthYear = solar.getYear();
+function schoolDetails({ civilSolar, eightChar, start, school, count }) {
+  // 交节差在同一 UTC+8 表上算；起运公历和虚岁按出生地原始墙钟做日历加法。
+  const startSolar = addStartOffset(civilSolar, start);
+  const birthYear = civilSolar.getYear();
   const periods = buildCyclePeriods({
     birthYear,
     startYear: startSolar.getYear(),
@@ -164,8 +126,9 @@ function sect2SchoolDetails(solar, eightChar, genderCode, school, count) {
   };
 }
 
-function luckCycles({ datetime, gender, count = DEFAULT_CYCLE_COUNT } = {}) {
-  if (!isValidDateTime(datetime)) {
+// 单独调用时 datetime 表示 UTC+8 节气钟，默认也作为出生地民用时间。
+function luckCycles({ datetime, civilBirth = datetime, gender, count = DEFAULT_CYCLE_COUNT } = {}) {
+  if (!isValidDateTime(datetime) || !isValidDateTime(civilBirth)) {
     throw new Error(`datetime 须为合法 Date 或民用时间值对象，收到：${datetime}`);
   }
   if (!Object.hasOwn(GENDER_CODES, gender)) {
@@ -177,12 +140,15 @@ function luckCycles({ datetime, gender, count = DEFAULT_CYCLE_COUNT } = {}) {
 
   const solar = solarFromDateTime(datetime);
   const eightChar = solar.getLunar().getEightChar();
+  const civilSolar = solarFromDateTime(civilBirth);
+  const genderCode = GENDER_CODES[gender];
   return {
     性别: gender,
     起运精度: { ...START_PRECISION },
-    起运流派: SECTS.map(school => (school.sect === 2
-      ? sect2SchoolDetails(solar, eightChar, GENDER_CODES[gender], school, count)
-      : schoolDetails(eightChar, GENDER_CODES[gender], school, count, solar.getYear()))),
+    起运流派: SECTS.map(school => schoolDetails({
+      civilSolar, eightChar, school, count,
+      start: school.sect === 2 ? exactSect2Start(solar, eightChar, genderCode) : sect1Start(eightChar, genderCode),
+    })),
   };
 }
 
@@ -192,10 +158,11 @@ function ganzhiYearOf(datetime) {
   if (!isValidDateTime(datetime)) {
     throw new Error(`datetime 须为合法 Date 或民用时间值对象，收到：${datetime}`);
   }
-  const civilYear = datetime.getFullYear();
-  const lichun = jieList(civilYear).find(item => item.名 === LICHUN);
+  const clock = datetime instanceof Date ? termClockAt(datetime) : datetime;
+  const civilYear = clock.getFullYear();
+  const lichun = civilJieList(civilYear).find(item => item.名 === LICHUN);
   if (!lichun) throw new Error(`找不到 ${civilYear} 年的立春`);
-  return wallClockKey(datetime) < wallClockKey(lichun.时刻) ? civilYear - 1 : civilYear;
+  return wallClockKey(clock) < wallClockKey(lichun.时刻) ? civilYear - 1 : civilYear;
 }
 
 function annualCycle(targetYear, dayStem, dayBranch) {

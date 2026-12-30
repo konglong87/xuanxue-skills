@@ -1,6 +1,7 @@
 const { chartDetails } = require('../ganzhi/chart');
 const { parseCivilDateTime } = require('./civil-time');
-const { fourPillars } = require('./pillars');
+const { pillarsForTime } = require('./pillars');
+const { birthTimeContext } = require('./time-context');
 const { luckCycles, annualCycle } = require('./cycles');
 
 const DEFAULT_DAY_BOUNDARY = '23:00';
@@ -44,24 +45,14 @@ function baziChart({
     dayBoundary: options.dayBoundary === undefined ? DEFAULT_DAY_BOUNDARY : options.dayBoundary,
     useTrueSolar: options.useTrueSolar === undefined ? true : options.useTrueSolar,
   };
-  const 四柱结果 = fourPillars({
-    datetime,
-    longitude,
-    options: {
-      ...effectiveOptions,
-      utcOffsetMinutes,
-      standardMeridian,
-    },
-  });
+  const time = birthTimeContext(datetime, { longitude, utcOffsetMinutes, standardMeridian }, effectiveOptions.useTrueSolar);
+  const 四柱结果 = pillarsForTime(time, effectiveOptions.dayBoundary);
   const pillars = {
     年: 四柱结果.年,
     月: 四柱结果.月,
     日: 四柱结果.日,
     时: 四柱结果.时,
   };
-  const cycleDateTime = 四柱结果.真太阳时信息
-    ? 四柱结果.真太阳时信息.真太阳时
-    : datetime;
   const 目标流年 = annualCycle(targetYear, pillars.日[0], pillars.日[1]);
 
   return {
@@ -78,7 +69,7 @@ function baziChart({
     },
     四柱结果,
     命盘详情: chartDetails(pillars),
-    起运大运: luckCycles({ datetime: cycleDateTime, gender }),
+    起运大运: luckCycles({ datetime: time.termClock, civilBirth: datetime, gender }),
     目标流年,
   };
 }

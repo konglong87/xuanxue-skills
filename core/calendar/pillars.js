@@ -1,8 +1,8 @@
 const lunar = require('../../vendor/lunar-javascript');
 const { TIANGAN, DIZHI } = require('../ganzhi/constants');
-const { addDateTimeDays, isValidDateTime, wallClockKey } = require('./civil-time');
-const { jieList } = require('./jieqi');
-const { trueSolarTime } = require('./truesolar');
+const { addDateTimeDays, wallClockKey } = require('./civil-time');
+const { civilJieList } = require('./jieqi');
+const { birthTimeContext } = require('./time-context');
 
 const SHICHEN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 const DAY_BOUNDARIES = ['23:00', '00:00'];
@@ -24,7 +24,7 @@ function jieBefore(referenceTime) {
   const key = wallClockKey(referenceTime);
   const year = referenceTime.getFullYear();
   const candidates = [year - 1, year, year + 1]
-    .flatMap(jieList)
+    .flatMap(civilJieList)
     .map(item => ({ 名: item.名, key: wallClockKey(item.时刻), 年: item.时刻.getFullYear() }))
     .sort((left, right) => left.key - right.key);
   const hit = candidates.filter(item => item.key <= key).at(-1);
@@ -62,12 +62,12 @@ function dayPillar(date) {
   ).getLunar().getDayInGanZhi();
 }
 
-function calculateSchool({ referenceTime, dayBoundary }) {
+function calculateSchool({ referenceTime, dayBoundary, yearMonth }) {
   const hour = referenceTime.getHours();
   const dayOffset = dayBoundary === '23:00' && hour >= 23 ? 1 : 0;
   const dayReference = addDateTimeDays(referenceTime, dayOffset);
 
-  const { 年, 月 } = yearMonthPillars(referenceTime);
+  const { 年, 月 } = yearMonth;
   const 日 = dayPillar(dayReference);
   const branchIndex = shichenIndex(hour);
   const 时 = TIANGAN[(ziHourStemIndex(日[0]) + branchIndex) % TIANGAN.length] + SHICHEN[branchIndex];
@@ -75,42 +75,27 @@ function calculateSchool({ referenceTime, dayBoundary }) {
 }
 
 function fourPillars({ datetime, longitude, options = {} } = {}) {
-  if (!isValidDateTime(datetime)) {
-    throw new Error(`datetime 须为合法 Date，收到：${datetime}`);
-  }
+  const time = birthTimeContext(datetime, { ...options, longitude }, options.useTrueSolar !== false);
+  return pillarsForTime(time, options.dayBoundary);
+}
 
-  const useTrueSolar = options.useTrueSolar !== false;
-  if (useTrueSolar && (typeof longitude !== 'number' || Number.isNaN(longitude))) {
-    throw new Error('启用真太阳时校正时必须提供经度（longitude）');
-  }
-
-  const dayBoundary = options.dayBoundary || '23:00';
+function pillarsForTime({ termClock, referenceTime, solar }, dayBoundary = DAY_BOUNDARIES[0]) {
   if (!DAY_BOUNDARIES.includes(dayBoundary)) {
     throw new Error(`dayBoundary 只能是 '23:00' 或 '00:00'，收到：${dayBoundary}`);
   }
-
-  let referenceTime = datetime;
-  let 真太阳时信息 = null;
-  if (useTrueSolar) {
-    真太阳时信息 = trueSolarTime({
-      datetime,
-      longitude,
-      utcOffsetMinutes: options.utcOffsetMinutes,
-      standardMeridian: options.standardMeridian,
-    });
-    referenceTime = 真太阳时信息.真太阳时;
-  }
-
-  const selected = calculateSchool({ referenceTime, dayBoundary });
+  const yearMonth = yearMonthPillars(termClock);
+  const selected = calculateSchool({ referenceTime, dayBoundary, yearMonth });
   const otherBoundary = dayBoundary === '23:00' ? '00:00' : '23:00';
-  const other = calculateSchool({ referenceTime, dayBoundary: otherBoundary });
+  const other = calculateSchool({ referenceTime, dayBoundary: otherBoundary, yearMonth });
 
   return {
     ...selected,
-    真太阳时信息,
+    真太阳时信息: solar,
     采用规则: {
       dayBoundary,
-      useTrueSolar,
+      useTrueSolar: solar !== null,
+      节气参考时间: termClock.toString(),
+      节气时区: 'UTC+08:00',
       说明: dayBoundary === '23:00'
         ? '子时换日：23:00 起算为次日，依十二时辰制以子时为日首（多数派）'
         : '子夜换日：00:00 起算为次日，依现代计时以午夜为日首',
@@ -123,4 +108,4 @@ function fourPillars({ datetime, longitude, options = {} } = {}) {
   };
 }
 
-module.exports = { fourPillars };
+module.exports = { fourPillars, pillarsForTime };

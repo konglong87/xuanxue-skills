@@ -1045,16 +1045,23 @@ function toStandardReport(result) {
     });
   }
   const rendered = result.renderedReport;
-  const evidence = rendered?.domains
-    ? Object.entries(rendered.domains).map(([domain, section]) => ({ domain, ...section }))
-    : [];
+  // 图片和观察通过校验不等于报告通过；内部 observations 可能包含审计元数据。
+  if (result.reportValidated !== true || !Array.isArray(rendered?.observations) || !rendered.domains) {
+    return standardReport({
+      status: 'needs_input',
+      input: result.quality,
+      missing: ['report'],
+      questions: ['请补齐手相报告并重新校验。'],
+      boundaries: ['未取得通过校验的完整报告，停止判读。'],
+    });
+  }
   return standardReport({
     input: result.quality,
-    calculated: rendered?.observations || result.observations,
-    evidence,
+    calculated: rendered.observations,
+    evidence: Object.entries(rendered.domains).map(([domain, section]) => ({ domain, ...section })),
     interpretation: ['只引用通过契约校验的观察证据。'],
     actions: ['补充清晰图片或现实记录进行复核。'],
-    boundaries: [rendered?.healthText, rendered?.disclaimer].filter(Boolean),
+    boundaries: [rendered.healthText, rendered.disclaimer].filter(Boolean),
   });
 }
 

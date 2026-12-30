@@ -4,7 +4,7 @@ const { luckCycles, annualCycle, ganzhiYearOf } = require('../cycles');
 const { fourPillars } = require('../pillars');
 
 describe('起运、大运与流年', () => {
-  test('Steve Jobs 真太阳时同时返回两种起运折算法与逆排大运', () => {
+  test('直接以节气表墙钟调用时保留两种起运折算法与逆排大运', () => {
     const datetime = parseCivilDateTime({ date: '1955-02-24', time: '18:51:28' });
     const result = luckCycles({ datetime, gender: 'male', count: 2 });
 

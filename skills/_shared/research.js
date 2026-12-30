@@ -206,7 +206,7 @@ function buildResearchContext({ input, calculation, alternateCalculation, plan }
       {
         id: 'calendar-boundary',
         status: 'passed',
-        detail: '按立春节气定年、按节定月，并保留精确节气边界。',
+        detail: '按立春节气定年、按节定月；交节和起运差按固定 UTC+8 比较，真太阳时只参与日时。',
       },
       {
         id: 'true-solar-time',

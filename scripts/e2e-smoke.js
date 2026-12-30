@@ -9,6 +9,10 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { qimenInput, palmInput } = require('../tests/fixtures/skill-inputs');
 const TARGET_YEAR = 2026;
+const LICHUN_SAMPLE = Object.freeze({
+  birthDate: '2024-02-04', birthTime: '08:30', utcOffsetMinutes: 0,
+  longitude: 0, gender: 'male', targetYear: TARGET_YEAR,
+});
 const checks = {
   core: 0,
   baziCli: 0,
@@ -56,6 +60,14 @@ function verifyCore() {
   check('core', () => assert.equal(typeof core.ziwei.ziweiChart, 'function'));
 }
 
+function checkLichun(calculation) {
+  const { 年, 月, 采用规则 } = calculation.四柱结果;
+  assert.deepEqual([年, 月, 采用规则.节气参考时间], ['甲辰', '丙寅', '2024-02-04T16:30:00']);
+  assert.deepEqual(calculation.起运大运.起运流派.map(s => [s.顺排, s.大运[0].干支]), [
+    [true, '丁卯'], [true, '丁卯'],
+  ]);
+}
+
 function verifyBaziCli() {
   const { buildReport } = require('../skills/bazi/lib/analyze');
   const fixtures = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/celebrity-bazi.json'), 'utf8'));
@@ -81,6 +93,8 @@ function verifyBaziCli() {
     日: result.calculation.四柱结果.日,
     时: result.calculation.四柱结果.时,
   }, person.expectedPillars));
+  const overseas = runBaziCli(JSON.stringify(LICHUN_SAMPLE));
+  check('baziCli', () => checkLichun(JSON.parse(overseas.stdout).calculation));
   const report = buildReport(result);
   check('baziCli', () => assert.equal(report.status, 'ready'));
   check('baziCli', () => assert.match(report.综合.算出, /四柱为/));
@@ -119,6 +133,7 @@ function verifyDomains() {
   invalidChart.九宫.pop();
 
   [analyzeLove, analyzeWealth].forEach(analyze => {
+    check('domains', () => checkLichun(analyze(LICHUN_SAMPLE).bazi.calculation));
     const original = clone(birth);
     const plain = analyze(birth);
     check('domains', () => assert.equal(plain.status, 'ready'));

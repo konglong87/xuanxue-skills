@@ -1,30 +1,20 @@
 'use strict';
-const { solarToLunar, trueSolarTime, ganzhiYearOf } = require('../calendar');
-const { parseCivilDateTime, addDateTimeDays, dateTimeValueOf, dateFromTimeValue } = require('../calendar/civil-time');
+const { solarToLunar, ganzhiYearOf } = require('../calendar');
+const { parseCivilDateTime, addDateTimeDays } = require('../calendar/civil-time');
 const { TIANGAN, DIZHI } = require('../ganzhi/constants');
 const { DAY_BOUNDARIES, YEAR_BOUNDARIES } = require('./policy');
 const { normalizeBirthInput } = require('./birth-input');
 const { ziweiChart } = require('./chart');
 const { deepFreeze } = require('../_shared/objects');
 
-const MINUTE_MS = 60_000;
-const TERM_OFFSET_MINUTES = 480; // core/calendar solar terms are expressed in Beijing wall time.
+const { birthTimeContext } = require('../calendar/time-context');
 const GANZHI_EPOCH_YEAR = 4;
 function atYear(year) {
   const ordinal = ((year - GANZHI_EPOCH_YEAR) % 60 + 60) % 60;
   return { yearStem: TIANGAN[ordinal % TIANGAN.length], yearBranch: DIZHI[ordinal % DIZHI.length] };
 }
-function prepareTime(input) {
-  const civil = parseCivilDateTime({ date: input.birthDate, time: input.birthTime });
-  // Validate and resolve timezone even when using uncorrected civil time.
-  const solar = trueSolarTime({ datetime: civil, longitude: input.longitude,
-    utcOffsetMinutes: input.utcOffsetMinutes, standardMeridian: input.standardMeridian });
-  const offset = input.utcOffsetMinutes ?? input.standardMeridian * 4;
-  const termClock = dateFromTimeValue(civil, dateTimeValueOf(civil) + (TERM_OFFSET_MINUTES - offset) * MINUTE_MS);
-  return { civil, solar, lichunYear: ganzhiYearOf(termClock) };
-}
 function calculateVariant(input, time, policies) {
-  const reference = policies.useTrueSolar ? time.solar.真太阳时 : time.civil;
+  const reference = time.referenceTime;
   const advance = policies.dayBoundary === '23:00' && reference.getHours() >= 23;
   const date = addDateTimeDays(reference, advance ? 1 : 0);
   const lunar = solarToLunar({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() });
@@ -44,7 +34,9 @@ function birthChart(input, options) {
   if (normalized.missing.length) throw new Error('出生资料不完整，不能排盘');
   const source = normalized.input;
   const policies = normalized.policies;
-  const time = prepareTime(source);
+  const civil = parseCivilDateTime({ date: source.birthDate, time: source.birthTime });
+  const clocks = birthTimeContext(civil, source, policies.useTrueSolar);
+  const time = { ...clocks, lichunYear: ganzhiYearOf(clocks.termClock) };
   const selected = calculateVariant(source, time, policies);
   const alternatives = [];
   for (const dayBoundary of DAY_BOUNDARIES) {

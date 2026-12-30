@@ -1,5 +1,7 @@
 const lunar = require('../../vendor/lunar-javascript');
 
+const { parseCivilDateTime } = require('./civil-time');
+
 const JIE12 = ['立春', '惊蛰', '清明', '立夏', '芒种', '小暑', '立秋', '白露', '寒露', '立冬', '大雪', '小寒'];
 const DAY_MS = 86_400_000;
 const INTERNAL_NAMES = {
@@ -11,30 +13,31 @@ const INTERNAL_NAMES = {
   SHUANG_JIANG: '霜降', LI_DONG: '立冬', XIAO_XUE: '小雪', DA_XUE: '大雪',
 };
 
-function toDate(solar) {
-  return new Date(
-    solar.getYear(),
-    solar.getMonth() - 1,
-    solar.getDay(),
-    solar.getHour(),
-    solar.getMinute(),
-    solar.getSecond(),
-  );
+// 一次年中查询已含相邻冬至和次年初节气。先按历表原始年份筛选，避免
+// 本机 Date 在夏令时跳时区间把不存在的当地墙钟自动推后一小时。
+function termsOfYear(year) {
+  if (!Number.isInteger(year)) throw new Error(`年份须为整数：${year}`);
+  const table = lunar.Solar.fromYmd(year, 7, 1).getLunar().getJieQiTable();
+  return Object.entries(table).filter(([, solar]) => solar.getYear() === year)
+    .map(([key, solar]) => {
+      const 名 = INTERNAL_NAMES[key] || key;
+      return { 名, 是节: JIE12.includes(名), solar };
+    }).sort((a, b) => a.solar.toYmdHms().localeCompare(b.solar.toYmdHms()));
 }
 
+function civilJieList(year) {
+  return termsOfYear(year).filter(item => item.是节).map(({ 名, solar }) => {
+    const [date, time] = solar.toYmdHms().split(' ');
+    return { 名, 时刻: parseCivilDateTime({ date, time }) };
+  });
+}
+
+// 兼容旧历表查询接口，仍以本地 Date 承载表上读数；排盘内部不使用该接口。
 function jieqiTable(year) {
-  if (!Number.isInteger(year)) throw new Error(`年份须为整数：${year}`);
-  const seen = new Map();
-  for (let month = 1; month <= 12; month++) {
-    const table = lunar.Lunar.fromDate(new Date(year, month - 1, 15)).getJieQiTable();
-    for (const [rawName, solar] of Object.entries(table)) {
-      const name = INTERNAL_NAMES[rawName] || rawName;
-      const date = toDate(solar);
-      if (date.getFullYear() !== year) continue;
-      seen.set(`${name}:${date.getTime()}`, { 名: name, 时刻: date, 是节: JIE12.includes(name) });
-    }
-  }
-  return [...seen.values()].sort((left, right) => left.时刻 - right.时刻);
+  return termsOfYear(year).map(({ 名, 是节, solar }) => ({
+    名, 是节, 时刻: new Date(solar.getYear(), solar.getMonth() - 1, solar.getDay(),
+      solar.getHour(), solar.getMinute(), solar.getSecond()),
+  }));
 }
 
 function jieList(year) {
@@ -61,4 +64,4 @@ function nextJie(date) {
   return { ...hit, 相差天数: +((hit.时刻 - date) / DAY_MS).toFixed(4) };
 }
 
-module.exports = { jieqiTable, jieList, prevJie, nextJie, JIE12 };
+module.exports = { civilJieList, jieqiTable, jieList, prevJie, nextJie, JIE12 };

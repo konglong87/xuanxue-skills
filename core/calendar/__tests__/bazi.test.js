@@ -35,31 +35,33 @@ describe('完整八字确定性命盘', () => {
     expect(result.目标流年.干支).toBe('丙午');
   });
 
-  test('Steve Jobs 真太阳时按精确秒差计算两派起运', () => {
+  test('Steve Jobs 真太阳时只定日时，起运按出生瞬间与交节时刻之差', () => {
     const jobs = FIXTURES.find(item => item.name === 'Steve Jobs');
     const result = baziChart(fixtureInput(jobs));
     const [sect1, sect2] = result.起运大运.起运流派;
 
     expect(result.四柱结果.真太阳时信息.真太阳时.toString()).toBe('1955-02-24T18:51:28');
+    // PST 2/24 19:15 = UTC+8 2/25 11:15。上节 2/4 22:17:36，实差 29577.4 分钟。
+    // 分钟法为 6*4320 + 10*360 + 4*12 + 9，时辰法为 20 天又 7 个时辰。
     expect(sect1).toMatchObject({
-      sect: 1, 顺排: false, 起运年: 6, 起运月: 7, 起运日: 10, 起运时: 0,
+      sect: 1, 顺排: false, 起运年: 6, 起运月: 10, 起运日: 10, 起运时: 0, 起运公历: '1962-01-03 19:15:00',
     });
     expect(sect2).toMatchObject({
-      sect: 2, 顺排: false, 起运年: 6, 起运月: 7, 起运日: 12, 起运时: 20,
+      sect: 2, 顺排: false, 起运年: 6, 起运月: 10, 起运日: 4, 起运时: 18, 起运公历: '1961-12-29 13:15:00',
     });
     expect(sect1.大运[0]).toMatchObject({
-      干支: '丁丑', 起始年份: 1961, 结束年份: 1970, 起始虚岁: 7, 结束虚岁: 16,
+      干支: '丁丑', 起始年份: 1962, 结束年份: 1971, 起始虚岁: 8, 结束虚岁: 17,
     });
     expect(result.目标流年).toMatchObject({ 年份: 2026, 干支: '丙午' });
   });
 
-  test('关闭真太阳时后四柱和大运都使用出生民用时间', () => {
+  test('关闭真太阳时不改变交节差与起运', () => {
     const jobs = FIXTURES.find(item => item.name === 'Steve Jobs');
     const result = baziChart({ ...fixtureInput(jobs), options: { useTrueSolar: false, dayBoundary: '00:00' } });
 
     expect(result.四柱结果.采用规则).toMatchObject({ useTrueSolar: false, dayBoundary: '00:00' });
     expect(result.四柱结果.真太阳时信息).toBeNull();
-    expect(result.起运大运.起运流派[1]).toMatchObject({ 起运年: 6, 起运月: 7, 起运日: 14, 起运时: 18 });
+    expect(result.起运大运.起运流派[1]).toMatchObject({ 起运年: 6, 起运月: 10, 起运日: 4, 起运时: 18 });
   });
 
   test('input 记录实际采用的时区、经线、坐标与选项', () => {

@@ -23,6 +23,7 @@ const {
   VISUAL_TRAITS_BY_FEATURE,
   validatePalmContract,
   reviewPalmSession,
+  toStandardReport,
 } = contract;
 
 const clearImage = hand => ({
@@ -487,6 +488,54 @@ describe('图片、观察与覆盖', () => {
     const cyclic = validInput(['left'], false);
     cyclic.coverageManifest.left.loop = cyclic.coverageManifest;
     expect(() => validatePalmContract(cyclic)).toThrow(/未知字段.*loop|loop.*不允许/);
+  });
+});
+
+describe('手相标准报告输出门禁', () => {
+  test.each([
+    ['partial', ['left']],
+    ['complete', ['left', 'right']],
+  ])('%s 只有报告通过校验后才输出脱敏观察', (status, hands) => {
+    const input = validInput(hands, false);
+    const hand = hands[hands.length - 1];
+    input.coverageManifest[hand].specialMarks = 'inspected';
+    input.observations.splice(-1, 0, observation(hand, 'custom', 'lines', 'special-mark', '四方纹', {
+      source: 'https://example.com/palm-source', school: '示例流派',
+      locationType: 'mount', locationSubject: '木星丘',
+    }));
+    const observed = validatePalmContract(input);
+    expect(observed).toMatchObject({ status, reportValidated: false });
+    const pending = toStandardReport(observed);
+    expect(JSON.stringify(pending)).not.toMatch(/palm-source|示例流派|四方纹/);
+    expect(pending).toMatchObject({
+      status: 'needs_input', missing: ['report'], 算出: [], 依据: [], 可供判读: [], 行动: [],
+    });
+
+    const validated = validatePalmContract({ ...input, report: report(input.observations, hands.length === 2) });
+    const ready = toStandardReport(validated);
+    expect(ready.status).toBe('ready');
+    expect(ready.算出).toEqual(validated.renderedReport.observations);
+    expect(ready.依据.map(item => item.domain)).toEqual(REPORT_DOMAINS);
+    expect(ready.边界).toEqual([SAFE_HEALTH_TEXT, REQUIRED_DISCLAIMER]);
+    expect(JSON.stringify(ready)).not.toMatch(/palm-source|示例流派|四方纹/);
+  });
+
+  test('校验标志或渲染观察缺失时不得回退到内部观察', () => {
+    const result = validatePalmContract(validInput());
+    for (const patch of [
+      { reportValidated: false },
+      { renderedReport: undefined },
+      { renderedReport: { ...result.renderedReport, observations: undefined } },
+    ]) {
+      expect(toStandardReport({ ...result, ...patch })).toMatchObject({ status: 'needs_input', 算出: [] });
+    }
+  });
+
+  test('图片质量门禁优先，保留原有补拍提示', () => {
+    const result = validatePalmContract({ images: [] });
+    expect(toStandardReport(result)).toMatchObject({
+      status: 'needs_input', 算出: result.quality.issues, 边界: [result.notice],
+    });
   });
 });
 

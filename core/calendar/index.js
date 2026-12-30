@@ -1,8 +1,8 @@
 const jieqi = require('./jieqi');
 const lunar = require('./lunar');
 const { parseCivilDateTime, standardMeridianOf } = require('./civil-time');
-const truesolar = require('./truesolar');
-const pillars = require('./pillars');
+const { trueSolarTime, equationOfTime } = require('./truesolar');
+const { fourPillars } = require('./pillars');
 const cycles = require('./cycles');
 const bazi = require('./bazi');
 
@@ -36,8 +36,9 @@ module.exports = {
   ...lunar,
   parseCivilDateTime,
   standardMeridianOf,
-  ...truesolar,
-  ...pillars,
+  trueSolarTime,
+  equationOfTime,
+  fourPillars,
   ...cycles,
   ...bazi,
   format,

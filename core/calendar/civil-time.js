@@ -39,6 +39,10 @@ class CivilDateTime {
   }
 }
 
+function civilFromMillis(value) {
+  return new CivilDateTime(value);
+}
+
 function isCivilDateTime(value) {
   return value instanceof CivilDateTime;
 }
@@ -122,6 +126,7 @@ function standardMeridianOf({ utcOffsetMinutes } = {}) {
 }
 
 module.exports = {
+  civilFromMillis,
   addDateTimeDays,
   dateTimeValueOf,
   dateFromTimeValue,
