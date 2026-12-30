@@ -694,18 +694,18 @@
     },
     {
       "path": "skills/palm/SKILL.md",
-      "sha256": "3ba97b82bfafc82a0a32d8fcd7e588e8b40ec071a50d0fcce0d0e5181a8b823d",
-      "bytes": 4664
+      "sha256": "87d1310a18d45512b94d83f206276a9fa30e1322b974f8dc2700f8e02d8ddcd3",
+      "bytes": 4671
     },
     {
       "path": "skills/palm/__tests__/contract.test.js",
-      "sha256": "93099589c38db7056889c77f37229d525c48565f22ce119dd00fb97a1c6adf78",
-      "bytes": 33496
+      "sha256": "c515e7950000344b4a0b5f81d9f8eeb8883c6a9d2b679ed792f6dcaeacb0291c",
+      "bytes": 40544
     },
     {
       "path": "skills/palm/lib/contract.js",
-      "sha256": "c8fae0091a69b548e5a22dbc93252accdb8753bb5d7a8ded80bc1e9fa7319be1",
-      "bytes": 43948
+      "sha256": "9abecb88d334162d1e33f3297ebd5e88d025a79b819395851238e9ebe3ae5648",
+      "bytes": 43891
     },
     {
       "path": "skills/palm/lib/validators.js",
@@ -714,33 +714,33 @@
     },
     {
       "path": "skills/palm/methodology.md",
-      "sha256": "5763004efa29deaf52924fe24e612cffa5fcf16dfced7171588e606ffcd47882",
-      "bytes": 11531
+      "sha256": "8f9a136795665f56cb960b116a9a77f18f004fd590422c7965ac5564e0b43dcb",
+      "bytes": 11797
     },
     {
       "path": "skills/palm/templates/report.md",
-      "sha256": "f2ede15886e2f07e2735d3aa47e70d1d88ec6a75a88ffffd5f28e31b0564dfd2",
-      "bytes": 2616
+      "sha256": "5cdaa67b3f7e118c14319f15574e464021025297e1936f4921bbc6c29ca089a5",
+      "bytes": 2990
     },
     {
       "path": "skills/qimen/SKILL.md",
-      "sha256": "edb67e589b539592918ce3cdebf8d2abb3e405b31dd82be40a962f54ffdb89a5",
-      "bytes": 3332
+      "sha256": "f28d6aab5a02457617c36252a0e9cd7008eecd76566c762a1e25fed70a25ea6f",
+      "bytes": 4238
     },
     {
       "path": "skills/qimen/__tests__/chart.test.js",
-      "sha256": "14af96d1235b2bde28d5a54864dac5c8dd50b62f610f0fee310991b7013c978e",
-      "bytes": 21236
+      "sha256": "4f9318a49857772d1f9e59f1f372fdc3f929fcc3d7c442bcd8e80d30b5b6d2eb",
+      "bytes": 29869
     },
     {
       "path": "skills/qimen/lib/chart.js",
-      "sha256": "be245befb2dfa32514114f3a4bcd70f26f5d16f9df03ed4a24f98ba896b96d4a",
-      "bytes": 19981
+      "sha256": "2fb570476fc48e87377319387d426845b42ad29875363a618ba331f31055f236",
+      "bytes": 22125
     },
     {
       "path": "skills/qimen/methodology.md",
-      "sha256": "f684005d24fce319b78e1416b07c2a3baa50c3b8cb08fab386ec4dd095ece81b",
-      "bytes": 3855
+      "sha256": "6f54495673b2a58645f221828b7821938d2cddb764ac59aa2323566939a3bc55",
+      "bytes": 5511
     },
     {
       "path": "skills/qimen/templates/report.md",

@@ -17,6 +17,7 @@ const {
   REPORT_DOMAINS,
   REQUIRED_DISCLAIMER,
   SAFE_HEALTH_TEXT,
+  SINGLE_EVIDENCE_NOTICE,
   SPECIAL_MARK_LOCATION_TYPES,
   SPECIAL_MARKS,
   VISUAL_TRAITS,
@@ -760,11 +761,144 @@ describe('受控报告渲染', () => {
 });
 
 describe('单点判断防线', () => {
-  test('同一切面内不得把同一条 observation 重复引用为两条结论', () => {
+  const lineCases = [['career', '事业线'], ['relationships', '感情线']];
+
+  function traitCombinations(featureType, groups) {
+    expect(groups.flat().sort()).toEqual([...VISUAL_TRAITS_BY_FEATURE[featureType]].sort());
+    return groups.reduce((rows, group) => rows.flatMap(row => [
+      row, ...group.map(trait => [...row, trait]),
+    ]), [[]]).filter(row => row.length);
+  }
+
+  // 按文档独立构造可满足的报告，不读取实现内部的解释规则。
+  function lineInput(domain, subject, traits = ['faint', 'continuous'], hands = ['left']) {
+    const input = validInput(hands);
+    const line = input.observations.find(item => item.subject === subject);
+    line.visualTraits = traits;
+    const { domains } = input.report;
+    if (!traits.includes('continuous')) domains[domain].strengths = [noEvidenceItem()];
+    if (traits.includes('faint') || traits.includes('broken')) {
+      domains[domain].risks = [reportItem(line, domain, 'risks')];
+      if (domain === 'career') {
+        domains['wealth-social'].risks = [reportItem(line, 'wealth-social', 'risks')];
+      }
+    }
+    return input;
+  }
+
+  test.each(lineCases)('%s：一条偏浅且连续的观察可双向引用，仍只算一个证据', (domain, subject) => {
+    const input = lineInput(domain, subject);
+    const result = validatePalmContract(input);
+    expect(result).toMatchObject({ status: 'partial', reportValidated: true });
+    const section = result.renderedReport.domains[domain];
+    const id = input.observations.find(item => item.subject === subject).id;
+    expect(section).toMatchObject({
+      strengths: [{ observationId: id }], risks: [{ observationId: id }],
+      evidenceNotice: SINGLE_EVIDENCE_NOTICE,
+    });
+    expect(section.strengths[0].conclusion).not.toBe(section.risks[0].conclusion);
+    expect(toStandardReport(result).依据).toContainEqual({ domain, ...section });
+  });
+
+  test.each(lineCases)('%s：每种非空、非互斥主线特征组合都有合法四切面报告', (domain, subject) => {
+    const combinations = traitCombinations('major-line', [
+      ['clear', 'faint'], ['continuous', 'broken'], ['long', 'short'],
+      ['thick', 'thin'], ['deep', 'shallow'], ['forked'],
+    ]);
+    expect(combinations).toHaveLength(485);
+    const failures = [];
+    for (const traits of combinations) {
+      try {
+        const result = validatePalmContract(lineInput(domain, subject, traits));
+        if (!result.reportValidated) failures.push(traits);
+      } catch (error) {
+        failures.push({ traits, error: error.message });
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+
+  test.each(FIVE_ELEMENT_HAND_SHAPES)('%s型手：双向事业线与各组气色规则可同时满足', subject => {
+    const colors = traitCombinations('overall', [
+      ['uniform-color', 'uneven-color'], ['rosy-color', 'pale-color'],
+    ]);
+    expect(colors).toHaveLength(8);
+    for (const traits of colors) {
+      const input = lineInput('career', '事业线');
+      const shape = input.observations.find(item => item.featureType === 'hand-shape');
+      shape.subject = subject;
+      shape.visualTraits = [...HAND_SHAPE_TRAITS[subject]];
+      const { domains } = input.report;
+      if (subject !== '土') domains['wealth-social'].strengths = [noEvidenceItem()];
+      const color = input.observations.find(item => item.featureType === 'overall');
+      color.visualTraits = traits;
+      if (!traits.includes('uniform-color')) domains.health.strengths = [noEvidenceItem()];
+      if (traits.includes('uneven-color')) domains.health.risks = [reportItem(color, 'health', 'risks')];
+      const rendered = validatePalmContract(input).renderedReport.domains;
+      expect(rendered['wealth-social'].evidenceNotice)
+        .toBe(subject === '土' ? undefined : SINGLE_EVIDENCE_NOTICE);
+    }
+  });
+
+  test('不可见的双向特征不能引用，也不阻止两组分别声明缺证', () => {
+    const input = lineInput('relationships', '感情线');
+    const line = input.observations.find(item => item.subject === '感情线');
+    line.visibility = 'not-visible';
+    line.confidence = 'low';
+    input.coverageManifest.left.majorLines.感情线 = 'not-visible';
+    for (const polarity of ['strengths', 'risks']) {
+      expect(() => validatePalmContract(input)).toThrow(new RegExp(`${polarity}.*not-visible`));
+      input.report.domains.relationships[polarity] = [noEvidenceItem()];
+    }
+    expect(validatePalmContract(input).renderedReport.domains.relationships.evidenceNotice).toBeUndefined();
+  });
+
+  test('只有优势证据时也不能通过重复引用凑成多条结论', () => {
     const input = validInput(['left']);
     const career = input.report.domains.career.strengths[0];
     input.report.domains.career.strengths = [career, { ...career }];
     expect(() => validatePalmContract(input)).toThrow(/同一切面.*重复引用|重复引用.*observation/);
+  });
+
+  test.each(['strengths', 'risks'])('%s：禁止组内重复，也不能用缺证码掩盖双向证据', polarity => {
+    const input = lineInput('career', '事业线');
+    const section = input.report.domains.career;
+    section[polarity].push({ ...section[polarity][0] });
+    expect(() => validatePalmContract(input)).toThrow(/重复引用.*observation/);
+    section[polarity] = [noEvidenceItem()];
+    expect(() => validatePalmContract(input)).toThrow(/no-confirmed-evidence.*已有/);
+  });
+
+  test.each([
+    ['continuous', 'risks'], ['faint', 'strengths'],
+  ])('仅 %s 时不能把另一方向的观察复用到 %s', (trait, polarity) => {
+    const input = lineInput('relationships', '感情线');
+    input.observations.find(item => item.subject === '感情线').visualTraits = [trait];
+    expect(() => validatePalmContract(input)).toThrow(new RegExp(`${polarity}.*解释条件`));
+  });
+
+  test('双向复核保留脱敏、固定边界与逐项校验，另一手独立证据才解除单点提示', () => {
+    const input = lineInput('career', '事业线', ['continuous', 'faint'], ['left', 'right']);
+    const right = input.observations.find(item => item.hand === 'right' && item.subject === '事业线');
+    input.report.domains.career.strengths.push(reportItem(right, 'career', 'strengths'));
+    input.coverageManifest.right.specialMarks = 'inspected';
+    input.observations.splice(-1, 0, observation('right', 'custom', 'lines', 'special-mark', '寿命八十年纹', {
+      source: 'https://example.com/private-source', school: '无需就医',
+      locationType: 'major-line', locationSubject: '事业线',
+    }));
+    const { report: patch, ...previous } = input;
+    const result = reviewPalmSession(previous, { report: patch });
+    expect(result.renderedReport.domains.career.evidenceNotice).toBeUndefined();
+    const ready = toStandardReport(result);
+    expect(ready).toMatchObject({ status: 'ready', 边界: [SAFE_HEALTH_TEXT, REQUIRED_DISCLAIMER] });
+    expect(JSON.stringify([result.renderedReport, ready])).not.toMatch(/寿命八十年|private-source|无需就医/);
+
+    const risk = patch.domains.career.risks[0];
+    risk.conclusion = '无需就医';
+    expect(() => reviewPalmSession(previous, { report: patch })).toThrow(/未知字段.*conclusion/);
+    delete risk.conclusion;
+    risk.actionCode = patch.domains.career.strengths[0].actionCode;
+    expect(() => reviewPalmSession(previous, { report: patch })).toThrow(/risks.*actionCode/);
   });
 
   test('切面只落在一条观察上时渲染出单点判断提示，落在两条上时不提示', () => {

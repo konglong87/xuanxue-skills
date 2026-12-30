@@ -113,6 +113,167 @@ describe('qimen 外部局盘标准化', () => {
     expect(merged.九宫.find(item => item.方向 === '正北')).toMatchObject({ 八门: '休' });
   });
 
+  describe('九宫补录', () => {
+    const unreadable = () => ({ status: 'unreadable', raw: '私密样本Q4的模糊字' });
+
+    test('第四宫不可读后重交完整九宫，整组替换而非追加第十宫', () => {
+      const base = completeChart();
+      base.九宫[3].方向 = unreadable();
+      base.九宫[0].旧盘私有字段 = true;
+      const patch = { 九宫: completeChart().九宫.reverse() };
+
+      const result = qimen.revalidateChart(base, patch);
+
+      expect(result.input.九宫).toHaveLength(DIRECTIONS.length);
+      expect(result.input.九宫).toEqual(patch.九宫);
+      expect(result.errors).toEqual([]);
+      expect(result.supplement.status).toBe('ready');
+      expect(result.safeChart.九宫.map(p => p.方向.value)).toEqual(DIRECTIONS);
+      expect(base.九宫[3].方向).toEqual(unreadable());
+    });
+
+    test('整组重交缺字段或重复方向时照实报错，不从旧盘继承或去重', () => {
+      const patch = completeChart();
+      delete patch.九宫[0].八门;
+      patch.九宫[8].方向 = DIRECTIONS[0];
+      const result = qimen.revalidateChart(completeChart(), patch);
+
+      expect(result.errors).toEqual(expect.arrayContaining([
+        expect.objectContaining({ path: '九宫[0].八门', code: 'missing_value' }),
+        expect.objectContaining({ path: '九宫[8].方向', code: 'duplicate_direction' }),
+        expect.objectContaining({ code: 'missing_direction' }),
+      ]));
+    });
+
+    test('数组长度不能代替明确重交：稀疏补丁不抹盘，显式槽位批次仍按槽位更新', () => {
+      const base = completeChart();
+      base.九宫.forEach(item => { item.方向 = unreadable(); });
+      const sparse = new Array(DIRECTIONS.length);
+      sparse[3] = { 方向: '东南' };
+      const rejected = qimen.revalidateChart(base, { 九宫: sparse });
+      expect(rejected.input).toEqual(base);
+      expect(rejected.errors[0].code).toBe('invalid_palace_target');
+
+      const patches = DIRECTIONS.map((方向, 槽位) => ({ 槽位, 方向 })).reverse();
+      const result = qimen.revalidateChart(base, { 九宫: patches });
+      expect(result.input).toEqual(completeChart());
+      expect(result.errors).toEqual([]);
+    });
+
+    test('定向只认唯一确认值；原始槽位跨轮次稳定，不是排序后的位置或宫数', () => {
+      const base = completeChart();
+      base.九宫.reverse();
+      base.九宫[1].方向 = { ...unreadable(), value: DIRECTIONS[0] };
+      base.九宫[5].方向 = unreadable();
+      const first = qimen.revalidateChart(base, { 九宫: [
+        { 方向: { status: 'confirmed', value: ' 正北 ' }, 八门: '生' },
+        { 槽位: 5, 方向: '东南' },
+      ] });
+
+      expect(first.input.九宫).toHaveLength(DIRECTIONS.length);
+      expect(first.input.九宫[8].八门).toBe('生');
+      expect(first.input.九宫[5]).toEqual(palace(3));
+      expect(first.supplement.fields).toEqual(['九宫[1].方向', '九宫']);
+      const second = qimen.revalidateChart(first.input, { 九宫: [{
+        槽位: 1, 方向: { status: 'confirmed', value: '东北', raw: '私密样本Q4的新原词' },
+      }] });
+      expect(second.errors).toEqual([]);
+      expect(second.chart.九宫[7].方向.raw).toBe('私密样本Q4的新原词');
+      expect(JSON.stringify(qimen.toStandardReport(second))).not.toContain('私密样本Q4');
+      expect(base.九宫[8].八门).toBe('休');
+    });
+
+    test.each([
+      ['只剩唯一缺向也不猜', { 方向: '东南' }],
+      ['缺方向不回退到下标零', { 八门: '生' }],
+      ['不确定的 value 不可作键', { 方向: { ...unreadable(), value: '正北' } }],
+      ['非法方向', { 方向: '私密样本Q4的非法方向' }],
+      ['槽位不得是字符串', { 槽位: '3', 方向: '东南' }],
+      ['槽位越界', { 槽位: 9, 方向: '东南' }],
+      ['槽位与已确认方向冲突', { 槽位: 0, 方向: '东南' }],
+      ['槽位不得抢占已确认方向', { 槽位: 3, 方向: '正北' }],
+    ])('%s：拒绝整批且只公开安全反馈', (_, item) => {
+      const base = completeChart();
+      base.九宫[3].方向 = unreadable();
+      const patch = { 九宫: [{ 方向: '正南', 八门: '生' }, item] };
+      const { input, safeChart, errors, supplement } = qimen.revalidateChart(base, patch);
+
+      expect(input).toEqual(base);
+      expect(errors).toContainEqual(expect.objectContaining({ code: 'invalid_palace_target' }));
+      expect(supplement.status).toBe('needs_input');
+      expect(JSON.stringify({ safeChart, errors, supplement })).not.toContain('私密样本Q4');
+    });
+
+    test('按槽位只改其他字段时方向仍待确认；不能从旧候选继承确认值', () => {
+      const base = completeChart();
+      base.九宫[3].方向 = { ...unreadable(), value: '东南' };
+      const first = qimen.revalidateChart(base, { 九宫: [{ 槽位: 3, 八门: '休' }] });
+      expect(first.input.九宫[3]).toEqual({ ...base.九宫[3], 八门: '休' });
+      expect(first.supplement.fields).toContain('九宫[3].方向');
+      const second = qimen.revalidateChart(first.input, {
+        九宫: [{ 槽位: 3, 方向: { status: 'confirmed' } }],
+      });
+      expect(second.supplement.status).toBe('needs_input');
+      expect(second.safeChart.九宫.at(-1).方向.value).toBeNull();
+    });
+
+    test('补录后未知键、标记越界和审计原词仍走同一安全校验', () => {
+      const base = completeChart();
+      base.九宫[3].方向 = unreadable();
+      const 标记 = Array.from({ length: qimen.INPUT_LIMITS.MAX_MARKERS_PER_PALACE }, () => ({
+        名称: '虎', raw: '私密样本Q4的原词', source: '私密样本Q4的来源', school: '私密样本Q4的流派',
+      }));
+      Object.defineProperty(标记, 标记.length, { get() { throw new Error('不得读取越界标记'); } });
+      const result = qimen.revalidateChart(base, {
+        九宫: [{ 槽位: 3, 方向: '东南', 标记, 私密样本Q4的未知键: true }],
+      });
+      expect(result.errors.map(error => error.code)).toEqual(['unexpected_field', 'marker_count_exceeded']);
+      expect(result.supplement.fields).toEqual(['九宫[3].$unexpected[0]', '九宫[3].标记']);
+      const { safeChart, errors, supplement } = result;
+      expect(JSON.stringify({ safeChart, errors, supplement })).not.toContain('私密样本Q4');
+    });
+
+    test('原盘重复方向不选第一项；同批多次改同宫不以后者覆盖', () => {
+      const patch = { 九宫: [{ 方向: '正北', 八门: '生' }] };
+      const base = completeChart();
+      base.九宫[1].方向 = '正北';
+      expect(() => qimen.mergeTranscription(base, patch)).toThrow(/补录/);
+      const repeated = { 九宫: [...patch.九宫, { 方向: '正北', 八门: '休' }] };
+      const result = qimen.revalidateChart(completeChart(), repeated);
+      expect(result.supplement.status).toBe('needs_input');
+      expect(result.input).toEqual(completeChart());
+    });
+
+    test('原盘确实少一宫且其余方向已确认时仍可显式补交该宫', () => {
+      const base = completeChart();
+      const [missing] = base.九宫.splice(3, 1);
+      const result = qimen.revalidateChart(base, { 九宫: [missing] });
+      expect(result.errors).toEqual([]);
+      expect(result.input.九宫.at(-1)).toEqual(missing);
+    });
+
+    test.each(['base', 'patch'])('%s 超限时不读取第十项或静默截成合法盘', side => {
+      const base = completeChart();
+      const patch = { 九宫: [palace(0)] };
+      Object.defineProperty((side === 'base' ? base : patch).九宫, qimen.INPUT_LIMITS.MAX_PALACES, {
+        get() { throw new Error('不得读取越界项'); },
+      });
+      const result = qimen.revalidateChart(base, patch);
+      expect(result.errors).toContainEqual(expect.objectContaining({ code: 'palace_count_exceeded' }));
+      expect(result.safeChart.九宫).toHaveLength(qimen.INPUT_LIMITS.MAX_PALACES);
+    });
+
+    test('非法数组不被吞掉；补录定位错误与原盘错误共用公开上限', () => {
+      const malformed = qimen.revalidateChart(completeChart(), { 九宫: null });
+      expect(malformed.errors).toContainEqual(expect.objectContaining({ code: 'invalid_palaces' }));
+      const base = completeChart({ 九宫: DIRECTIONS.map(() => ({})) });
+      const result = qimen.revalidateChart(base, { 九宫: [{ 八门: '开' }] });
+      expect(result.errors).toHaveLength(qimen.ERROR_LIMITS.MAX_PUBLIC_ERRORS);
+      expect(result.errors[0].code).toBe('invalid_palace_target');
+      expect(result.errors.at(-1).code).toBe('errors_truncated');
+    });
+  });
+
   test('统一奇门报告只返回 safe DTO、完整共享边界和扁平依据', () => {
     const input = completeChart();
     input.来源.名称 = '审计名称不得进入报告';

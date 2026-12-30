@@ -476,38 +476,78 @@ function supplementPlan(errors = []) {
   };
 }
 
-function mergePlainObjects(base, patch) {
-  const merged = { ...(isPlainObject(base) ? base : {}) };
-  Object.entries(isPlainObject(patch) ? patch : {}).forEach(([key, value]) => {
-    merged[key] = isPlainObject(merged[key]) && isPlainObject(value)
-      ? mergePlainObjects(merged[key], value)
-      : value;
-  });
-  return merged;
+class PalacePatchError extends TypeError {
+  constructor(
+    code = 'invalid_palace_target',
+    message = '补录须指向唯一已确认方向或方向未明的原始槽位；请核对后重交，或完整替换九宫。',
+  ) {
+    super(message);
+    this.code = code;
+  }
 }
 
 function directionOf(palace) {
   if (!isPlainObject(palace)) return null;
-  if (typeof palace.方向 === 'string') return palace.方向.trim() || null;
-  if (isPlainObject(palace.方向) && typeof palace.方向.value === 'string') {
-    return palace.方向.value;
-  }
-  return null;
+  const cell = palace.方向;
+  const value = normalizedString(isPlainObject(cell) && cell.status === 'confirmed' ? cell.value : cell);
+  return 九宫方位.includes(value) ? value : null;
 }
 
-function mergePalaces(base = [], patch = []) {
-  const merged = base.map(item => (isPlainObject(item) ? { ...item } : item));
-  patch.forEach((item, index) => {
-    const key = directionOf(item);
-    const targetIndex = key
-      ? merged.findIndex(candidate => directionOf(candidate) === key)
-      : index < merged.length ? index : -1;
-    if (targetIndex >= 0) {
-      merged[targetIndex] = mergePlainObjects(merged[targetIndex], item);
-    } else {
-      merged.push(item);
+function palaceTarget(directions, item) {
+  const direction = directionOf(item);
+  if (Object.hasOwn(item, '槽位')) {
+    const slot = item.槽位;
+    if (!Number.isInteger(slot) || slot < 0 || slot >= directions.length) throw new PalacePatchError();
+    if (directions[slot] !== null || (direction && directions.includes(direction))) {
+      throw new PalacePatchError();
     }
+    return slot;
+  }
+
+  if (!direction) throw new PalacePatchError();
+  const index = directions.indexOf(direction);
+  if (index !== directions.lastIndexOf(direction)) throw new PalacePatchError();
+  if (index >= 0) return index;
+
+  // 只有确实少宫且没有未定位记录时才能新增，不能用缺向反推槽位。
+  if (directions.includes(null) || directions.length >= INPUT_LIMITS.MAX_PALACES) {
+    throw new PalacePatchError();
+  }
+  return directions.length;
+}
+
+function palacePatchItems(patch) {
+  if (!Array.isArray(patch)) throw new PalacePatchError('invalid_palaces', '补录九宫必须是数组。');
+  if (patch.length > INPUT_LIMITS.MAX_PALACES) {
+    throw new PalacePatchError('palace_count_exceeded', '补录九宫数量超过安全上限。');
+  }
+  return Array.from({ length: patch.length }, (_, index) => {
+    const item = Object.hasOwn(patch, index) ? patch[index] : null;
+    if (!isPlainObject(item)) throw new PalacePatchError();
+    return item;
   });
+}
+
+function mergePalaces(base, patch) {
+  const items = palacePatchItems(patch);
+  // 整组重交独立过 normalizeChart，绝不从旧盘补齐字段或合并重复方向。
+  if (items.length === 九宫方位.length && !items.some(item => Object.hasOwn(item, '槽位'))) {
+    return items;
+  }
+  if (!items.length || base.length > INPUT_LIMITS.MAX_PALACES) return base;
+
+  const merged = Array.from({ length: base.length }, (_, index) => base[index]);
+  const directions = merged.map(directionOf);
+  const touched = new Set();
+  for (const item of items) {
+    const slot = palaceTarget(directions, item);
+    if (touched.has(slot)) throw new PalacePatchError();
+    touched.add(slot);
+    const { 槽位, ...fields } = item;
+    // 字段整体替换，不能让 confirmed 继承旧疑义的 value 或 raw。
+    merged[slot] = { ...(isPlainObject(base[slot]) ? base[slot] : {}), ...fields };
+    directions[slot] = directionOf(merged[slot]);
+  }
   return merged;
 }
 
@@ -515,18 +555,32 @@ function mergeTranscription(base, patch) {
   if (!isPlainObject(base) || !isPlainObject(patch)) {
     throw new TypeError('base 和 patch 必须是普通对象');
   }
-  const merged = mergePlainObjects(base, patch);
-  if (Array.isArray(base.九宫) || Array.isArray(patch.九宫)) {
-    const left = Array.isArray(base.九宫) ? base.九宫 : [];
-    const right = Array.isArray(patch.九宫) ? patch.九宫 : [];
-    merged.九宫 = mergePalaces(left, right);
+  const merged = { ...base, ...patch };
+  if (isPlainObject(base.来源) && isPlainObject(patch.来源)) {
+    merged.来源 = { ...base.来源, ...patch.来源 };
+  }
+  if (Object.hasOwn(patch, '九宫')) {
+    merged.九宫 = mergePalaces(Array.isArray(base.九宫) ? base.九宫 : [], patch.九宫);
   }
   return merged;
 }
 
 function revalidateChart(previous, patch) {
-  const input = mergeTranscription(previous, patch);
+  let input = previous;
+  let patchError;
+  try {
+    input = mergeTranscription(previous, patch);
+  } catch (error) {
+    if (!(error instanceof PalacePatchError)) throw error;
+    patchError = error;
+  }
   const result = normalizeChart(input);
+  if (patchError) {
+    const collector = createErrorCollector();
+    addError(collector, '九宫', patchError.code, patchError.message);
+    result.errors.forEach(collector.add);
+    result.errors = collector.values;
+  }
   return { ...result, input, supplement: supplementPlan(result.errors) };
 }
 

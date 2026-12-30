@@ -42,6 +42,7 @@ const DOCUMENTED_SPECIAL_MARKS = SPECIAL_MARKS;
 const VISIBILITY_LEVELS = Object.freeze(['clear', 'partial', 'not-visible']);
 const CONFIDENCE_LEVELS = Object.freeze(['high', 'medium', 'low']);
 const REPORT_DOMAINS = Object.freeze(['career', 'relationships', 'health', 'wealth-social']);
+const REPORT_POLARITIES = Object.freeze(['strengths', 'risks']);
 const COVERAGE_STATUSES = Object.freeze(['inspected', 'absent', 'not-visible']);
 const HAND_SHAPE_TRAITS = deepFreeze({
   木: ['slender-palm', 'long-fingers', 'prominent-knuckles'],
@@ -870,8 +871,10 @@ function validateReport(report, observations, {
     const path = `report.domains.${domain}`;
     const section = report.domains[domain];
     assertPlainObject(section, path);
-    assertAllowedKeys(section, ['strengths', 'risks'], path);
-    const renderedSection = Object.fromEntries(['strengths', 'risks'].map(polarity => {
+    assertAllowedKeys(section, REPORT_POLARITIES, path);
+    // 两组独立校验、组内禁止重复；同一观察即使支持两个方向，也只算一个证据。
+    const distinctIds = new Set();
+    const renderedSection = Object.fromEntries(REPORT_POLARITIES.map(polarity => {
       const items = section[polarity];
       if (!Array.isArray(items)) {
         throw new TypeError(`${path}.${polarity} 必须是数组，好坏必须分列`);
@@ -883,24 +886,20 @@ function validateReport(report, observations, {
         && items.length !== 1) {
         throw new Error(`${path}.${polarity} 的 no-confirmed-evidence 只能单独使用`);
       }
-      return [polarity, items.map((item, index) => validateReportItem(
+      const renderedItems = items.map((item, index) => validateReportItem(
         item,
         `${path}.${polarity}[${index}]`,
         observationById,
         domain,
         polarity,
-      ))];
+      ));
+      const citedIds = renderedItems.map(item => item.observationId).filter(Boolean);
+      if (new Set(citedIds).size !== citedIds.length) {
+        throw new Error(`${path}.${polarity} 同一切面同一分组内不得重复引用同一条 observation`);
+      }
+      citedIds.forEach(id => distinctIds.add(id));
+      return [polarity, renderedItems];
     }));
-    // 单点判断是判读里最常见的误判来源：同一条观察不得在一个切面里被拆成两条结论；
-    // 整个切面只落在一条观察上时，必须把这一点显式告诉用户，而不是让它读起来像多重印证。
-    const citedIds = ['strengths', 'risks']
-      .flatMap(polarity => renderedSection[polarity])
-      .map(item => item.observationId)
-      .filter(Boolean);
-    const distinctIds = new Set(citedIds);
-    if (distinctIds.size !== citedIds.length) {
-      throw new Error(`${path} 同一切面内不得重复引用同一条 observation 作为多条结论`);
-    }
     if (distinctIds.size === 1) renderedSection.evidenceNotice = SINGLE_EVIDENCE_NOTICE;
     return [domain, renderedSection];
   }));

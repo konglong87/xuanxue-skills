@@ -20,7 +20,9 @@
 { "interpretationCode": "no-confirmed-evidence" }
 ```
 
-该固定码只能作为当前分组的唯一一项；契约若在全部 observations 中找到符合该切面与优势/风险分组规则的证据，会拒绝该码。
+该固定码只能作为当前分组的唯一一项；契约若在可见 observations 中找到符合该切面与优势/风险分组规则的证据，会拒绝该码。
+
+同一切面内，每个 `observationId` 在 `strengths` 和 `risks` 中各最多出现一次。若同一条观察分别符合两组规则（如事业线 `faint + continuous`），两组沿用同一 ID，分别填写对应的解释码和行动码。切面按不同 ID 计数，双向引用一条观察仍会输出单点提示 `evidenceNotice`，无需在输入中填写。
 
 双手对照的每个 pair 只能包含：
 
