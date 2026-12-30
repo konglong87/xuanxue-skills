@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.3.3",
+  "projectVersion": "0.4.0",
   "currentSkills": [
     "bazi",
     "palm",
@@ -75,6 +75,12 @@
         "https://developers.openai.com/codex/skills"
       ],
       "evidence": [
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2026-12-30",
+          "detail": "隔离项目实测从 bd32850（0.3.3）升级至 0.4.0，verify 六个链接和双探针通过，直接执行安装后的八字、紫微、双人合盘脚本得到图页，卸载清除六个链接。未验证宿主自主调用。"
+        },
         {
           "type": "discovery",
           "status": "passed",

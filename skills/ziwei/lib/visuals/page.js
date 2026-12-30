@@ -4,6 +4,7 @@ const path = require('path');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
 const { poster } = require('./poster');
+const { bindChartExport } = require('../../../_shared/chart-export');
 const { mount } = require('./viewer');
 
 function digest(content) {
@@ -12,7 +13,7 @@ function digest(content) {
 
 function page(model) {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const code = `(${mount.toString()})(${data}, ${selectView.toString()}, ${poster.toString()});`.replace(
+  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()});`.replace(
     /\r\n?/g,
     '\n',
   );

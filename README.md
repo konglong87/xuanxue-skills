@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.3.3" src="https://img.shields.io/badge/version-v0.3.3-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.0" src="https://img.shields.io/badge/version-v0.4.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -79,20 +79,20 @@
 | 能力 | 状态 | 普通用户需要知道的边界 |
 |---|---|---|
 | `bazi` 八字综合 | 已开放 | 代码排盘，并列展示换日、起运、旺衰、格局和喜用等流派差异 |
-| `love-marriage` 婚恋情感 | 已开放 | 分析倾向和相处模式，不断言必婚、必离或他人的隐私事实 |
+| `love-marriage` 婚恋情感 | 已开放 | 单人分析、双人合盘与四柱交互图，不断言必婚、必离或他人的隐私事实 |
 | `wealth-career` 事业财运 | 已开放 | 分析方向、节奏和风险，不保证收益，不替代投资或职业建议 |
 | `palm` 手相 | 已开放 | 宿主 Agent 负责多模态观察（看图），代码负责验证观察结构；结论必须对应照片中的实际特征 |
-| `ziwei` 紫微斗数 | 已开放 | 基础排盘与CLI已验证；年界/日界有完整对照盘；闰月、四化仅支持声明口径，宿主验收待完成 |
+| `ziwei` 紫微斗数 | 已开放 | 十二宫图、亮度、大限与流年；年界/日界有完整对照盘；闰月、四化仅支持声明口径，宿主验收待完成 |
 | `qimen` 外部奇门局盘 | 已开放 | 只判读可信外部 APP 已起好的局盘，当前不自行起局 |
 | `face-reading` 面相 | 规划中，暂不开放 | **因人脸隐私暂不开放** |
 | `fengshui-naqi` 风水纳气 | future | 计算内核已有部分能力，完整用户技能尚未开放 |
 | `divination` 占卜 | future | 尚未实现，不在当前安装清单中 |
 
-## 大运流年图
+## 大运流年图、紫微星盘与婚恋合盘
 
 对 Agent 说：**「排完八字后，把目标年的大运和十年流年画出来，给我图片和可切换年份的页面。」**
 
-完整资料通过校验后，支持交付文件的宿主可同时给出一张 SVG 结果图和一个离线 HTML。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
+完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、四柱详盘两张 SVG 结果图和一个离线 HTML。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
 
 本地运行（以下为虚构示例，输出目录须为新目录）：
 
@@ -100,7 +100,16 @@
 printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js chart --out ./chart-output/demo
 ```
 
-用浏览器打开 `chart-output/demo/index.html`，或者直接看 `dayun.svg`。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
+用浏览器打开 `chart-output/demo/index.html`，或者直接看 `dayun.svg`、`natal.svg`。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
+
+还可以说「给我紫微十二宫图，标出今年的四化」或「把双方的四柱放在一起，让我点开看每组关系」。本地入口：
+
+```sh
+node scripts/agent-install/cli.js chart --skill ziwei --out ./chart-output/stars < birth.json
+node scripts/agent-install/cli.js chart --skill love-marriage --out ./chart-output/pair < pair.json
+```
+
+`birth.json` 可用上面的示例；`pair.json` 是 `{ "personA": <甲方出生对象>, "personB": <乙方出生对象>, "targetYear": 2026 }`，双方同意后再使用。详见[数据示例](docs/CHARTS.md)、[八字规则与反证](docs/BAZI-RULES.md)、[紫微限年对照](docs/ZIWEI-ADVANCED.md)。开发者用 `npm run bench` 自测 [Xuanxue-Bench](docs/XUANXUE-BENCH.md) 评分器，不代表模型实测成绩。
 
 ## 为什么不是普通提示词
 

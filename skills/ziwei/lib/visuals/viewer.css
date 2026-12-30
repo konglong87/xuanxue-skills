@@ -356,3 +356,7 @@ footer {
 details { margin-top: 18px; color: var(--ink); font-size: 14px; }
 summary { cursor: pointer; font-weight: 600; }
 details p { margin-top: 8px; line-height: 1.8; }
+@media (max-width: 365px) {
+  .period { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 4px; }
+  .period select { font-size: 12px; }
+}

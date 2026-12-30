@@ -1,7 +1,7 @@
 'use strict';
 
 // This function is embedded in the CSP-hashed script. Keep browser code independent of Node APIs.
-function mount(model, selectView, poster) {
+function mount(bindChartExport, model, selectView, poster) {
   const el = id => document.getElementById(id);
   const board = el('board');
   const picker = el('period');
@@ -117,48 +117,10 @@ function mount(model, selectView, poster) {
       model.target,
     );
 
-  function download(blob, filename) {
-    const link = node('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-  }
-  let timer;
-  function notify(message) {
-    clearTimeout(timer);
-    const notice = el('notice');
-    notice.textContent = message;
-    notice.hidden = false;
-    timer = setTimeout(() => {
-      notice.hidden = true;
-    }, 3500);
-  }
-  el('save').onclick = async () => {
-    const name = ['紫微斗数', view.focus.name, view.flow?.year].filter(Boolean).join('-');
-    const vector = new Blob([poster(view)], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(vector);
-    el('save').disabled = true;
-    try {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      const canvas = node('canvas');
-      canvas.width = image.naturalWidth * 2;
-      canvas.height = image.naturalHeight * 2;
-      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-      const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      if (!png) throw new Error('PNG 编码失败');
-      download(png, `${name}.png`);
-      notify('已生成高清 PNG，请查看浏览器下载。');
-    } catch {
-      download(vector, `${name}.svg`);
-      notify('此浏览器无法转换 PNG，已改用 SVG。');
-    } finally {
-      URL.revokeObjectURL(url);
-      el('save').disabled = false;
-    }
-  };
+  bindChartExport(el('save'), el('notice'), () => ({
+    name: `紫微斗数-${view.focus.name}-${view.flow.year}`,
+    svg: poster(view),
+  }));
   el('reset').onclick();
 }
 module.exports = { mount };

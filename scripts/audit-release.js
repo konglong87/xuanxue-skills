@@ -12,7 +12,7 @@ const REQUIRED_PACKAGE_FILES = Object.freeze([
   'core/index.js', 'core/calendar/index.js', 'core/ziwei/index.js',
   'scripts/agent-install/cli.js', 'skills/bazi/scripts/calculate.js', 'skills/ziwei/scripts/calculate.js',
   'core/calendar/solar-equation.js', 'skills/_shared/json-cli.js', 'skills/_shared/qimen-report.js',
-  'skills/_shared/chart-cli.js', 'skills/_shared/chart-files.js', 'skills/love-marriage/scripts/calculate.js',
+  'skills/_shared/chart-cli.js', 'skills/_shared/chart-export.js', 'skills/_shared/chart-files.js', 'skills/love-marriage/scripts/calculate.js',
   'core/ganzhi/structure.js', 'core/ganzhi/structure-usage.js', 'core/ganzhi/compatibility.js',
   'core/ziwei/advanced.js', 'core/ziwei/advanced-brightness.js', 'skills/ziwei/lib/annual.js',
   'skills/bazi/lib/structure.js', 'skills/love-marriage/lib/pair.js', 'skills/love-marriage/lib/visuals/art.js',

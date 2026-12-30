@@ -158,7 +158,7 @@ describe('real isolated five-to-six skill migration', () => {
     expect(verifyInstallation(options).linkCount).toBe(5);
   });
 
-  test.each(['0.3.0', '0.3.1', '0.3.2'])('%s upgrades into a new patched runtime instead of short-circuiting', version => {
+  test.each(['0.3.0', '0.3.1', '0.3.2', '0.3.3'])('%s upgrades into a new patched runtime instead of short-circuiting', version => {
     const options = fixture();
     const old = installSkills({ ...options, version });
     fs.writeFileSync(path.join(old.runtimeRoot, 'skills', NEW_SKILL, 'scripts', 'calculate.js'),

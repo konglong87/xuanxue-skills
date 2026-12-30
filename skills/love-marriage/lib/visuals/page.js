@@ -6,6 +6,7 @@ const { createHash } = require('node:crypto');
 const { PILLARS } = require('../../../../core/ganzhi/compatibility');
 const { escape: e, COLORS } = require('./model');
 const { landscape } = require('./art');
+const { bindChartExport } = require('../../../_shared/chart-export');
 const { mount } = require('./viewer');
 
 const TABS = ['四柱交互', '十神互看', '五行对照', '婚恋信号'];
@@ -77,7 +78,7 @@ function sheet(model, view, index, svg) {
 }
 
 function page(model, posters) {
-  const js = `(${mount.toString()})();`.replace(/\r\n?/g, '\n');
+  const js = `(${mount.toString()})(${bindChartExport.toString()});`.replace(/\r\n?/g, '\n');
   const colors = Object.values(COLORS).map(color => `.${colorClass(color)}{color:${color}}`).join('');
   const css = fs.readFileSync(path.join(__dirname, 'viewer.css'), 'utf8').replace(/\r\n?/g, '\n') + colors;
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

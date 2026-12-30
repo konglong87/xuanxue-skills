@@ -1,6 +1,6 @@
 'use strict';
 // This function is bundled as plain JS into each offline document. No birth data or network calls.
-function mount(model, selectView, poster, renderNatal) {
+function mount(bindChartExport, model, selectView, poster, renderNatal) {
   const el = (id) => document.getElementById(id);
   const state = { plan: 0, method: 0, year: model.target };
   const dialog = el('options');
@@ -138,48 +138,10 @@ function mount(model, selectView, poster, renderNatal) {
     const method = model.plans[state.plan].methods[state.method];
     choose(method.periods.some((p) => p.years.includes(state.year)) ? state.year : model.target);
   };
-  let feedbackTimer;
-  function notice(message) {
-    clearTimeout(feedbackTimer);
-    el('feedback').textContent = message;
-    el('feedback').hidden = false;
-    feedbackTimer = setTimeout(() => {
-      el('feedback').hidden = true;
-    }, 3600);
-  }
-  function download(blob, name) {
-    const link = node('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = name;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-  }
-  el('save').onclick = async () => {
-    const selected = view;
-    const name = state.natal ? `四柱详盘-${selected.plan.master}` : `大运流年-${selected.flow.year}-${selected.flow.gz}`;
-    const vector = new Blob([poster(selected, el('art').src, state.natal)], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(vector);
-    el('save').disabled = true;
-    try {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      const canvas = node('canvas');
-      canvas.width = image.naturalWidth * 2;
-      canvas.height = image.naturalHeight * 2;
-      canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
-      const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-      if (!png) throw new Error();
-      download(png, `${name}.png`);
-      notice('已生成高清 PNG，请查看浏览器下载。');
-    } catch {
-      download(vector, `${name}.svg`);
-      notice('此浏览器无法转换 PNG，已改用 SVG。');
-    } finally {
-      el('save').disabled = false;
-      URL.revokeObjectURL(url);
-    }
-  };
+  bindChartExport(el('save'), el('feedback'), () => ({
+    name: state.natal ? `四柱详盘-${view.plan.master}` : `大运流年-${view.flow.year}-${view.flow.gz}`,
+    svg: poster(view, el('art').src, state.natal),
+  }));
   el('legend').append(
     ...Object.entries(model.colors).map(([element, color]) => {
       const label = node('span', element);

@@ -1,4 +1,4 @@
-# 大运流年 · 离线图表
+# 八字、紫微与双人合盘 · 离线图表
 
 ## 给使用者
 
@@ -8,6 +8,16 @@
 - **再看流年**：点年份查看十神、干支五行、纳音及流年地支与日支的关系。「定位」回到本次排盘目标年，不取打开网页时的系统年份。童限、出生前和八步大运范围外不选中虚构的大运。
 - **对照规则**：「排盘口径」可切换时辰与分钟起运折算；23 点与零点换日实际产生不同盘时可切换两套命盘。换日结果相同则禁用该选择。出生时间靠近时辰边界时先核实原始资料。
 - **保存与分享**：本地直接打开 `index.html`，按当前视图「保存图片」导出 2160 × 2880 PNG。浏览器不支持转换时退回 SVG。如果聊天预览屏蔽脚本，下载 HTML 在完整浏览器打开，或直接打开 `dayun.svg`。后者固定为初始目标年和第一种折算法。
+
+## 三类图页
+
+| `chart --skill` | 交互方式 | 初始结果图 |
+|---|---|---|
+| `bazi`（默认） | 在大运流年与四柱详盘间切换；换日会同步更新藏干、十神、五行、六对干支关系、结构依据和反证 | `dayun.svg`、`natal.svg` |
+| `ziwei` | 点选十二宫，核对三方四正和亮度；切换大限与年，查看本命、限、年三层四化 | `ziwei.svg` |
+| `love-marriage` | 双人模式下可独立选择换日口径、点击 4×4 柱位矩阵、查看互看十神、五行及婚恋信号 | `pair.svg` |
+
+每组附独立 `index.html`。浏览器按当前所选盘导出 PNG，合盘导出该换日组合的双人总览，不截取当前标签页。未起限、超限时不硬套大限；紫微只画指定年界和日界的盘，若存在分歧，可按对照口径另生成一组。紫微不沿用八字的起运算法。图中不输出命定吉凶或婚恋匹配分。
 
 ## 接口
 
@@ -25,12 +35,29 @@ npx --yes github:konglong87/xuanxue-skills chart --out ./chart-output/second < b
 {"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}
 ```
 
-`calculate.js` 不带参数仍然只返回 JSON，不写文件。传入 `--chart` 后 `ready` 结果增加 `visuals.page` 和 `visuals.image` 两条绝对路径。输出目录必须不存在；若已存在，改用新目录，不覆盖旧结果。资料不足返回 `needs_input`，出错时非零退出，均不返回虚构附件。
+同一份 `birth.json` 可用于紫微。双人示例 `pair.json`（虚构资料）：
 
-**隐私**：HTML 与 SVG 不含原始出生日期、出生地、经纬度或完整的请求 JSON；四柱和虚岁仍可能用于反推出生信息。不要把结果放入公开目录。标准输出仍是含输入的完整计算 JSON，避免转发或记录完整内容。页面和图片均内嵌本项目独立绘制的山水背景 `mountains.jpg`（程序生成的山脊、树木与舟鸟，无第三方图片），不请求远程资源。
+```json
+{
+  "personA": {"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male"},
+  "personB": {"birthDate":"1993-07-22","birthTime":"14:20","longitude":116.4,"utcOffsetMinutes":480,"gender":"female"},
+  "targetYear": 2026
+}
+```
+
+```sh
+node skills/ziwei/scripts/calculate.js --chart ./chart-output/stars < birth.json
+node skills/love-marriage/scripts/calculate.js --chart ./chart-output/pair < pair.json
+```
+
+`calculate.js` 不带参数仍然只返回 JSON，不写文件。传入 `--chart` 后 `ready` 结果增加 `visuals.page` 和 `visuals.image` 两条绝对路径，八字还有 `visuals.natal`。输出目录必须不存在；若已存在，改用新目录，不覆盖旧结果。资料不足返回 `needs_input`，出错时非零退出，均不返回虚构附件。
+
+**隐私**：HTML 与 SVG 不含原始出生日期、出生地、经纬度或完整的请求 JSON；四柱和虚岁仍可能用于反推出生信息。不要把结果放入公开目录。标准输出仍是含输入的完整计算 JSON，避免转发或记录完整内容。八字页面和图片均内嵌本项目独立绘制的山水背景 `mountains.jpg`（程序生成的山脊、树木与舟鸟，无第三方图片），不请求远程资源。
 
 ## 实现与复核
 
+- v0.4.0：内置浏览器检查桌面、320 和 390 像素布局，实测四柱视图、紫微迁移宫联动、进入下一大限并选 2041 辛酉、合盘同支点击和互看十神。核查四类实际下载 PNG。验收数据为上述虚构示例。`NODE_DEBUG=xuanxue,ziwei` 可选择开启 stderr 流程日志，勿记录含原始输入的 stdout。
+
 - `skills/bazi/lib/visuals/model.js` 只投影通过研究校验的盘；五行、十神与地支关系复用 `core/ganzhi`。不由页面或模型重排四柱，不生成吉凶分数。
-- 生成时和浏览器使用同一套选择和海报渲染函数。运行 `npm test -- --runInBand skills/bazi`，检查两种折算法下的全部 160 个年份位置、两派日主、超范围、未知输入与防覆盖。`npm run test:e2e` 从 CLI 验证两份文件。
+- 生成时和浏览器使用同一套选择和海报渲染函数。运行 `npm test -- --runInBand skills/bazi`，检查两种折算法下的全部 160 个年份位置、两派日主、超范围、未知输入与防覆盖。`npm run test:e2e` 从 CLI 验证三类页面和四张 SVG。
 - 版本 0.3.3 人工验收：1280、390、320 像素浏览器宽度，切换 2035–2044 大运 → 2041 辛酉 → 定位 2026 丙午；换日分盘从庚申切至己未；临界时间 2017-08-21 23:03 显示核实提示。实测 PNG 下载后复查图片尺寸、字符与四柱。此处测试的是命盘绘制，不是手相或奇门的真实图片识别。
