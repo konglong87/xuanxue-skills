@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "bc2f5c4652cab95054b66b223d045adf164385bbc9bc1cd9d076bbe6d42f1826",
+      "sha256": "f57fa9aaee45f6c79f82b925ce473f625abe439a6e24d4a00b21011361b63da4",
       "bytes": 777
     },
     {
@@ -14,8 +14,8 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "8cb7a52cdac3f53948c4fd62e15e81b043152fa96d877d3dd81c67379edbf9bf",
-      "bytes": 246
+      "sha256": "f3c203e22e8d26431973ed7db0731c412089092fa7836ca14aaca01339acbbc9",
+      "bytes": 315
     },
     {
       "path": "LICENSE",
@@ -24,17 +24,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "a82a15f98715557187e260ad6253da7f43828e18539875d28445bc3f342e0e2f",
-      "bytes": 9263
+      "sha256": "de4f7bea887e3010475fc926d3afc51d742971636bb531644d9b5228c7ea8113",
+      "bytes": 10377
     },
     {
       "path": "README_EN.md",
-      "sha256": "6172331dba043a4be0f96ac2deb568d2001f8433bc8139daf4fa230a709ff187",
-      "bytes": 9925
+      "sha256": "0a51f9eda6348bd6b2de0214479845cb5f34da4427259eae5c73341e945b2dcb",
+      "bytes": 10722
     },
     {
       "path": "VERSION",
-      "sha256": "511a100eedfb9ea66441e5d506392dba2d8aa290f98c4c544c70ae75ec3c3396",
+      "sha256": "a0dc8325e2fbe558e09bf7d61260ca378151b0a3f875dd8b46ecd3693e34c10b",
       "bytes": 6
     },
     {
@@ -429,13 +429,18 @@
     },
     {
       "path": "docs/ACCURACY-AUDIT.md",
-      "sha256": "1b0ad3a8bafaea4c7070037b0cde3c21895e6330b2552e290b06d8fecbab344f",
-      "bytes": 9226
+      "sha256": "6da6f9e666ef1617b4932ae9e5688e18ab7677032fb834792abc28f7408d9c7f",
+      "bytes": 9530
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
       "sha256": "2a7f5b4ebc542c02e7cbaaa38492bb33e100ae198b7ed2f59cf882936c09ddde",
       "bytes": 6742
+    },
+    {
+      "path": "docs/CHARTS.md",
+      "sha256": "593dd43dc9ca8d60ecdfe82a254b512184d5b2a1801e3023de336768d89df9ab",
+      "bytes": 3533
     },
     {
       "path": "docs/CONTENT-POLICY.md",
@@ -449,8 +454,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "2a3b9925809c176bb692d78cdd59f24edb9e17568cd43be86a13ea24d767cc3f",
-      "bytes": 32238
+      "sha256": "cd5ed5ed6438b2fa8bd0863cee6e787523aca9ce7ce403547e587484dbc2c346",
+      "bytes": 32246
     },
     {
       "path": "docs/SKILL-CONTRACTS.md",
@@ -459,7 +464,7 @@
     },
     {
       "path": "docs/SKILL-TAXONOMY.md",
-      "sha256": "d5facec589ce33b81fb775849763feeb249fe14046e834c2a484f6dfc1a4a724",
+      "sha256": "187f0a490e6b88b4cdec60e1d15e700b3b62775fff7be95c429d9e90b974a6d4",
       "bytes": 10608
     },
     {
@@ -479,8 +484,8 @@
     },
     {
       "path": "docs/agent-compatibility.json",
-      "sha256": "c52e404b9b3561b00bf27e84eac269cbf63ee36d763d6d502d0eb736ebd4ba9c",
-      "bytes": 6803
+      "sha256": "82a38e93e8665a01759389d2ed84aa4bbf1a56f14db4141176cfaddab8c36f51",
+      "bytes": 7411
     },
     {
       "path": "docs/plans/ziwei-review.md",
@@ -494,17 +499,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "b9dd5f55bfa885bc90430815ea1e8b1ffc59231710cfef4b6b8e27a19c0b3570",
+      "sha256": "f3e7415b6e87a55d5a433ef2a2378cfdb60c1e74bc73abfecee8fa5c2a858398",
       "bytes": 161627
     },
     {
       "path": "package.json",
-      "sha256": "1b2209f9b945b4821af4723163e27cc2e0d1a9dcdfb224ff672666308687df65",
+      "sha256": "8c2dd91f7072d8b5d00d66d30533e8a119992bff9642712f80f1ee2f9371f528",
       "bytes": 1381
     },
     {
       "path": "plugin.json",
-      "sha256": "21815ae08aa009abaa8c81216d0cefd4327abda3d9dba400ecd28b53d251049f",
+      "sha256": "ef8477dea63dcbd506135b3b55cf0e103b63fb0154e2ab508c812d8af1ef034b",
       "bytes": 1171
     },
     {
@@ -529,8 +534,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/manifest.test.js",
-      "sha256": "ca3aaed8c7298d0189c0c7252183d07fded6a3fe7323d6e9a4129c2c6e614f28",
-      "bytes": 3648
+      "sha256": "c414639e22e49975b5040404a11f079d48b0b40d2daea92e6104cd93ea6346d4",
+      "bytes": 3657
     },
     {
       "path": "scripts/agent-install/__tests__/paths.test.js",
@@ -539,8 +544,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/upgrade.test.js",
-      "sha256": "52f15e23ce3d03a5c97757589b9555ce6c06cdb0915886a2a93cf54c04de9071",
-      "bytes": 11757
+      "sha256": "cfaa8a54c58ceced20863166ae6e78a38efe4d26f20fadbb41e79fb722dbaf6f",
+      "bytes": 11766
     },
     {
       "path": "scripts/agent-install/__tests__/verify.test.js",
@@ -549,13 +554,13 @@
     },
     {
       "path": "scripts/agent-install/cli.js",
-      "sha256": "3eb98a143e4563e82e1702e82729091b23f34bf074c8def86446a5e09c2e2095",
-      "bytes": 1700
+      "sha256": "e9b60df9de083e6abe91bdcb809b5432b3da6598c2b931f887b0047ecb801190",
+      "bytes": 2186
     },
     {
       "path": "scripts/agent-install/constants.js",
-      "sha256": "eabf893b2e692760b33461f62d437fb7c48922f713c5f7e0f58ebc68ca4712c5",
-      "bytes": 2863
+      "sha256": "5ce4ba103566ba26074cdb7dcb6436462434d06f2ce259212f50b3d22dfe3fad",
+      "bytes": 2896
     },
     {
       "path": "scripts/agent-install/install.js",
@@ -584,8 +589,8 @@
     },
     {
       "path": "scripts/audit-release.js",
-      "sha256": "23edd2d2cb2acc8fbdbda83ffb20c44ebf2c2822523be0a0f235a00539e01e22",
-      "bytes": 2936
+      "sha256": "1bf90b491f53429cb5088ab49a45a537f86606bb5f1974995fb75eb77478638a",
+      "bytes": 3188
     },
     {
       "path": "scripts/build-public-tree.js",
@@ -599,8 +604,8 @@
     },
     {
       "path": "scripts/e2e-smoke.js",
-      "sha256": "5fb6636ac14b1cb7f84f43c590632d31d8edac6ed506e1b4068576f4a6e2c5db",
-      "bytes": 11347
+      "sha256": "4cc33223ac976b7d6d871db29662d77728243a37f8a5c029cceb93dcedf88659",
+      "bytes": 12155
     },
     {
       "path": "scripts/gen-bazigo-golden.md",
@@ -659,8 +664,8 @@
     },
     {
       "path": "skills/bazi/SKILL.md",
-      "sha256": "5dfa5c9cce52d0c2bd89de3ef8643611f1f8caebbb96826a3b67a3f729da5b75",
-      "bytes": 4636
+      "sha256": "6aa0c58b933ce70a75a6af036c7dde77fae76f6eb1f99b0e40023ef1c8dc3563",
+      "bytes": 6007
     },
     {
       "path": "skills/bazi/__tests__/analyze.test.js",
@@ -673,6 +678,11 @@
       "bytes": 3755
     },
     {
+      "path": "skills/bazi/__tests__/visuals.test.js",
+      "sha256": "db038441c76e14bb35d5876940947fd2723a9618278549e9d93c01f95cff6d92",
+      "bytes": 4792
+    },
+    {
       "path": "skills/bazi/lib/analyze.js",
       "sha256": "82944629a0ec59fd41fac38d301d1b9801d17f68ab52a37f17e653982459f709",
       "bytes": 10624
@@ -683,19 +693,54 @@
       "bytes": 4220
     },
     {
+      "path": "skills/bazi/lib/visuals/index.js",
+      "sha256": "d844f1bf993a7720e4624924ce48a6c6f20889f71d1046601634107bf0d78f13",
+      "bytes": 1383
+    },
+    {
+      "path": "skills/bazi/lib/visuals/model.js",
+      "sha256": "a478e91d42eda6a766c1e31402b18015531ba57ea8dcbc6c28648c503fde43f2",
+      "bytes": 3421
+    },
+    {
+      "path": "skills/bazi/lib/visuals/mountains.jpg",
+      "sha256": "2bf8eb771f24d9d2c55dc9e4d1254081a3f2588e0c8b322299f749f86dfbbb76",
+      "bytes": 129639
+    },
+    {
+      "path": "skills/bazi/lib/visuals/page.js",
+      "sha256": "c2d066d4e31740fd1152f24a33ce9d01fa593ec2b106ceb0c8f41db9a723241e",
+      "bytes": 4504
+    },
+    {
+      "path": "skills/bazi/lib/visuals/poster.js",
+      "sha256": "02be8b08cf3b70a4791c809e13b7a09b223ce61dfb8dd375b4ff9915dc8e0553",
+      "bytes": 4575
+    },
+    {
+      "path": "skills/bazi/lib/visuals/viewer.css",
+      "sha256": "13cd8a85c9f5052290e2dd490504b23e1ace0dd7cdea83fd6cab616e908ba9ec",
+      "bytes": 9327
+    },
+    {
+      "path": "skills/bazi/lib/visuals/viewer.js",
+      "sha256": "e8f2f4b8f5ceaf7c62f5652b48a177c116003cbd82295b9f0c0a8076af1d9500",
+      "bytes": 7378
+    },
+    {
       "path": "skills/bazi/methodology.md",
       "sha256": "535d880852d34cad99f099909c6e1b2c5bbde9763e85cfa1de5dcf259b5debef",
       "bytes": 4874
     },
     {
       "path": "skills/bazi/scripts/calculate.js",
-      "sha256": "b210d2d09f5c57b92421d707167274527aebd52381fce07e693cb9127ee886cd",
-      "bytes": 890
+      "sha256": "85d3f69599086a0ed6b046a4b51ef33ff3f95fce198231c213b59a06cd9e86d5",
+      "bytes": 741
     },
     {
       "path": "skills/bazi/templates/report.md",
-      "sha256": "d3fedf82682bed1d3bb159590850f6744e9f2eee2775f03a34f577135c5a326e",
-      "bytes": 1951
+      "sha256": "476b9c8d5a784edd6e3241c9fe606adb89cf14a71377cfa74fa38da2389655f9",
+      "bytes": 2099
     },
     {
       "path": "skills/love-marriage/SKILL.md",

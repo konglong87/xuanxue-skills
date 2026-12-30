@@ -1,42 +1,18 @@
 #!/usr/bin/env node
-
-const fs = require('fs');
+'use strict';
+const { runJsonCli } = require('../../_shared/json-cli');
 const { analyze } = require('../lib/analyze');
 
-const MAX_INPUT_BYTES = 64 * 1024;
-
-let input = '';
-let inputBytes = 0;
-let failed = false;
-
-function fail(error) {
-  if (failed) return;
-  failed = true;
-  input = '';
-  try {
-    fs.writeSync(2, `${JSON.stringify({ status: 'error', error })}\n`);
-  } finally {
-    process.stdin.pause();
-    process.exit(1);
-  }
+function runBazi(argv) {
+  return runJsonCli(input => {
+    if (argv.length && (argv.length !== 2 || argv[0] !== '--chart' || !argv[1]?.trim() || argv[1].startsWith('-'))) {
+      throw new Error('使用 calculate.js [--chart 新结果目录]，出生资料从 stdin 读取');
+    }
+    const result = analyze(input);
+    if (result.status !== 'ready' || !argv.length) return result;
+    const { writeChart } = require('../lib/visuals');
+    return { ...result, visuals: writeChart(result, argv[1]) };
+  });
 }
-
-process.stdin.setEncoding('utf8');
-process.stdin.on('data', chunk => {
-  if (failed) return;
-  inputBytes += Buffer.byteLength(chunk, 'utf8');
-  if (inputBytes > MAX_INPUT_BYTES) {
-    fail('输入不得超过 64 KiB');
-    return;
-  }
-  input += chunk;
-});
-process.stdin.on('end', () => {
-  if (failed) return;
-  try {
-    const result = analyze(JSON.parse(input));
-    process.stdout.write(`${JSON.stringify(result)}\n`);
-  } catch (error) {
-    fail(error.message);
-  }
-});
+if (require.main === module) runBazi(process.argv.slice(2));
+module.exports = { runBazi };

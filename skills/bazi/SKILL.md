@@ -1,6 +1,6 @@
 ---
 name: bazi
-description: Use when the user supplies or wants to supply a 出生日期 and 出生时间 for a general 生辰八字 reading, including 看八字 or 算命; not for 手相 photos, 风水, 占卜, or requests focused specifically on 婚恋, 事业, or 财运.
+description: Use when the user supplies or wants to supply a 出生日期 and 出生时间 for a general 生辰八字 reading, including 看八字、算命、大运流年图或流年排盘; not for 手相 photos, 风水, 占卜, or requests focused specifically on 婚恋, 事业, or 财运.
 ---
 
 # 八字综合命理
@@ -37,6 +37,14 @@ printf '%s\n' '{"birthDate":"1955-02-24","birthTime":"19:15","longitude":-122.41
 5. 若返回 `ready`，先检查 `research.一致性校验.status` 是否为 `passed`，再读取 [methodology.md](methodology.md)，严格使用 `calculation`、`alternateCalculation`、`research` 与 `analysisContext`；按 [templates/report.md](templates/report.md) 输出。输出前逐项核对报告四柱与 `calculation.四柱结果.{年,月,日,时}` 完全一致。
 6. `alternateCalculation` 不为 `null` 时，说明日柱存在换日分歧；脚本已经用不同 `dayBoundary` 调用 core 复算另一派完整命盘。两派必须分别分析，禁止模型从主派心算或改写另一派十神、大运和流年。
 7. 每个判断都写出“算出 -> 依据 -> 可供判读”，并引用 `research.证据包` 中对应的证据来源；没有证据时写“不足以判断”。换日、起运、旺衰、格局、喜用神的流派分歧全部呈现。
+
+## 大运流年图片与交互页
+
+宿主能交付文件时，完整八字排盘默认附一张大运流年图和离线页面。用户要求纯文字、明确不保存或没有合适的私有输出位置时，只运行原 JSON 入口。优先使用宿主的私有附件目录或用户指定的新目录，不写入技能安装目录、共享仓库或公共网盘。
+
+- 把第 3 步同一条命令改为 `node "<absolute-bazi-skill-directory>/scripts/calculate.js" --chart "<新的结果目录>"`，仍从 stdin 传 JSON。**一次排盘同时出图**，无需另拼八字或将完整 JSON 交给外部服务。只请求八字大运、流年图片也使用此入口。
+- 仅当 `ready`、一致性校验通过且实际存在 `visuals.image` 和 `visuals.page` 时，展示 SVG 图片并附 HTML 路径或链接。页面能切换大运、年份和口径，点「保存图片」可导出高清 PNG。若宿主不能嵌入 SVG，只给文件链接，不能伪称已生成 PNG。出图失败说明原因，不得编造链接或覆盖旧报告。
+- 说明默认高亮的是目标年份和按年份分段的大运，非精确交运日。若 `四柱结果.真太阳时信息.临界提示` 非空，先提醒核实时间精度。图中颜色只表示五行，不能据此生成吉凶分数。图仍含四柱和年龄，分享前请考虑隐私。
 
 ## 路由边界
 

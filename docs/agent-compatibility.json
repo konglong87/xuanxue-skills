@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.3.2",
+  "projectVersion": "0.3.3",
   "currentSkills": [
     "bazi",
     "palm",
@@ -26,6 +26,18 @@
         "https://docs.anthropic.com/en/docs/claude-code/slash-commands"
       ],
       "evidence": [
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2026-12-30",
+          "detail": "0.3.2 → 0.3.3 隔离项目升级、verify 通过。Claude Code 经本机 Router 加载了全部六个技能，模型读取到安装后的 bazi/SKILL.md。"
+        },
+        {
+          "type": "runtime",
+          "status": "blocked",
+          "checkedAt": "2026-12-30",
+          "detail": "非交互模式拒绝模型发起的命令。独立调用已安装脚本验证八字和紫微均 ready，八字返回页面和 SVG；不视为宿主自主出图通过。"
+        },
         {
           "type": "install",
           "status": "passed",

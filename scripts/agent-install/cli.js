@@ -5,6 +5,7 @@
 const HELP = `Usage: xuanxue-skills <command> [options]
 
 Commands:
+  chart --out <new-directory>   Read Bazi input from stdin; save offline HTML and SVG
   install    Install the complete runtime bundle and link its six skills
   verify     Verify an existing installation
   uninstall  Remove links owned by this installer
@@ -36,7 +37,15 @@ function run(argv = process.argv.slice(2), environment = {}) {
   throw new Error(`未知命令: ${parsed.command}`);
 }
 
-if (require.main === module) {
+if (require.main === module && process.argv[2] === 'chart') {
+  const [, , , flag, directory, ...rest] = process.argv;
+  if (flag !== '--out' || !directory || rest.length) {
+    process.stderr.write('Usage: xuanxue-skills chart --out <new-directory> < birth.json\n');
+    process.exitCode = 1;
+  } else {
+    require('../../skills/bazi/scripts/calculate').runBazi(['--chart', directory]);
+  }
+} else if (require.main === module) {
   try {
     const result = run();
     if (result.help) process.stdout.write(HELP);

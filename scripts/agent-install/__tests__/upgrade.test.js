@@ -152,13 +152,13 @@ describe('real isolated five-to-six skill migration', () => {
     const options = fixture();
     const old = legacyInstall(options);
     const before = fs.readFileSync(manifestPath(options), 'utf8');
-    expect(() => installSkills({ ...options, version: '0.3.3' })).toThrow(/version 不受支持/);
+    expect(() => installSkills({ ...options, version: '0.3.4' })).toThrow(/version 不受支持/);
     expect(fs.readFileSync(manifestPath(options), 'utf8')).toBe(before);
     assertLiveLinks(old.links);
     expect(verifyInstallation(options).linkCount).toBe(5);
   });
 
-  test.each(['0.3.0', '0.3.1'])('%s upgrades into a new patched runtime instead of short-circuiting', version => {
+  test.each(['0.3.0', '0.3.1', '0.3.2'])('%s upgrades into a new patched runtime instead of short-circuiting', version => {
     const options = fixture();
     const old = installSkills({ ...options, version });
     fs.writeFileSync(path.join(old.runtimeRoot, 'skills', NEW_SKILL, 'scripts', 'calculate.js'),

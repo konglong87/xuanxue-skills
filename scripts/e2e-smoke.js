@@ -4,6 +4,7 @@
 const assert = require('assert/strict');
 const { spawnSync } = require('child_process');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
@@ -39,8 +40,8 @@ function isDeepFrozen(value, seen = new Set()) {
     && Object.values(value).every(item => isDeepFrozen(item, seen));
 }
 
-function runBaziCli(input) {
-  return spawnSync(process.execPath, [path.join(ROOT, 'skills/bazi/scripts/calculate.js')], {
+function runBaziCli(input, args = []) {
+  return spawnSync(process.execPath, [path.join(ROOT, 'skills/bazi/scripts/calculate.js'), ...args], {
     input,
     encoding: 'utf8',
     cwd: ROOT,
@@ -68,7 +69,25 @@ function checkLichun(calculation) {
   ]);
 }
 
+function verifyChartExport() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bazi-visual-'));
+  try {
+    const dir = path.join(tmp, 'chart');
+    const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18' }), ['--chart', dir]);
+    check('baziCli', () => assert.equal(chart.status, 0));
+    const { visuals, calculation } = JSON.parse(chart.stdout);
+    for (const file of [visuals.image, visuals.page]) {
+      const content = fs.readFileSync(file, 'utf8');
+      check('baziCli', () => assert.ok(content.includes(calculation.目标流年.干支)));
+      check('baziCli', () => assert.ok(!content.includes('1991-02-18')));
+    }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 function verifyBaziCli() {
+  verifyChartExport();
   const { buildReport } = require('../skills/bazi/lib/analyze');
   const fixtures = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/celebrity-bazi.json'), 'utf8'));
   const person = fixtures.find(item => item.name === 'Steve Jobs');

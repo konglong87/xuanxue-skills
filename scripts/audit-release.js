@@ -11,6 +11,9 @@ const REQUIRED_PACKAGE_FILES = Object.freeze([
   'vendor/lunar-javascript/package.json', 'vendor/lunar-javascript/lunar.js',
   'core/index.js', 'core/calendar/index.js', 'core/ziwei/index.js',
   'scripts/agent-install/cli.js', 'skills/bazi/scripts/calculate.js', 'skills/ziwei/scripts/calculate.js',
+  'core/calendar/solar-equation.js', 'skills/_shared/json-cli.js', 'skills/_shared/qimen-report.js',
+  ...['index.js', 'model.js', 'page.js', 'poster.js', 'viewer.js', 'viewer.css', 'mountains.jpg']
+    .map(file => `skills/bazi/lib/visuals/${file}`),
   ...PUBLISHED_SKILLS.map(skill => `skills/${skill}/SKILL.md`),
 ]);
 const PACKAGE_ROOTS = Object.freeze(['core', 'skills', 'vendor', '.claude-plugin']);

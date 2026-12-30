@@ -14,3 +14,6 @@ public-release/
 # Temporary research/audit material is never project content.
 .research-*/
 .audit-*/
+
+# Local Bazi results may contain private chart data.
+/chart-output/

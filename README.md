@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.3.2" src="https://img.shields.io/badge/version-v0.3.2-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.3.3" src="https://img.shields.io/badge/version-v0.3.3-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -87,6 +87,20 @@
 | `face-reading` 面相 | 规划中，暂不开放 | **因人脸隐私暂不开放** |
 | `fengshui-naqi` 风水纳气 | future | 计算内核已有部分能力，完整用户技能尚未开放 |
 | `divination` 占卜 | future | 尚未实现，不在当前安装清单中 |
+
+## 大运流年图
+
+对 Agent 说：**「排完八字后，把目标年的大运和十年流年画出来，给我图片和可切换年份的页面。」**
+
+完整资料通过校验后，支持交付文件的宿主可同时给出一张 SVG 结果图和一个离线 HTML。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
+
+本地运行（以下为虚构示例，输出目录须为新目录）：
+
+```sh
+printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js chart --out ./chart-output/demo
+```
+
+用浏览器打开 `chart-output/demo/index.html`，或者直接看 `dayun.svg`。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
 
 ## 为什么不是普通提示词
 

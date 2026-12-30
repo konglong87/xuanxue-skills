@@ -1,0 +1,60 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { createHash } = require('crypto');
+const { selectView } = require('./model');
+const { poster } = require('./poster');
+const { mount } = require('./viewer');
+
+const ICONS = {
+  save: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  settings: 'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  target: 'M12 2v5m0 10v5M2 12h5m10 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-7 0a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+  prev: 'M14 5l-7 7 7 7',
+  next: 'M10 5l7 7-7 7',
+  close: 'M6 6l12 12M18 6 6 18',
+};
+function icon(name) {
+  return `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
+}
+
+function page(model, landscape) {
+  const data = JSON.stringify(model).replaceAll('<', '\\u003c');
+  const code = `(${mount.toString()})(${data}, ${selectView.toString()}, ${poster.toString()});`.replace(
+    /\r\n?/g,
+    '\n',
+  );
+  const digest = createHash('sha256').update(code).digest('base64');
+  const css = fs.readFileSync(path.join(__dirname, 'viewer.css'), 'utf8');
+  return `<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; base-uri 'none'; form-action 'none'">
+<title>大运流年 · 岁序</title><style>${css}</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#174d43"/><circle cx="25" cy="12" r="3.4" fill="#efc586"/><path d="M4 25 15 12l10 14M16 26l10-8 10 9M10 29h20" stroke="#faf5dc" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>岁序<span>八字命盘</span></div>
+<div class="tools"><button id="settings">${icon('settings')}排盘口径</button><button id="save" class="primary">${icon('save')}保存图片</button></div></header>
+<section class="landscape"><img id="art" alt="" src="${landscape}"><div class="mast"><h1>大运流年<span class="seal">四柱</span></h1><div id="pillars"></div><div id="profile"></div></div></section>
+<noscript>请启用 JavaScript 查看交互命盘，或直接打开同目录的 SVG 图片。</noscript>
+<p id="alert" hidden></p>
+<div class="sheet">
+<section><div class="heading"><h2>大运</h2><span class="hint">每十年一运 · 虚岁</span><button id="target">${icon('target')}定位 ${model.target}</button></div>
+<div id="decades" class="grid" role="group" aria-label="选择大运"></div></section>
+<section><div class="heading"><h2>流年</h2><span id="range" class="hint"></span>
+<div class="pager"><button id="prev" aria-label="上一步大运">${icon('prev')}</button><button id="next" aria-label="下一步大运">${icon('next')}</button></div></div>
+<div id="years" class="grid" role="group" aria-label="选择流年"></div></section>
+<div id="focus" aria-live="polite"></div>
+</div>
+<div class="notes"><div id="legend"></div><span>流年以立春为界，大运按起运年份分段。</span></div>
+<details><summary>怎么看这张图？</summary><p id="guide"></p>
+<p>大运把时间按十年分组，流年是其中的单个年份。点大运换十年，点年份看下方详情。虚岁从出生年算 1 岁。</p>
+<p>十神根据天干与日主的生克、阴阳关系取名；纳音是干支组合的传统名称。与日支关系只比较流年地支和日柱地支，不表示事情一定发生。</p></details>
+<footer>${model.disclaimer} 图中含四柱和年龄，分享前请留意隐私。</footer>
+<dialog id="options" aria-labelledby="settingsTitle"><div class="heading"><h2 id="settingsTitle">排盘口径</h2><button id="dismiss" aria-label="关闭">${icon('close')}</button></div>
+<label for="method">起运折算</label><select id="method"></select>
+<label for="plan">换日时间</label><select id="plan"></select><p id="policy"></p>
+<p>按固定 UTC+8 比较节气时刻。年龄为虚岁，起运年份内未按交运的具体月日拆分。图中颜色仅区分五行，不代表吉凶。</p>
+<button class="primary" id="apply">应用口径</button></dialog>
+<div id="feedback" role="status" hidden></div>
+</main><script>${code}</script></body></html>`;
+}
+module.exports = { page };

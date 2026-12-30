@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.3.2" src="https://img.shields.io/badge/version-v0.3.2-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.3.3" src="https://img.shields.io/badge/version-v0.3.3-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -88,6 +88,16 @@ If required information is missing, the skill asks for it together instead of gu
 | `face-reading` | Planned, unavailable | **Not available due to facial-image privacy concerns.** |
 | `fengshui-naqi` | Future | Some calculation primitives exist, but the complete user skill is not available |
 | `divination` | Future | Not implemented and not included in the current installation |
+
+## Interactive Bazi chart
+
+Ask the agent for a Bazi chart with a decade timeline and individual years. When file output is supported, the skill returns a standalone HTML page and an SVG poster. Select a decade, inspect a year, compare calculation methods, and export the current view as a PNG. All labels are in Chinese. No network or browser extension is needed.
+
+```sh
+printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js chart --out ./chart-output/demo
+```
+
+Open `chart-output/demo/index.html` or `dayun.svg`. Use a fresh output directory. The files omit raw birth details but retain pillars, age and years. Treat the chart and especially the full JSON response as private.
 
 ## More than prompts
 
