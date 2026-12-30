@@ -76,11 +76,50 @@ function verifyChartExport() {
     const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18' }), ['--chart', dir]);
     check('baziCli', () => assert.equal(chart.status, 0));
     const { visuals, calculation } = JSON.parse(chart.stdout);
+    const natal = fs.readFileSync(visuals.natal, 'utf8');
+    check('baziCli', () => assert.ok(natal.includes('四柱详盘') && !natal.includes('1991-02-18')));
     for (const file of [visuals.image, visuals.page]) {
       const content = fs.readFileSync(file, 'utf8');
       check('baziCli', () => assert.ok(content.includes(calculation.目标流年.干支)));
       check('baziCli', () => assert.ok(!content.includes('1991-02-18')));
     }
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+function verifyPackageCharts() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'charts-'));
+  const cli = path.join(ROOT, 'scripts/agent-install/cli.js');
+  const personA = { ...LICHUN_SAMPLE, birthDate: '1991-02-18' };
+  const personB = { ...personA, birthDate: '1993-07-22', gender: 'female' };
+  const pair = { personA, personB, targetYear: TARGET_YEAR };
+  const execute = (skill, input) => spawnSync(process.execPath, [cli, 'chart', '--skill', skill, '--out', skill], {
+    input: JSON.stringify(input), encoding: 'utf8', cwd: tmp, timeout: 10000,
+  });
+  try {
+    for (const [skill, category, input] of [['ziwei', 'ziwei', personA], ['love-marriage', 'domains', pair]]) {
+      const incomplete = execute(skill, skill === 'ziwei' ? {} : { personA });
+      check(category, () => assert.equal(JSON.parse(incomplete.stdout).status, 'needs_input'));
+      check(category, () => assert.ok(!fs.existsSync(path.join(tmp, skill))));
+      const execution = execute(skill, input);
+      check(category, () => assert.equal(execution.status, 0, execution.stderr));
+      const report = JSON.parse(execution.stdout);
+      if (skill === 'ziwei') {
+        check(category, () => assert.equal(report.supplement.advanced.流年.年份, TARGET_YEAR));
+        check(category, () => assert.equal(report.supplement.advanced.流年.四化.length, 4));
+      } else {
+        check(category, () => assert.equal(report.variants[0].compatibility.跨盘四柱.length, 16));
+      }
+      const { page, image } = report.visuals;
+      const html = fs.readFileSync(page, 'utf8'), svg = fs.readFileSync(image, 'utf8');
+      check(category, () => assert.match(html, /Content-Security-Policy/));
+      check(category, () => assert.match(svg, /^<svg/));
+      check(category, () => assert.doesNotMatch(svg, /<script/i));
+      check(category, () => assert.doesNotMatch(html + svg, /1991-02-18|1993-07-22|utcOffsetMinutes/));
+      check(category, () => assert.equal(execute(skill, input).status, 1));
+    }
+    check('core', () => assert.equal(execute('constructor', personA).status, 1));
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -230,7 +269,7 @@ function verifyZiwei() {
   const script = path.join(ROOT, 'skills/ziwei/scripts/calculate.js');
   const execution = spawnSync(process.execPath, [script], {
     input: JSON.stringify({ birthDate: '2024-02-10', birthTime: '00:30', longitude: 120,
-      utcOffsetMinutes: 480, gender: 'male', options: { useTrueSolar: false } }),
+      utcOffsetMinutes: 480, gender: 'male', targetYear: TARGET_YEAR, options: { useTrueSolar: false } }),
     encoding: 'utf8', cwd: path.dirname(ROOT), timeout: 10_000,
   });
   check('ziwei', () => assert.equal(execution.status, 0));
@@ -266,6 +305,7 @@ function verifySafety() {
 function main() {
   verifyCore();
   verifyBaziCli();
+  verifyPackageCharts();
   verifyDomains();
   verifyQimen();
   verifyPalm();

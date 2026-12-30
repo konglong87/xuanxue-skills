@@ -21,16 +21,22 @@ printf '%s\n' '{"birthDate":"2024-02-10","birthTime":"00:30","longitude":120,"ut
 ```
 
 3. `needs_input`：按 `missing`/`questions` 一次问全并停止判读。脚本非零退出、`status:error`、缺字段或验证非 `passed` 时同样停止，不得补造命盘。
-4. `ready`：先披露 `输入口径.calendar.trueSolar.warnings` 中的临界提示（关闭校正时为 null），核实出生时间精度，不能擅自跨日。同时检查 `supplement.verification.status`、`supplement.calculation.verification.status`，均为 `passed` 才解读。只引用 `supplement.calculation` 的宫位、星曜、四化、大限；按 [templates/report.md](templates/report.md) 输出。
+4. `ready`：先披露 `输入口径.calendar.trueSolar.warnings` 中的临界提示（关闭校正时为 null），核实出生时间精度，不能擅自跨日。同时检查 `supplement.verification.status`、`supplement.calculation.verification.status`，均为 `passed` 才解读。只引用 `supplement.calculation` 和 `supplement.advanced` 的宫位、星曜、四化、大限和流年；按 [templates/report.md](templates/report.md) 输出。
 5. 读取 [methodology.md](methodology.md)。披露 `输入口径.policies` 和 `calendar`。三个 `supplement.alternatives` 是另外三种已支持年界/日界组合的完整盘；对 `differs:true` 的盘分别展示，不得跨盘拼接。
+
+## 输出图页与报告
+
+支持私有附件且用户未要求纯文字时，第 2 步用 `node "<absolute-ziwei-skill-directory>/scripts/calculate.js" --chart "<新的私有目录>"`。输入可加整数 `targetYear`，不能早于所选排盘年。未指定时默认以 UTC+8 按对应的春节或立春取当前年，不早于排盘年。仅当两层校验通过且文件存在，交付 `visuals.image`（十二宫 SVG）和 `visuals.page`（离线 HTML，可点击宫位、切换大限流年、导出 PNG）。不把出生资料放入公开路径；不支持附件时只交付可核验文字。
+
+图页只画所选口径；另有分盘时必须说明差异。如需另一盘图页，以对应 `options` 独立重排。逐层引用 `supplement.advanced` 的本命四化、当前大限与流年；用 `三方四正` 索引回查同盘 `宫位`，对照本宫与对宫并提出可反驳的问题。`当前大限:null` 不可借用前后限；亮度 `null` 表示未收录，不能等同于“陷”。
 
 ## 口径与能力
 
 - 默认真太阳时、23:00换日、农历新年分年。可选 `useTrueSolar:false`、`dayBoundary:"00:00"`、`yearBoundary:"lichun"`。
 - 晚子换日先移动完整日期，再转农历；立春以实际瞬间判定，按出生UTC偏移换算至节气表时区，不套用当地墙钟。
 - 闰月仅支持 `same-month`；四化仅支持 `traditional`。未实现的选项报错，不宣称覆盖全部流派。
-- 命宫、身宫、十二宫、五行局、十四主星、昌曲辅弼、禄存羊陀天马、生年四化、三方四正和大限宫位骨架。
-- 当前不覆盖完整辅星亮度、流年流月流日、小限、飞星及图片识盘。
+- 命宫、身宫、十二宫、五行局、十四主星、昌曲辅弼、禄存羊陀天马、生年四化、三方四正和大限、流年动态宫名及三层四化。
+- 当前不覆盖全部辅星亮度、流月流日、小限、飞星及图片识盘。
 
 ## 路由与安全
 

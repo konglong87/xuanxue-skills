@@ -1,0 +1,58 @@
+'use strict';
+
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { createHash } = require('node:crypto');
+const { analyze } = require('../lib/analyze');
+const { writeChart } = require('../lib/visuals');
+
+const personA = {
+  birthDate: '2000-01-01', birthTime: '23:30', gender: 'male', timeZone: 'Asia/Shanghai',
+  longitude: 120.012345, utcOffsetMinutes: 480, latitude: 31.45678,
+};
+const personB = { ...personA, birthDate: '1997-04-21', birthTime: '23:36', gender: 'female' };
+const result = analyze({ personA, personB, targetYear: 2026 });
+let root;
+let dir;
+beforeEach(() => {
+  root = fs.mkdtempSync(path.join(os.tmpdir(), 'love-pair-'));
+  dir = path.join(root, '双人图');
+});
+afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
+
+test('写入离线图页，脚本和样式哈希匹配，所有视图仅含展示字段', () => {
+  const paths = writeChart({ ...result, input: { personA, personB, note: '个人隐私标记' } }, dir);
+  expect(paths).toEqual({ page: path.join(dir, 'index.html'), image: path.join(dir, 'pair.svg') });
+  const html = fs.readFileSync(paths.page, 'utf8');
+  const svg = fs.readFileSync(paths.image, 'utf8');
+  expect(html).toContain("default-src 'none'");
+  expect(html).not.toMatch(/unsafe-inline|unsafe-eval|<script[^>]+src=|https?:\/\/(?!www.w3.org)/i);
+  for (const tag of ['script', 'style']) {
+    const code = html.split(`<${tag}>`)[1].split(`</${tag}>`)[0];
+    const digest = createHash('sha256').update(code).digest('base64');
+    expect(html).toContain(`${tag}-src 'sha256-${digest}'`);
+  }
+  expect(html.match(/<article /g)).toHaveLength(4);
+  expect(html.match(/<template>/g)).toHaveLength(4);
+  expect(html).toContain('image/png');
+  expect(html).toContain('戊午');
+  expect(svg).toContain('己土日主');
+  expect(svg).toContain('甲木日主');
+  expect(svg).not.toMatch(/<script|<foreignObject|\son\w+=|href=|戊土日主|癸水日主/i);
+  for (const content of [svg, html]) {
+    expect(content).not.toMatch(/个人隐私标记|birthDate|birthTime|longitude|utcOffsetMinutes|gender|latitude|timeZone|匹配分|命中注定/);
+    for (const value of [personA.birthDate, personB.birthDate, personA.birthTime, personB.birthTime,
+      personA.timeZone, personA.longitude, personA.latitude]) expect(content).not.toContain(String(value));
+  }
+  expect(() => writeChart(result, dir)).toThrow(/已存在/);
+});
+
+test('拒绝单盘、补录、校验失败和不完整换日组合，验证在落盘之前', () => {
+  const bad = JSON.parse(JSON.stringify(result));
+  bad.analysisContext.一致性校验.personB = 'failed';
+  for (const value of [analyze(personA), analyze({ personA }), bad, { ...result, variants: result.variants.slice(0, 2) }]) {
+    expect(() => writeChart(value, dir)).toThrow(/双人合盘|组合不完整/);
+    expect(fs.existsSync(dir)).toBe(false);
+  }
+});

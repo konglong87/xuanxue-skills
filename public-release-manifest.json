@@ -228,6 +228,11 @@
       "bytes": 2710
     },
     {
+      "path": "core/ganzhi/__tests__/compatibility.test.js",
+      "sha256": "cb1e39d95287ecfb50de7ef0a21d9e9e50acf9acc2b4681698e315fdee2bdd8c",
+      "bytes": 2416
+    },
+    {
       "path": "core/ganzhi/__tests__/constants.test.js",
       "sha256": "891787ff7813793808ff78411af80c4fc873082820ddbb3fbfb5d1208e29a65c",
       "bytes": 2152
@@ -268,6 +273,11 @@
       "bytes": 3386
     },
     {
+      "path": "core/ganzhi/compatibility.js",
+      "sha256": "94c22b4d767a77f601a652eca59dc5680278f56e151697a3a08ea7592bc61f3c",
+      "bytes": 2826
+    },
+    {
       "path": "core/ganzhi/constants.js",
       "sha256": "cd8d580259a76515d717b8d404de04b9bda16cc46f37d6fcfa7dff8b9f1680ed",
       "bytes": 2561
@@ -279,8 +289,8 @@
     },
     {
       "path": "core/ganzhi/index.js",
-      "sha256": "5d9dcb49240a4e4a0c9263c860482313ad08e170ea3e116863d0ffe01c68e0af",
-      "bytes": 626
+      "sha256": "c97a88112c27b10e77d05a1df2b5ee1bec444d70091ba3e53d0165038ff705ce",
+      "bytes": 685
     },
     {
       "path": "core/ganzhi/marriage.js",
@@ -368,6 +378,16 @@
       "bytes": 4264
     },
     {
+      "path": "core/ziwei/__tests__/advanced-iztro.js",
+      "sha256": "8dd8a99e2052b50df5ebeb53f27d38c0f43f54d630d284ff97b9769d6078af22",
+      "bytes": 4948
+    },
+    {
+      "path": "core/ziwei/__tests__/advanced.test.js",
+      "sha256": "0d606d17ebff2896256e41d96e32bce238ccad4d520359a9e46c270d39aba687",
+      "bytes": 6170
+    },
+    {
       "path": "core/ziwei/__tests__/calendar.test.js",
       "sha256": "e74a000e55e5c0f1464fe7cdf1f09c632fbdc5c3badc8afec5e6768d30944051",
       "bytes": 4374
@@ -403,6 +423,16 @@
       "bytes": 1796
     },
     {
+      "path": "core/ziwei/advanced-brightness.js",
+      "sha256": "a5160e99fe493e674f39bb9a9df838786815d5543914e779bb4d316ff05271c9",
+      "bytes": 1330
+    },
+    {
+      "path": "core/ziwei/advanced.js",
+      "sha256": "7e1047fd95cce2ba1a781f6efd199b223397f3855e1dece8355cb8d69cad0320",
+      "bytes": 7040
+    },
+    {
       "path": "core/ziwei/birth-input.js",
       "sha256": "0242ccfaf3607d8c179b580399b2730eeec7aed4725365126d3a21f1686a65f3",
       "bytes": 2989
@@ -424,8 +454,8 @@
     },
     {
       "path": "core/ziwei/index.js",
-      "sha256": "adffc13c31c47ad834e0ec46ce2bb0e27cd0628226145e0fa07799d7221684d4",
-      "bytes": 335
+      "sha256": "7bc8f655f2a82c133b12fe24d44c4433c5d616cf94cfbef68d2807cb93ec471f",
+      "bytes": 389
     },
     {
       "path": "core/ziwei/input.js",
@@ -501,6 +531,11 @@
       "path": "docs/XUANXUE-BENCH.md",
       "sha256": "e8c7d81a1ac7c14325c9465c073ca8accc9504e9180a1c7008608782cae93c69",
       "bytes": 7128
+    },
+    {
+      "path": "docs/ZIWEI-ADVANCED.md",
+      "sha256": "ab71290b03bfc2995529b4bad00e5aa76fc8e8df5c1b190d4a6620e45bbd7f50",
+      "bytes": 6776
     },
     {
       "path": "docs/ZIWEI-REVIEW.md",
@@ -579,8 +614,8 @@
     },
     {
       "path": "scripts/agent-install/cli.js",
-      "sha256": "e9b60df9de083e6abe91bdcb809b5432b3da6598c2b931f887b0047ecb801190",
-      "bytes": 2186
+      "sha256": "1396b0c2ec7058fa01adc81c4d2dcc84d3134ae600fc45daff6acf0c6bc77f15",
+      "bytes": 2631
     },
     {
       "path": "scripts/agent-install/constants.js",
@@ -614,8 +649,8 @@
     },
     {
       "path": "scripts/audit-release.js",
-      "sha256": "1bf90b491f53429cb5088ab49a45a537f86606bb5f1974995fb75eb77478638a",
-      "bytes": 3188
+      "sha256": "8a7d8bc83f76901a8904b342160c45d456f5cd1e8e7ebc7641c8aecdc57b0c34",
+      "bytes": 3728
     },
     {
       "path": "scripts/benchmark/charts.js",
@@ -654,8 +689,8 @@
     },
     {
       "path": "scripts/e2e-smoke.js",
-      "sha256": "4cc33223ac976b7d6d871db29662d77728243a37f8a5c029cceb93dcedf88659",
-      "bytes": 12155
+      "sha256": "296ef6a0330838232fe00f64dcd620e68ce5d2fcca2ae23a5dee450d29b7fed6",
+      "bytes": 14517
     },
     {
       "path": "scripts/gen-bazigo-golden.md",
@@ -684,8 +719,8 @@
     },
     {
       "path": "skills/_shared/chart-cli.js",
-      "sha256": "11e00510e5b17c93579a1083ad69d2361c46fd67cb19e52ef204827470fbe4c9",
-      "bytes": 576
+      "sha256": "14e6218902d28cce79c4fbe9aaa63a94280e68d524ae5d89378057cd00549509",
+      "bytes": 843
     },
     {
       "path": "skills/_shared/chart-files.js",
@@ -814,8 +849,8 @@
     },
     {
       "path": "skills/love-marriage/SKILL.md",
-      "sha256": "ac8154b7b590fe67316500993e05ddb0d902cb12805f1955cb9bc1e48be1252f",
-      "bytes": 4258
+      "sha256": "a1094184486fb580a348a6b8635b2aece16dbc2a7cea71624cc923e606d3e8cf",
+      "bytes": 6697
     },
     {
       "path": "skills/love-marriage/__tests__/analyze.test.js",
@@ -823,14 +858,69 @@
       "bytes": 9455
     },
     {
+      "path": "skills/love-marriage/__tests__/pair.test.js",
+      "sha256": "a020c80ca4ca2139feab28009c94d46b91fb396cc7495d764d1c9b8bfcdbdc6b",
+      "bytes": 4046
+    },
+    {
+      "path": "skills/love-marriage/__tests__/visuals.test.js",
+      "sha256": "820b148cfcb0c501679c9b8c1dc2d20e270d1cfaad358e7c9c837ff78dd12431",
+      "bytes": 2902
+    },
+    {
       "path": "skills/love-marriage/lib/analyze.js",
-      "sha256": "c680d61171d240fef2b3aacc2f5b6fa7a5ad7b88a504c315ce4fce20d3c7f465",
-      "bytes": 9237
+      "sha256": "0fccbf5b0add514f92e2a6914727ad2f561b97a24398af230e482f5f8a4b8393",
+      "bytes": 9462
+    },
+    {
+      "path": "skills/love-marriage/lib/pair.js",
+      "sha256": "67e2cf7c4a8b14b33d972a46d12db419edd861a8ebe90524a8c20550479c7835",
+      "bytes": 5560
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/art.js",
+      "sha256": "7616709cac09fc9203284e605cbfd39b7bf5f1244dc002eb0c0e852dca88c449",
+      "bytes": 1798
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/index.js",
+      "sha256": "bd70b82ff395c7fd98954212d2cd53d2fb55e8b052834285e5b52230cf6ec4ae",
+      "bytes": 481
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/model.js",
+      "sha256": "65246aea10ebf3aaffa2b4b698df32db9496adcf3dbf710f598496fb1d3e7543",
+      "bytes": 4225
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/page.js",
+      "sha256": "95c051693e1fb65b291f4e38e500c7c05aa522a3845baf16f790388366e1ebd0",
+      "bytes": 7345
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/poster.js",
+      "sha256": "4b65dcdf384a3b25fd7fe149492d2d429b0ac20afee765e281d7b545b63ebbab",
+      "bytes": 3650
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/viewer.css",
+      "sha256": "2a0704eb0eca1cbc6b244ed333c417fc97efcf16e307b3c1a2f5524f67582595",
+      "bytes": 6788
+    },
+    {
+      "path": "skills/love-marriage/lib/visuals/viewer.js",
+      "sha256": "482ad22dfbbc128c848e471070753f2a9e1e71aaaa738aa040ddaaf16e7f2bcc",
+      "bytes": 3270
     },
     {
       "path": "skills/love-marriage/methodology.md",
       "sha256": "e2659e3aab3308c098f9f3ea94af5b2d2e47a49ea6664ba84c6361c1d7ccaf28",
       "bytes": 3488
+    },
+    {
+      "path": "skills/love-marriage/scripts/calculate.js",
+      "sha256": "c0329be757d56835ad8e31b8bd9930ad0ed5796ac827f0f80a741b2ee1bf072e",
+      "bytes": 353
     },
     {
       "path": "skills/love-marriage/templates/report.md",
@@ -924,13 +1014,13 @@
     },
     {
       "path": "skills/ziwei/SKILL.md",
-      "sha256": "63e7213370321a56b05487a02acb19f636fff8aaa92b65ea0cebbbb58bfbd007",
-      "bytes": 3830
+      "sha256": "9fb232ec6dcb81cfc6fb5c04bc7f6e5394aef0574d6048ef046e5745e78069bf",
+      "bytes": 4887
     },
     {
       "path": "skills/ziwei/__tests__/analyze.test.js",
-      "sha256": "e9a8189386613ad0921cbc13dc5db9f7ac0fceb9c5c7aeca8abe70689091152c",
-      "bytes": 1474
+      "sha256": "734e113b455003760f9670931f1adcd6fd4c9eb17c392c92659c8be5bd53e23a",
+      "bytes": 2927
     },
     {
       "path": "skills/ziwei/__tests__/input-cli.test.js",
@@ -938,24 +1028,64 @@
       "bytes": 3279
     },
     {
+      "path": "skills/ziwei/__tests__/visuals.test.js",
+      "sha256": "5f355e90593c9df0c8e21cfbf1f50cfba32b95a5d9ef398237720512477fe0a1",
+      "bytes": 6896
+    },
+    {
       "path": "skills/ziwei/lib/analyze.js",
-      "sha256": "677165b40dce24f325442d736e86df28b2b8712fd4738758b8343011f67fc07d",
-      "bytes": 4646
+      "sha256": "dcd466ad79826c0d368336ae217a1fe4ac2f6fbcdd8635b590ee5ed2fcf6257c",
+      "bytes": 5263
+    },
+    {
+      "path": "skills/ziwei/lib/annual.js",
+      "sha256": "8fc1a9f6d1949d905d4395dd5ec34a794a85a622c65ad96479d211fa548255eb",
+      "bytes": 2505
+    },
+    {
+      "path": "skills/ziwei/lib/visuals/index.js",
+      "sha256": "553a1919307de8fc6031c5d4878b4d79b5885d7a23eb074f55a10b0ff41bfeda",
+      "bytes": 638
+    },
+    {
+      "path": "skills/ziwei/lib/visuals/model.js",
+      "sha256": "b8025aad614196922d5da910dbbb8718f58177ebb60d066fd6a0d125a96ba78e",
+      "bytes": 5018
+    },
+    {
+      "path": "skills/ziwei/lib/visuals/page.js",
+      "sha256": "1afc7d32af3414d007e645c469505c71de9be071cd242a62c3a2bc71596c73e5",
+      "bytes": 3465
+    },
+    {
+      "path": "skills/ziwei/lib/visuals/poster.js",
+      "sha256": "0c06e13f2f395f6039e4ff26af9886a9ac07fad07f1c8016440d2dbd6c35dd24",
+      "bytes": 8058
+    },
+    {
+      "path": "skills/ziwei/lib/visuals/viewer.css",
+      "sha256": "9a4757ed6e9205fa0960405ce6a9819e34c953254496966b06114ab754126778",
+      "bytes": 5646
+    },
+    {
+      "path": "skills/ziwei/lib/visuals/viewer.js",
+      "sha256": "4471a2a09e1d12514a44b3fab9c81e2fd9bc9491ca82726dd29167dffaa97eee",
+      "bytes": 5703
     },
     {
       "path": "skills/ziwei/methodology.md",
-      "sha256": "b88315a8eeac87c25698782c7978b0ae1390012240cdfbe411bc690fdb49024c",
-      "bytes": 2555
+      "sha256": "42d24697983105d5cd89e7b302ec4edcf25953af0e1fea7dc7c9ac647e64064e",
+      "bytes": 2675
     },
     {
       "path": "skills/ziwei/scripts/calculate.js",
-      "sha256": "06dc93e02a0f301ee65749abe23dd75802f03576289046ccbaf4a0f133c59586",
-      "bytes": 136
+      "sha256": "c0329be757d56835ad8e31b8bd9930ad0ed5796ac827f0f80a741b2ee1bf072e",
+      "bytes": 353
     },
     {
       "path": "skills/ziwei/templates/report.md",
-      "sha256": "8ece68a96f408b8cc0c9ae7eb2d7f3546e7708204186f204a2cf3d7a6143a019",
-      "bytes": 784
+      "sha256": "2f864f9ed5a4a83dee1f9b0e531f7bd43e3883543646eaad7562bf1ba5bca103",
+      "bytes": 835
     },
     {
       "path": "tests/benchmark.test.js",

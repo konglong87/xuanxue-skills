@@ -8,6 +8,7 @@ const {
 const { EVIDENCE_RULES, REDLINES, disclaimerFor, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
 const { deepFreeze, isPlainObject } = require('../../_shared/lib/objects');
 const { domainReport, publicPalace, uniquePalace, publicSymbol } = require('../../_shared/qimen-report');
+const { MODE: PAIR_MODE, isPairInput, analyzePair, pairReport } = require('./pair');
 const REPORT_SECTIONS = Object.freeze([
   '输入与口径',
   '八字婚恋信号',
@@ -164,6 +165,7 @@ function signalsOf(calculation, gender) {
 
 function analyze(input, options) {
   if (!isPlainObject(input)) throw new Error('input 必须是非数组的普通对象');
+  if (isPairInput(input)) return analyzePair(input, options, REPORT_CONTRACT);
   const hasQimen = Object.prototype.hasOwnProperty.call(input, 'qimen');
   const { qimen, ...baziInput } = input;
   const bazi = analyzeBazi(baziInput, options);
@@ -235,6 +237,7 @@ function projectQimen(qimen, labels) {
 }
 
 function toStandardReport(result) {
+  if (result?.mode === PAIR_MODE) return pairReport(result);
   return domainReport(result, {
     main: result?.marriageSignals,
     alternate: result?.alternateMarriageSignals,

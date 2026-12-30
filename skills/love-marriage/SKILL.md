@@ -1,6 +1,6 @@
 ---
 name: love-marriage
-description: Use when the user supplies 出生资料 and an explicit 婚恋问题 such as 姻缘、什么时候结婚、正缘、感情、复合、配偶 or 桃花; an external 奇门局盘 is optional as 可选增强; not for 综合命理概览, 事业财运, or 手相 requests.
+description: Use when the user supplies 出生资料 and an explicit 婚恋问题 such as 姻缘、什么时候结婚、正缘、感情、复合、配偶、桃花、双人合盘、合婚 or 婚恋合盘图; an external 奇门局盘 is optional as 可选增强; not for 综合命理概览, 事业财运, or 手相 requests.
 ---
 
 # 婚恋与情感判读
@@ -13,7 +13,16 @@ description: Use when the user supplies 出生资料 and an explicit 婚恋问�
 
 奇门只接受 `qimen` 提供的外部 APP 或手工转录局盘，并调用 `../qimen/lib/chart.js` 校验。它是可选增强，不是出生资料报告的前置条件，也不自行起局。
 
-## 执行流程
+## 双人合盘与图页
+
+询问两个人的合婚、相处或婚恋合盘图时，先确认双方同意使用资料。用本技能 `lib/analyze.js` 的 `analyze({ personA, personB, targetYear })`，不要把两人合成一个八字，也不要让甲乙顺序代表性别。每一方独立传 `birthDate`（公历）、`birthTime`（当地民用时）、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`（male/female），可各设 `options.dayBoundary`（23:00 或 00:00）及 `options.useTrueSolar`。共同的 `targetYear` 写在顶层，省略时披露 `targetYearSource`，流年以立春为界。外部奇门局只用于单人流程，不能推定同一个局代表双方。
+
+1. 只要出现 `personA` 或 `personB` 就走双人模式。缺一方也不回退单人；`needs_input` 时按 `questions` 一次问全，区分甲乙，不判读、不出图。只在 `ready` 且 `analysisContext.一致性校验` 双方均为 `passed` 时继续。
+2. `variants` 首项是各自指定口径。按每项 `id`（甲/乙换日时刻）分别引用 `personA`、`personB` 的 `source`、`pillars`、`annual`、`warnings`、`marriageSignals`。一方有分歧列两组，双方有分歧列四组；每组独立读取完整命盘，不以另一派日柱替换原盘局部字段。
+3. 在报告的八字婚恋信号段，先分列原局配偶星、夫妻宫和流年，再据 `compatibility.依据` 展示日主双向生克、互看十神、夫妻宫、四柱交互与五行对照。`core/ganzhi/compatibility.js` 逐对保留甲乙柱位和干支，十神表用仓内 `6tail/lunar-javascript` 交叉测试。合不等于化，数量不裁决旺衰，未见表内关系不能解释为不合。不计算匹配分数，不作命定断语。用 `toStandardReport(result)` 核对证据和安全边界，给一条双方各自能核验的问题。
+4. 宿主能交付私有附件且用户未要求纯文字时，从 stdin 输入双方 JSON，调用 `node "<absolute-love-marriage-skill-directory>/scripts/calculate.js" --chart "<新的私有目录>"`；纯文本时省略 `--chart` 和目录。只在文件实际存在时交付 `visuals.page`（离线 `index.html`，分别切换换日、点选交互矩阵、按当前组合保存 PNG）和 `visuals.image`（首组静态 `pair.svg`）。图页不写入原始出生资料，但四柱仍属个人信息，未经同意不要公开转发。
+
+## 单人执行流程
 
 1. 一次性收齐 `bazi` 所需出生字段；目标年未给时沿用 `bazi` 技能边界注入并披露来源。
 2. 调用本技能 `lib/analyze.js`。`status: needs_input` 时原样展示全部补充问题并停止。

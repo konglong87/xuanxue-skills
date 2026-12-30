@@ -15,6 +15,7 @@ module.exports = {
   ...require('./chart'),
   ...require('./structure'),
   ...require('./marriage'),
+  compatibility: require('./compatibility').compatibility,
   ...require('./domains'),
   format: formatValue,
 };

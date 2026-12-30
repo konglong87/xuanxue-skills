@@ -2,10 +2,17 @@
 
 'use strict';
 
+const CHART_RUNNERS = Object.freeze({
+  bazi: argv => require('../../skills/bazi/scripts/calculate').runBazi(argv),
+  ziwei: argv => require('../../skills/ziwei/scripts/calculate').run(argv),
+  'love-marriage': argv => require('../../skills/love-marriage/scripts/calculate').run(argv),
+});
+const CHART_USAGE = `chart [--skill ${Object.keys(CHART_RUNNERS).join('|')}] --out <new-directory>`;
 const HELP = `Usage: xuanxue-skills <command> [options]
 
 Commands:
-  chart --out <new-directory>   Read Bazi input from stdin; save offline HTML and SVG
+  ${CHART_USAGE}
+             Read JSON from stdin; save private offline HTML and SVG (default: bazi)
   install    Install the complete runtime bundle and link its six skills
   verify     Verify an existing installation
   uninstall  Remove links owned by this installer
@@ -38,12 +45,13 @@ function run(argv = process.argv.slice(2), environment = {}) {
 }
 
 if (require.main === module && process.argv[2] === 'chart') {
-  const [, , , flag, directory, ...rest] = process.argv;
-  if (flag !== '--out' || !directory || rest.length) {
-    process.stderr.write('Usage: xuanxue-skills chart --out <new-directory> < birth.json\n');
+  const args = process.argv.slice(3);
+  const skill = args[0] === '--skill' ? args.splice(0, 2)[1] : 'bazi';
+  if (!Object.hasOwn(CHART_RUNNERS, skill) || args.length !== 2 || args[0] !== '--out') {
+    process.stderr.write(`Usage: xuanxue-skills ${CHART_USAGE} < input.json\n`);
     process.exitCode = 1;
   } else {
-    require('../../skills/bazi/scripts/calculate').runBazi(['--chart', directory]);
+    CHART_RUNNERS[skill](['--chart', args[1]]);
   }
 } else if (require.main === module) {
   try {
