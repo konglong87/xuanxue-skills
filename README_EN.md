@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.1" src="https://img.shields.io/badge/version-v0.4.1-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.2" src="https://img.shields.io/badge/version-v0.4.2-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -93,7 +93,7 @@ If required information is missing, the skill asks for it together instead of gu
 
 For a clickable twelve-palace chart, use `chart --skill ziwei --out <new-directory>` with the same example input as below. For a two-person comparison, use `chart --skill love-marriage --out <new-directory>` with separate `personA` and `personB` birth objects and one common `targetYear`. Obtain consent from both people. See [offline chart examples](docs/CHARTS.md). The [evaluation suite](docs/XUANXUE-BENCH.md) runs with `npm run bench` in the source checkout; its self-test is not a model score.
 
-Ask the agent for a Bazi chart with a decade timeline and individual years. When file output is supported, the skill returns a standalone HTML page and two SVG posters. Select a decade, inspect a year, compare calculation methods, and export the current view as a PNG. All labels are in Chinese. No network or browser extension is needed.
+Ask the agent for a Bazi chart with a decade timeline and individual years. When file output is supported, the skill returns a standalone HTML page and two SVG posters. Select a decade, inspect a year, compare calculation methods, and export the current view as a PNG. The annual reading explains which combinations already existed, which require both layers, and what contrary evidence to check. See the [356 sourced cases](docs/GOLDEN-CASES.md) and [paired model evaluation](docs/BENCH-COLLECT.md) for scope and limits. All labels are in Chinese. No network or browser extension is needed.
 
 ```sh
 printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js chart --out ./chart-output/demo

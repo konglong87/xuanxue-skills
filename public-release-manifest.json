@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.1",
+  "version": "0.4.2",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "001588c381041d1847a9e6b9410266641a70d0c97cb62c26a3cc34ac80e20d2e",
+      "sha256": "a806dd1d52bacf234dbed322083b105a9cfe489eace78a625ec0c2985e799457",
       "bytes": 777
     },
     {
@@ -24,17 +24,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "3d21bfb5a88e0f2be19668ab868d165885cd60dbc16e52cf75183c392b8ca06f",
-      "bytes": 11633
+      "sha256": "5136189da2c882e0c7622db6e4fcd3cce19032d367ea99435b4ddf132ad25014",
+      "bytes": 11883
     },
     {
       "path": "README_EN.md",
-      "sha256": "1b7b935bcb90516ba61023ec601cd9322cf6848eab8b1e1bde08caa62f9a6839",
-      "bytes": 11529
+      "sha256": "c9d3d96be806b56acd9168f6394c7cc259f1aed818b276ef5c6f4b188e3ccc8b",
+      "bytes": 11782
     },
     {
       "path": "VERSION",
-      "sha256": "f62184cee8787f2f6941c82041a5725d4edc9aa293ebe5dbf664406e82ec1fe1",
+      "sha256": "e2f7bb608ebc9e24092ffcb796ad0aa83f0015afe23635f017df52273150f00d",
       "bytes": 6
     },
     {
@@ -509,8 +509,8 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "8ae88e054fc78e5917c75694a1781284625ad50ff34907f1701b0e2bc082cf0a",
-      "bytes": 5316
+      "sha256": "c91ecb5dd67197e66597f95b44a4b720752972d5dc6bb185c9ec42d501797b27",
+      "bytes": 6454
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -539,8 +539,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "3fa4f5a54527ff2caf5b8c979c751afac1d4eb0b998ba321e0e01079ae871633",
-      "bytes": 33214
+      "sha256": "e7e9661fcf09f2c5e342205a45981e9ee606b08956bf3ae3c2385ebc3e366296",
+      "bytes": 33269
     },
     {
       "path": "docs/SKILL-CONTRACTS.md",
@@ -549,7 +549,7 @@
     },
     {
       "path": "docs/SKILL-TAXONOMY.md",
-      "sha256": "da739ba2e631d2644a38b2d2c10dff5359b91d0513655a5603706e6633932939",
+      "sha256": "cbbc33c7edf9ecfbff156299110ba82b525b4d0a0d28eafb41828d0798e11571",
       "bytes": 10611
     },
     {
@@ -579,7 +579,7 @@
     },
     {
       "path": "docs/agent-compatibility.json",
-      "sha256": "3b67993e9844144f1895df0d605da31860481e3ee8ad0e1ff5105fa656c21e22",
+      "sha256": "05cb5ba5b37e1ffe5739bfc2de41f55e1e29df2f24969ee630a85909cff2a5cf",
       "bytes": 8198
     },
     {
@@ -594,17 +594,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "f9f00ae8f47af86f5824cdd8f8a0f2b01fba2fbe0bf4847ecd15c3809d748e14",
+      "sha256": "1c0951291ccf0cbb8f97888f21bfb285bd3e585595cf9a5558da190bc4993db3",
       "bytes": 161627
     },
     {
       "path": "package.json",
-      "sha256": "30268e54664836bffcffbc53cefeb972737610d24aa3b67d5a095c3f1c12ea01",
+      "sha256": "d718fffbfb66d2e9e1a143822e714bf0982ed319a29c2a3b623fd907aa535b58",
       "bytes": 1508
     },
     {
       "path": "plugin.json",
-      "sha256": "35400f0a6b53956924c82242abcd3b3ba39e902831a123ed49c5f3b6ca4c78c8",
+      "sha256": "f95366db32e704c9ceed13d8ff23964d8205b94a7b83290163b5388224bf6091",
       "bytes": 1171
     },
     {
@@ -629,8 +629,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/manifest.test.js",
-      "sha256": "8250bb9402158e0fe38944770dd09ca15e90aa2a32a27ca146e6a60350ab96fe",
-      "bytes": 3675
+      "sha256": "06cd3c96f2c9ab0957e8a15c5e4cb1ad795bb3a0decf84999bcbfd144d533a36",
+      "bytes": 3684
     },
     {
       "path": "scripts/agent-install/__tests__/paths.test.js",
@@ -639,8 +639,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/upgrade.test.js",
-      "sha256": "2fa2ead43b4c37b853f0544eb04574b21f8f97e712f95aa30f3fda3557fe2967",
-      "bytes": 11784
+      "sha256": "1ccdde56cbd327f0675b39c9721e9ce9a75896b7b09c891256928540c2037237",
+      "bytes": 11793
     },
     {
       "path": "scripts/agent-install/__tests__/verify.test.js",
@@ -654,8 +654,8 @@
     },
     {
       "path": "scripts/agent-install/constants.js",
-      "sha256": "c5a49bf504915d5ff30b18ddd215968504ad55ef224b41265e1e16aa35634072",
-      "bytes": 2962
+      "sha256": "3d729be5c513d0031830a08d502857c3d42507d89357c74ca14060a22ab52273",
+      "bytes": 2995
     },
     {
       "path": "scripts/agent-install/install.js",

@@ -23,6 +23,7 @@ const PUBLISHED_SKILLS_BY_VERSION = Object.freeze({
   '0.3.3': ZIWEI_RELEASE_SKILLS,
   '0.4.0': ZIWEI_RELEASE_SKILLS,
   '0.4.1': ZIWEI_RELEASE_SKILLS,
+  '0.4.2': ZIWEI_RELEASE_SKILLS,
 });
 
 const TARGETS = Object.freeze([

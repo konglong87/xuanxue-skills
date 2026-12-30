@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.1" src="https://img.shields.io/badge/version-v0.4.1-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.2" src="https://img.shields.io/badge/version-v0.4.2-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -92,7 +92,7 @@
 
 对 Agent 说：**「排完八字后，把目标年的大运和十年流年画出来，给我图片和可切换年份的页面。」**
 
-完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、四柱详盘两张 SVG 结果图、交互页面、图文报告和 Markdown 正文。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
+完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、四柱详盘两张 SVG 结果图、交互页面、图文报告和 Markdown 正文。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「岁运对照」会说明哪些组合原局已有、哪些需要大运和流年共同补齐，并给出柱位、复核条件和反例问题。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
 
 本地运行（以下为虚构示例，输出目录须为新目录）：
 
@@ -109,7 +109,7 @@ node scripts/agent-install/cli.js deliver --skill ziwei --out ./chart-output/sta
 node scripts/agent-install/cli.js deliver --skill love-marriage --out ./chart-output/pair < pair.json
 ```
 
-`birth.json` 可用上面的示例；`pair.json` 是 `{ "personA": <甲方出生对象>, "personB": <乙方出生对象>, "targetYear": 2026 }`，双方同意后再使用。详见[数据示例](docs/CHARTS.md)、[八字规则与反证](docs/BAZI-RULES.md)、[紫微限年对照](docs/ZIWEI-ADVANCED.md)。开发者用 `npm run bench` 自测 [Xuanxue-Bench](docs/XUANXUE-BENCH.md) 评分器。另见[串行采集与首轮真实盲测](docs/BENCH-COLLECT.md)，实测与评分器自测分开记录。
+`birth.json` 可用上面的示例；`pair.json` 是 `{ "personA": <甲方出生对象>, "personB": <乙方出生对象>, "targetYear": 2026 }`，双方同意后再使用。详见[数据示例](docs/CHARTS.md)、[八字规则与反证](docs/BAZI-RULES.md)、[紫微限年对照](docs/ZIWEI-ADVANCED.md)。开发者用 `npm run bench` 自测 [Xuanxue-Bench](docs/XUANXUE-BENCH.md) 评分器。另见[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md)、[裸答与排盘辅助配对实测](docs/BENCH-COLLECT.md)。历法核验、规则回归和模型保真分开报告，均不是现实预测率。
 
 ## 为什么不是普通提示词
 
