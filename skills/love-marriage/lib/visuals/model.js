@@ -4,6 +4,7 @@ const { PILLARS } = require('../../../../core/ganzhi/compatibility');
 const { wuxingOf } = require('../../../../core/ganzhi/basic');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
 const { MODE } = require('../pair');
+const { buildInteractionReading } = require('../interaction');
 
 const COLORS = Object.freeze({ 木: '#29745e', 火: '#b44933', 土: '#91602d', 金: '#8b681d', 水: '#32618b' });
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -39,7 +40,29 @@ function side(person, label, master, direction, cross, elements) {
   };
 }
 
-function project({ personA, personB, compatibility: c }) {
+function evidenceText(ref) {
+  const value = Array.isArray(ref.value)
+    ? ref.value.join('、')
+    : (ref.value && typeof ref.value === 'object' ? JSON.stringify(ref.value) : String(ref.value));
+  return `${ref.path} · ${ref.role} · ${value}`;
+}
+
+function projectThemes(variant) {
+  const interaction = variant.interaction || buildInteractionReading(variant);
+  return interaction.interactionThemes.map(theme => ({
+    id: theme.id,
+    title: theme.title,
+    summary: theme.summary,
+    support: theme.支持面.map(item => ({ text: item.text, direction: item.direction })),
+    conflict: theme.冲突面.map(item => ({ text: item.text, direction: item.direction })),
+    questions: [...theme.核验问题],
+    limitations: [...theme.限制],
+    evidence: theme.依据.map(evidenceText),
+  }));
+}
+
+function project(variant) {
+  const { personA, personB, compatibility: c } = variant;
   const { 日主关系: day, 夫妻宫关系: house, 互看十神: gods, 五行对照: elements } = c;
   const links = branches(house.同支, house.关系);
   return {
@@ -52,6 +75,7 @@ function project({ personA, personB, compatibility: c }) {
       a: p.甲柱, b: p.乙柱, left: p.甲干支, right: p.乙干支,
       links: [...(p.天干五合.成立 ? ['干合'] : []), ...branches(p.同支, p.地支关系)],
     })),
+    themes: projectThemes(variant),
   };
 }
 

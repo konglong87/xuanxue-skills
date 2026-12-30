@@ -48,10 +48,30 @@ test('四组换日组合逐项与独立完整排盘交叉核验，保留双方�
     });
   }
   expect(JSON.stringify(result)).not.toMatch(/birthDate|birthTime|longitude|utcOffsetMinutes|匹配分|匹配度|score/i);
+  for (const variant of result.variants) {
+    expect(variant.interaction).toMatchObject({ version: '0.5.1' });
+    expect(variant.interaction.interactionThemes.map(theme => theme.id)).toEqual([
+      'day-master', 'palace', 'pillars', 'ten-gods', 'elements',
+    ]);
+    const pillars = variant.interaction.interactionThemes.find(theme => theme.id === 'pillars');
+    expect(pillars.柱位证据).toHaveLength(16);
+    expect(pillars.柱位证据.map(cell => cell.依据[0].path)).toEqual(
+      Array.from({ length: 16 }, (_, index) => `compatibility.跨盘四柱[${index}].甲柱`));
+    const gods = variant.interaction.interactionThemes.find(theme => theme.id === 'ten-gods');
+    expect(gods.十神证据).toHaveLength(8);
+    expect(gods.依据.some(ref => ref.path.startsWith('compatibility.互看十神.甲看乙'))).toBe(true);
+    expect(gods.依据.some(ref => ref.path.startsWith('compatibility.互看十神.乙看甲'))).toBe(true);
+    expect(variant.interaction.sourceBoundary).toEqual(expect.objectContaining({
+      personA: expect.any(String), personB: expect.any(String), comparison: expect.any(String),
+    }));
+  }
   const report = toStandardReport(result);
   expect(report.算出).toHaveLength(4);
   expect(report.边界).toEqual(expect.arrayContaining(REPORT_CONTRACT.disclaimer));
   expect(report.依据).toContain(result.variants[0].compatibility.依据);
+  expect(report.可供判读.join('')).toContain('支持面');
+  expect(report.可供判读.join('')).toContain('冲突面');
+  expect(report.可供判读.join('')).toContain('限制');
 });
 
 test('仅一方分歧、同一性别、均无分歧和共用注入流年都支持', () => {

@@ -42,7 +42,7 @@ h2{font-size:24px}
 .summary div+div{border-left:1px solid #ffffff44}
 .summary small{color:#ecd195;font-size:14px}
 .summary strong{display:block;font-size:24px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin:18px 0 22px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);margin:18px 0 22px}
 nav button{border-radius:0;padding:12px 0;color:var(--soft);border-bottom:3px solid transparent;font-size:16px}
 nav [aria-pressed=true]{border-bottom-color:var(--jade);color:var(--jade);font-weight:600}
 .matrix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
@@ -85,4 +85,24 @@ h2{font-size:20px}.pillars{margin:10px 0;font-size:12px}.pillars div{padding:8px
 .profile p{font-size:12px}.profile p b{font-size:14px}.summary{padding:12px 0}.summary small{font-size:12px}.summary strong{font-size:17px}
 nav{margin:10px 0 14px}nav button{font-size:14px}.matrix{gap:3px}.matrix b,.matrix>span,.matrix button{font-size:12px}.matrix button{padding:6px 2px;border-radius:5px;text-wrap:balance}
 output{font-size:14px;text-wrap:balance}.split{grid-template-columns:1fr;gap:16px}.annual div{display:block;font-size:14px}.annual div p+p{margin-top:4px}
+}
+
+.themes{display:grid;gap:18px}
+.theme-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fcfbf5}
+.theme-card h3{margin:0 0 8px;color:var(--ink)}
+.theme-card>p{margin:0 0 12px;color:var(--soft)}
+.theme-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.theme-column{border-radius:10px;padding:12px;background:#f1f5ee}
+.theme-column+ .theme-column{background:#fbefea}
+.theme-column h4{margin:0 0 8px;color:var(--ink);font-size:15px}
+.theme-column ul,.theme-check ul,.evidence-list{margin:0;padding-left:1.25em}
+.theme-column li,.theme-check li{margin:6px 0;line-height:1.6}
+.theme-column small{display:block;margin-top:3px}
+.theme-check{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.theme-limit{font-size:13px}
+.theme-card details{border-top:1px solid var(--line);padding-top:10px}
+.theme-card summary{font-size:13px;color:var(--soft)}
+.evidence-list{max-height:220px;overflow:auto;margin-top:8px;font:12px/1.6 monospace;color:var(--soft)}
+@media(max-width:740px){
+.theme-columns{grid-template-columns:1fr}.theme-card{padding:14px}nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{font-size:12px}
 }

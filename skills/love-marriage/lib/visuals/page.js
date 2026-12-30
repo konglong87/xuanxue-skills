@@ -8,7 +8,7 @@ const { landscape } = require('./art');
 const { bindChartExport } = require('../../../_shared/chart-export');
 const { mount } = require('./viewer');
 
-const TABS = ['四柱交互', '十神互看', '五行对照', '婚恋信号'];
+const TABS = ['互动判读', '四柱交互', '十神互看', '五行对照', '婚恋信号'];
 const sha = str => createHash('sha256').update(str).digest('base64');
 const colorClass = color => `ink-${Object.values(COLORS).indexOf(color)}`;
 
@@ -59,11 +59,28 @@ function stars(view) {
     <p class="hint">传统配偶星按各自性别口径并列。桃花、红鸾、天喜先列所查地支，再列本盘命中柱位和流年提示。</p>`;
 }
 
+function themeList(items, title) {
+  return `<section class="theme-column"><h4>${e(title)}</h4><ul>${items.map(item =>
+    `<li>${e(item.text)}${item.direction ? `<small>${e(item.direction)}</small>` : ''}</li>`).join('')}</ul></section>`;
+}
+
+function themes(view) {
+  return `<div class="themes">${view.themes.map(theme => `<section class="theme-card">
+    <h3>${e(theme.title)}</h3><p>${e(theme.summary)}</p>
+    <div class="theme-columns">${themeList(theme.support, '支持面')}${themeList(theme.conflict, '冲突面')}</div>
+    <div class="theme-check"><b>核验问题</b><ul>${theme.questions.map(question => `<li>${e(question)}</li>`).join('')}</ul></div>
+    <p class="theme-limit"><b>限制</b> ${e(theme.limitations.join('；'))}</p>
+    <details><summary>查看依据路径（${theme.evidence.length} 条）</summary><ul class="evidence-list">${theme.evidence.map(ref => `<li>${e(ref)}</li>`).join('')}</ul></details>
+  </section>`).join('')}</div><p class="hint">主题、支持面、冲突面和核验问题均来自当前换日组合，依据路径用于回到原局或跨盘字段核对。</p>`;
+}
+
 function sheet(model, view, index, svg) {
   const [a, b] = view.sides;
   const warnings = view.sides.filter(s => s.warning).map(s => s.label);
   const rules = model.rules;
-  const panels = [[matrix, rules.夫妻宫关系], [crossGods, rules.互看十神], [elements, rules.五行对照], [stars, '神煞只作传统查表参考。']];
+  const panels = [[themes, '互动主题来自当前变体，支持面和冲突面都需要用现实经历核验。'],
+    [matrix, rules.夫妻宫关系], [crossGods, rules.互看十神], [elements, rules.五行对照],
+    [stars, '神煞只作传统查表参考。']];
   return `<article data-a="${e(a.boundary)}" data-b="${e(b.boundary)}" ${index ? 'hidden' : ''}>
     ${warnings.length ? `<p class="warning">${warnings.join('、')}真太阳时接近边界，请核对时间、经度和时区。</p>` : ''}
     <div class="duo">${view.sides.map(profile).join('')}</div>

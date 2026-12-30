@@ -18,6 +18,7 @@ Commands:
   install    Install the complete runtime bundle and link its six skills
   verify     Verify an existing installation
   uninstall  Remove links owned by this installer
+  pdf       Export an existing report.html to PDF with local Chrome
 
 Run with Node.js 18 or newer.
 `;
@@ -54,6 +55,17 @@ if (require.main === module && Object.hasOwn(OUTPUT, process.argv[2])) {
     process.exitCode = 1;
   } else {
     CHART_RUNNERS[skill]([OUTPUT[process.argv[2]], args[1]]);
+  }
+} else if (require.main === module && process.argv[2] === 'pdf') {
+  try {
+    const { exportPdf } = require('../../skills/_shared/pdf-export');
+    const args = process.argv.slice(3);
+    const inputAt = args.indexOf('--input'), outAt = args.indexOf('--out');
+    if (inputAt < 0 || outAt < 0 || !args[inputAt + 1] || !args[outAt + 1] || args.length !== 4) throw new Error('用法：xuanxue-skills pdf --input report.html --out report.pdf');
+    process.stdout.write(`${JSON.stringify(exportPdf(args[inputAt + 1], args[outAt + 1]))}\n`);
+  } catch (error) {
+    process.stderr.write(`${JSON.stringify({ status: 'error', error: error.message })}\n`);
+    process.exitCode = 1;
   }
 } else if (require.main === module) {
   try {

@@ -33,6 +33,18 @@ node scripts/agent-install/cli.js deliver --skill bazi --out ./chart-output/read
 
 每组附独立 `index.html`。浏览器按当前所选盘导出 PNG，合盘导出该换日组合的双人总览，不截取当前标签页。未起限、超限时不硬套大限；紫微只画指定年界和日界的盘，若存在分歧，可按对照口径另生成一组。紫微不沿用八字的起运算法。图中不输出命定吉凶或婚恋匹配分。
 
+### PDF 与白话说明
+
+报告会自动附带“术语说明 · 用白话复核”，解释四柱、十神、三方四正、四化、合盘等词的阅读方式和边界。需要独立 PDF 时，先生成 `report.html`，再运行：
+
+```sh
+node scripts/agent-install/cli.js pdf \
+  --input "$(pwd)/chart-output/demo/report.html" \
+  --out "$(pwd)/chart-output/demo/report.pdf"
+```
+
+PDF 导出使用本机已有的 Chrome 或 Chromium，输出文件以 0600 权限写入。浏览器不可用时返回 `unsupported`，保留 HTML、Markdown 和 SVG 交付，不安装软件，也不把 HTML 内容上传到网络。
+
 ### 人生阶段与事业财运
 
 - **人生阶段**：按当前换日和折算口径展示 8 行 × 10 年。每年只取「年柱、月柱、日柱、时柱、大运」各自对流年的五组关系；有天干五合或任一表内地支关系就记这一对，同一对多标签也只记 1。不把原局对大运的四组常驻关系、三支成局或解释条数加进数字。点任意格，再点“看依据”核对下方含「流年」的柱对。0 不表示没有三支组合，5 也不表示更吉或更凶。

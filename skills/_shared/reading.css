@@ -40,3 +40,6 @@ footer { padding:20px 0 30px; color:var(--muted); font-size:13px; border-top:1px
   .layout { display:block; margin:0; } section { padding:13pt 0; } p { orphans:2; widows:2; }
   figure { break-before:page; break-inside:avoid; margin:0; } img { height:203mm; object-fit:contain; } footer { font-size:9pt; }
 }
+.plain-language { background: #f5f7f0; border: 1px solid var(--rule); border-radius: 12px; padding: 0 24px; margin-top: 20px; }
+.plain-language p { color: #50645e; }
+@media(max-width:800px) { .plain-language { padding: 0 14px; } }

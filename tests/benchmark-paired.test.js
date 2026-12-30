@@ -71,3 +71,20 @@ test('optional CLI adapter fails closed on tool availability, tool use, missing 
     expect(verifiedResult(events)).toBeNull();
   }
 });
+
+test('matrix runner validates adapter rows and preserves sequential model labels', async () => {
+  const { readConfig, runMatrix } = require('../scripts/benchmark/matrix');
+  expect(() => readConfig('/definitely/missing')).toThrow();
+  expect(() => readConfig(require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(), 'xs-matrix-')))).toThrow();
+  const suite = buildSuite();
+  const answer = JSON.stringify(suite.questions[0].answer);
+  const adapter = require('node:path').join(require('node:os').tmpdir(), `xs-matrix-adapter-${process.pid}.js`);
+  require('node:fs').writeFileSync(adapter, `process.stdin.resume();process.stdin.on('end',()=>process.stdout.write(${JSON.stringify(answer)}));`);
+  try {
+    const report = await runMatrix([{ label: 'fixture-a', command: process.execPath, args: [adapter] }], { hard: false, timeout: 5000 });
+    expect(report.results).toHaveLength(1);
+    expect(report.results[0].model).toBe('fixture-a');
+    expect(report.results[0].blind.submitted).toBe(1);
+    expect(report.results[0].assisted.submitted).toBe(1);
+  } finally { require('node:fs').rmSync(adapter, { force: true }); }
+});

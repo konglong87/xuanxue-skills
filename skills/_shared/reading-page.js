@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { DISCLAIMER_BASE } = require('./safety');
+const { plainLanguageSections } = require('./plain-language');
 const css = fs.readFileSync(path.join(__dirname, 'reading.css'), 'utf8').replace(/\r\n?/g, '\n');
 const hash = createHash('sha256').update(css).digest('base64');
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -11,11 +12,12 @@ const disclaimer = [...DISCLAIMER_BASE, '图文仍包含推算信息，请妥善
 
 // Data contract: only precomputed text and locally rendered posters, never the analysis request.
 function readingFiles({ title, year, sections, figures }) {
+  const outputSections = [...sections, ...plainLanguageSections(title)];
   const pictures = figures.map(({ label, svg }) => {
     const data = Buffer.from(svg).toString('base64');
     return `<figure><figcaption>${escape(label)}</figcaption><img src="data:image/svg+xml;base64,${data}" alt="${escape(label)}"></figure>`;
   }).join('');
-  const text = sections.map(({ title, paragraphs }, i) => `<section id="s${i}"><h2><span>${count(i)}</span>${escape(title)}</h2>${paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}</section>`).join('');
+  const text = outputSections.map(({ title, paragraphs }, i) => `<section id="s${i}"><h2><span>${count(i)}</span>${escape(title)}</h2>${paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}</section>`).join('');
   const html = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'">
 <title>${escape(title)} · ${escape(year)} 年</title><style>${css}</style></head><body>
@@ -23,8 +25,9 @@ function readingFiles({ title, year, sections, figures }) {
 <main><div class="intro"><small>目标年　${escape(year)}　 /　 排盘解读</small><h1>${escape(title)}</h1>
 <svg viewBox="0 0 360 150" aria-hidden="true"><circle cx="245" cy="54" r="32" fill="#c85837"/><path fill="#c8d3bb" d="M0 150L115 92l35 8 50-21 22 8 65-42 23 14 50-43v134Z"/><path fill="#81a697" d="M42 150l79-34 31 3 61-22 25 5 64-34 23 4 35-18v96Z"/><path fill="#316657" d="M105 150l91-29 23 6 68-23 17 4 56-23v65Z"/><path fill="#16483e" d="M198 150l83-19 33 2 46-18v35Z"/></svg></div>
 <div class="layout"><article>${text}</article><aside>${pictures}</aside></div>
+<section class="plain-language"><h2>读图提示</h2><p>本页先看算出内容，再看证据，最后用真实记录核验。术语解释只帮助阅读，不把传统符号变成确定事实。</p></section>
 <footer>${disclaimer.map(escape).join('<br>')}<p>本页固定为生成时的排盘口径。可用浏览器打印或另存为 PDF。</p></footer></main></body></html>`;
-  const md = [`# ${title} · ${year} 年`, ...sections.flatMap(s => [`## ${s.title}`, ...s.paragraphs]), '---', ...disclaimer].join('\n\n');
+  const md = [`# ${title} · ${year} 年`, ...outputSections.flatMap(s => [`## ${s.title}`, ...s.paragraphs]), '---', ...disclaimer].join('\n\n');
   return { 'report.html': html, 'report.md': md + '\n' };
 }
 module.exports = { readingFiles };

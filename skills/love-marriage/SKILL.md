@@ -22,6 +22,10 @@ description: Use when the user supplies 出生资料 and an explicit 婚恋问�
 1. 只要出现 `personA` 或 `personB` 就走双人模式。缺一方也不回退单人；`needs_input` 时按 `questions` 一次问全，区分甲乙，不判读、不出图。只在 `ready` 且 `analysisContext.一致性校验` 双方均为 `passed` 时继续。
 2. `variants` 首项是各自指定口径。按每项 `id`（甲/乙换日时刻）分别引用 `personA`、`personB` 的 `source`、`pillars`、`annual`、`warnings`、`marriageSignals`。一方有分歧列两组，双方有分歧列四组；每组独立读取完整命盘，不以另一派日柱替换原盘局部字段。
 3. 在报告的八字婚恋信号段，先分列原局配偶星、夫妻宫和流年，再据 `compatibility.依据` 展示日主双向生克、互看十神、夫妻宫、四柱交互与五行对照。`core/ganzhi/compatibility.js` 逐对保留甲乙柱位和干支，十神表用仓内 `6tail/lunar-javascript` 交叉测试。合不等于化，数量不裁决旺衰，未见表内关系不能解释为不合。不计算匹配分数，不作命定断语。用 `toStandardReport(result)` 核对证据和安全边界，给一条双方各自能核验的问题。
+
+4. v0.5.1 双人深度判读由 `lib/interaction.js` 统一生成。每个换日组合独立生成五类互动主题，包含互动主题、支持面、冲突面、核验问题、限制和依据路径。依据路径至少覆盖双方独立日主关系、夫妻宫日支、16 组甲乙柱位、甲看乙与乙看甲的十神互看、明五行对照。静态文字报告和离线交互页都读取同一份 `variant.interaction`，不得在输出层重新推导或合并换日组合。
+
+5. 深度判读中的支持面与冲突面都只是现实核验入口。不得输出匹配分、必婚、必离、第三者、控制他人或由单个关系直接推出事件的结论。限制必须和主题一起呈现，换日组合之间不得借用日柱、日支、十神或柱位关系。
 4. 宿主能交付私有附件且用户未要求纯文字时，从 stdin 输入双方 JSON，调用 `node "<absolute-love-marriage-skill-directory>/scripts/calculate.js" --chart "<新的私有目录>"`；纯文本时省略 `--chart` 和目录。只在文件实际存在时交付 `visuals.page`（离线 `index.html`，分别切换换日、点选交互矩阵、按当前组合保存 PNG）和 `visuals.image`（首组静态 `pair.svg`）。图页不写入原始出生资料，但四柱仍属个人信息，未经同意不要公开转发。
 
 ## 单人执行流程

@@ -1,6 +1,7 @@
 'use strict';
 
 const { chartModel } = require('./visuals/model');
+const { themeParagraphs } = require('./interaction');
 
 // 以观察者的口吻发问，不替另一方描述感受或动机。
 const QUESTIONS = Object.freeze({
@@ -91,6 +92,7 @@ function variantReading(variant, view, index) {
       perspective('甲看乙', a, b, c.互看十神.甲看乙),
       perspective('乙看甲', b, a, c.互看十神.乙看甲),
       interaction(c), crossExample(c.跨盘四柱), elements(c.五行对照),
+      ...themeParagraphs(variant.interaction),
     ],
   };
 }

@@ -5,6 +5,7 @@ const { marriageSignals } = require('../../../core/ganzhi/domains');
 const { analyze: analyzeBazi, missingFields } = require('../../bazi/lib/analyze');
 const { isPlainObject, deepFreeze } = require('../../_shared/lib/objects');
 const { standardReport } = require('../../_shared/report');
+const { buildInteractionReading, themeParagraphs } = require('./interaction');
 
 const SIDES = Object.freeze({ personA: '甲方', personB: '乙方' });
 const PAIR_FIELDS = Object.freeze([...Object.keys(SIDES), 'targetYear']);
@@ -79,10 +80,20 @@ function analyzePair(input, options, contract) {
   }
   const [a, b] = people.map(person => snapshots(person, clock));
   // The choices belong to each chart, not to a shared switch. Never patch a day pillar in place.
-  const variants = a.charts.flatMap(personA => b.charts.map(personB => ({
-    id: `${personA.dayBoundary}/${personB.dayBoundary}`,
-    personA, personB, compatibility: compatibility(personA.pillars, personB.pillars),
-  })));
+  const variants = a.charts.flatMap(personA => b.charts.map(personB => {
+    const pairCompatibility = compatibility(personA.pillars, personB.pillars);
+    return {
+      id: `${personA.dayBoundary}/${personB.dayBoundary}`,
+      personA,
+      personB,
+      compatibility: pairCompatibility,
+      interaction: buildInteractionReading({
+        personA,
+        personB,
+        compatibility: pairCompatibility,
+      }),
+    };
+  }));
   return deepFreeze({
     status: 'ready', mode: MODE, targetYear: a.charts[0].annual.年份, targetYearSource: a.yearSource,
     variants,
@@ -90,7 +101,8 @@ function analyzePair(input, options, contract) {
       一致性校验: { personA: a.check, personB: b.check },
       换日组合数: a.charts.length * b.charts.length,
       证据: ['各方 source 指向独立八字快照：四柱结果 → pillars，目标流年 → annual。',
-        '原局与流年按 domains.marriageSignals 分盘查表，跨盘按 compatibility.依据 逐项对照。'],
+        '原局与流年按 domains.marriageSignals 分盘查表，跨盘按 compatibility.依据 逐项对照。',
+        '深度判读按每组变体独立生成互动主题，依据路径保留到日主、夫妻宫、16组柱位、十神互看和明五行。'],
       报告契约: contract,
     },
   });
@@ -106,7 +118,7 @@ function pairReport(result) {
   return standardReport({
     input: { mode: MODE, targetYear, targetYearSource }, calculated: variants,
     evidence: [...context.报告契约.evidenceRules, context.一致性校验, ...context.证据, variants[0].compatibility.依据],
-    interpretation: ['同一组干支在两个方向的十神含义可能不同，请分别核对彼此对支持和空间的理解。'],
+    interpretation: variants.flatMap(variant => themeParagraphs(variant.interaction)),
     actions: ['各自写下最近一次分歧中希望对方做的一件事，交换后请对方复述，再商量下次的做法。'],
     boundaries: [...new Set(warnings), ...context.报告契约.disclaimer],
   });

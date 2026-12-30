@@ -36,6 +36,11 @@ test('写入离线图页，脚本和样式哈希匹配，所有视图仅含展�
   }
   expect(html.match(/<article /g)).toHaveLength(4);
   expect(html.match(/<template>/g)).toHaveLength(4);
+  expect(html).toContain('互动判读');
+  expect(html).toContain('16 组柱位互动');
+  expect(html).toContain('支持面');
+  expect(html).toContain('冲突面');
+  expect(html).toContain('查看依据路径');
   expect(html).toContain('image/png');
   expect(html).toContain('戊午');
   expect(svg).toContain('己土日主');

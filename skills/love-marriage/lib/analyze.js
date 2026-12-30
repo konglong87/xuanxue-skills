@@ -12,6 +12,7 @@ const { MODE: PAIR_MODE, isPairInput, analyzePair, pairReport } = require('./pai
 const REPORT_SECTIONS = Object.freeze([
   '输入与口径',
   '八字婚恋信号',
+  '双人互动主题',
   '奇门可选增强',
   '现实核验与行动',
   '流派与限制',
