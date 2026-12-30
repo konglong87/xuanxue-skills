@@ -47,14 +47,26 @@ function newFormations(natal, layers) {
   return results;
 }
 
-function analyzeLayers(pillars, decade, annual) {
+function natalPositions(pillars) {
   if (!isPlainObject(pillars) || Reflect.ownKeys(pillars).some(key => !PILLARS.includes(key))) {
     throw new TypeError('只接收年、月、日、时四柱干支对象');
   }
-  const natal = PILLARS.map(name => {
+  return PILLARS.map(name => {
     if (!Object.hasOwn(pillars, name)) throw new TypeError(`缺少${name}柱`);
     return position(name, pillars[name], `${name}柱`);
   });
+}
+
+function natalContext(pillars) {
+  const natal = natalPositions(pillars);
+  return {
+    关系: natal.flatMap((p, i) => natal.slice(i + 1).map(q => compare(p, q))),
+    成局: newFormations([], natal),
+  };
+}
+
+function analyzeLayers(pillars, decade, annual) {
+  const natal = natalPositions(pillars);
   const luck = decade === null ? null : position('运', decade, '大运');
   const year = position('岁', annual, '流年');
   const layers = luck ? [luck, year] : [year];
@@ -70,4 +82,4 @@ function analyzeLayers(pillars, decade, annual) {
   };
 }
 
-module.exports = { analyzeLayers };
+module.exports = { analyzeLayers, natalContext };

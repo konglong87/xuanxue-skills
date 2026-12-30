@@ -55,6 +55,7 @@ ${readingLink(model.target)}
 <div id="years" class="grid" role="group" aria-label="选择流年"></div></section>
 <div id="focus" aria-live="polite"></div>
 <section id="layers"><div class="heading"><h2>岁运对照</h2><span class="hint" id="layerYear"></span></div>
+<div id="interpret" aria-live="polite"></div>
 <div id="layerLinks"></div><div id="formations"></div><p id="layerNote" class="hint"></p></section>
 </div>
 <div class="notes"><div id="legend"></div><span>流年以立春为界，大运按起运年份分段。</span></div>

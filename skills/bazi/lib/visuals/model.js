@@ -1,5 +1,6 @@
 'use strict';
 const { explanation, structureFor } = require('../structure');
+const { GUIDE, QUESTIONS } = require('../layer-guide');
 const { makeProjection } = require('../layers');
 const { PILLARS, shiShen, relation, ganHe, nayin, wuxingOf } = require('../../../../core/ganzhi');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
@@ -101,7 +102,7 @@ function chartModel(result) {
   if (result.alternateCalculation) plans.push(projectPlan(result.alternateCalculation, result.alternateStructure));
   return deepFreeze({
     target: result.calculation.目标流年.年份,
-    plans,
+    plans, guide: GUIDE, questions: QUESTIONS,
     colors: COLORS,
     disclaimer: DISCLAIMER_BASE[0],
   });

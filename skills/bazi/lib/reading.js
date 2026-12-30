@@ -3,13 +3,7 @@ const { PILLARS } = require('../../../core/ganzhi');
 const { targetLayers } = require('./layers');
 const { structureFor } = require('./structure');
 
-const QUESTIONS = Object.freeze({
-  正印: '最近一次得到指导之后，你试着独立完成了哪一步？', 偏印: '换一种学习方式后，实际解决了什么问题？',
-  正官: '最近一次合作中，哪些规则是双方明确约定的？', 七杀: '时间紧迫时，哪些要求确有必要，哪些可以协商？',
-  正财: '你上周安排的时间和实际投入相差多少？', 偏财: '一次临时机会占用了哪项原来计划的时间？',
-  食神: '最近一项让你愿意持续投入的练习，留下了什么具体成果？', 伤官: '提出改进意见后，哪条反馈改变了你的原方案？',
-  比肩: '共同做决定时，双方分别承担了哪一步？', 劫财: '一次资源分配出现分歧时，你和对方各自的优先事项是什么？',
-});
+const { GUIDE, QUESTIONS } = require('./layer-guide');
 const list = items => items.join('、') || '未见';
 
 function yearSection(chart, layers) {
@@ -30,6 +24,10 @@ function yearSection(chart, layers) {
     paragraphs.push(`核对${facts.count}组柱位，${links.join('；') || '未见表内干合或地支关系'}。`);
     paragraphs.push(facts.groups.length ? `相比原局，新凑齐的三支有：${facts.groups.join('；')}。同支出现在不同柱位时会分别列出，不重复加权。` :
       '本次对照没有新增完整的三合或三会。');
+    for (const [id, witness] of facts.signals) {
+      const [meaning, limit] = GUIDE[id];
+      paragraphs.push(`${id}｜${witness}。${meaning}复核：${limit}`);
+    }
   }
   if (layers.some(row => row.facts)) {
     paragraphs.push(`以立春为界，${f.年份}年岁干${f.天干}对日主为${f.天干十神}。${QUESTIONS[f.天干十神]}再找一次情况相反的例子，对照当时可用的时间、支持与约束。`);

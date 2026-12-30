@@ -70,8 +70,25 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
       view.hasAlternate ? `换日分歧：当前按 ${plan.boundary}，可在「排盘口径」切换对照盘。` : '',
     ].join(' ');
   }
+  function showInterpretation({ overlay, flow }) {
+    const panel = el('interpret');
+    panel.replaceChildren();
+    if (!overlay) return;
+    const rows = node('div', null, 'reasons');
+    for (const [id, witness] of overlay.signals) {
+      const [meaning, limit] = model.guide[id];
+      const card = node('article');
+      card.append(node('b', id), node('p', witness), node('p', meaning), node('p', `复核：${limit}`, 'limit'));
+      rows.append(card);
+    }
+    const question = node('div', null, 'question');
+    question.append(node('b', `对照经历 · ${flow.god}`),
+      node('span', `${model.questions[flow.god]}再找一个相反的例子。`));
+    panel.append(rows, question);
+  }
   function showLayers() {
     const { flow, overlay, period, note } = view;
+    showInterpretation(view);
     el('layerYear').textContent = `${period ? period.gz + '大运' : note} · ${flow.year} ${flow.gz}`;
     el('layerLinks').replaceChildren(...(overlay?.links || []).map(([a, b, label]) => {
       const row = node('div');

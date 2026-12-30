@@ -14,6 +14,7 @@ const REQUIRED_PACKAGE_FILES = Object.freeze([
   'core/calendar/solar-equation.js', 'skills/_shared/json-cli.js', 'skills/_shared/qimen-report.js',
   'skills/_shared/chart-cli.js', 'skills/_shared/chart-export.js', 'skills/_shared/chart-files.js', 'skills/love-marriage/scripts/calculate.js',
   'skills/_shared/chart-page.js', 'skills/_shared/reading-page.js', 'skills/_shared/reading.css',
+  'core/ganzhi/interpretation.js', 'skills/bazi/lib/layer-guide.js',
   'core/ganzhi/layers.js', 'skills/bazi/lib/layers.js',
   ...['bazi', 'ziwei', 'love-marriage'].map(skill => `skills/${skill}/lib/reading.js`),
   'core/ganzhi/structure.js', 'core/ganzhi/structure-usage.js', 'core/ganzhi/compatibility.js',

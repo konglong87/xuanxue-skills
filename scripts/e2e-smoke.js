@@ -75,7 +75,12 @@ function verifyChartExport() {
     const dir = path.join(tmp, 'chart');
     const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18' }), ['--chart', dir]);
     check('baziCli', () => assert.equal(chart.status, 0));
-    const { visuals, calculation } = JSON.parse(chart.stdout);
+    const { visuals, calculation, layers } = JSON.parse(chart.stdout);
+    const [rule, witness] = layers[0].facts.signals[0];
+    for (const file of [visuals.page, visuals.report, visuals.text]) {
+      const content = fs.readFileSync(file, 'utf8');
+      check('baziCli', () => assert.ok(content.includes(rule) && content.includes(witness) && content.includes('复核：')));
+    }
     check('baziCli', () => assert.match(fs.readFileSync(visuals.report, 'utf8'), /原局与岁运/));
     check('baziCli', () => assert.match(fs.readFileSync(visuals.text, 'utf8'), /反证/));
     const natal = fs.readFileSync(visuals.natal, 'utf8');

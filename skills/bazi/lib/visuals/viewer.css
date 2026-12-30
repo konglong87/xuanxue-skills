@@ -180,3 +180,11 @@ nav ~ .sheet { margin-top: 0; }
 #formations p { margin-top: 10px; padding: 10px 14px; background: #edf3e9; border-radius: 6px; }
 #layerNote { margin-top: 12px; line-height: 1.7; }
 @media(max-width: 480px) { #layers { font-size: 13px; } #layers .heading { flex-wrap: wrap; } }
+#interpret { line-height: 1.7; }
+.reasons { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,350px),1fr)); gap: 12px; }
+.reasons article { background: #f5f5ed; padding: 15px 17px; border-radius: 10px; }
+.reasons b { color: var(--pine); font: bold 19px var(--serif); }
+.reasons p:first-of-type { color: #93422f; margin: 7px 0; font-weight: 500; }
+.reasons .limit { color: #52635a; font-size: .94em; margin-top: 5px; }
+.question { display: flex; gap: 4px 16px; flex-wrap: wrap; padding: 12px 0; }
+.question b { color: var(--pine); }

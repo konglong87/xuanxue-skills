@@ -243,6 +243,11 @@
       "bytes": 5779
     },
     {
+      "path": "core/ganzhi/__tests__/interpretation.test.js",
+      "sha256": "add7f3ced90a12e069b5a03c572a78e948dca718b660725aecb196218a15873a",
+      "bytes": 3250
+    },
+    {
       "path": "core/ganzhi/__tests__/layers.test.js",
       "sha256": "c264223e05251ea215c64879a07b187bf61b3d1f3e93442bb3a5afc94ecf97e1",
       "bytes": 4202
@@ -294,13 +299,18 @@
     },
     {
       "path": "core/ganzhi/index.js",
-      "sha256": "395778fefd80266dc5bbfc15f9f9a433b5153ea8c300187157b388ed4a41d4d5",
-      "bytes": 711
+      "sha256": "fb29635bee436bbc0fbb9033faba168471f3803a53db5d81e911758d3db10ca5",
+      "bytes": 771
+    },
+    {
+      "path": "core/ganzhi/interpretation.js",
+      "sha256": "b5a8acd08ff570305cc34896baa371882c7d39c1a39a7c31208d1884a6888866",
+      "bytes": 4400
     },
     {
       "path": "core/ganzhi/layers.js",
-      "sha256": "6887e40c90e934693ae1464bcf30370750c1a71fe409b27a597ed6817e47ca88",
-      "bytes": 2567
+      "sha256": "70698c987a2de668024513ee13f6a4aee0e3e559739f3187622798ef0918651d",
+      "bytes": 2865
     },
     {
       "path": "core/ganzhi/marriage.js",
@@ -489,8 +499,8 @@
     },
     {
       "path": "docs/BAZI-LAYERS.md",
-      "sha256": "24113e934207615acd48dd3a31300db4a949c12a2326137e0d8f495723520b56",
-      "bytes": 2503
+      "sha256": "a6054b80851937effd47a41159c6b17ef3fd3d6062a0b4b51371a77016e72eac",
+      "bytes": 4173
     },
     {
       "path": "docs/BAZI-RULES.md",
@@ -669,8 +679,8 @@
     },
     {
       "path": "scripts/audit-release.js",
-      "sha256": "07857ef18334c491234877b5f9d32e7e476fb822c547247e460a0caf98c497a3",
-      "bytes": 4004
+      "sha256": "52754d97e0492b073d264300723dec0b528df627b1615b143d5ddfbad4a83e82",
+      "bytes": 4073
     },
     {
       "path": "scripts/benchmark/charts.js",
@@ -724,8 +734,8 @@
     },
     {
       "path": "scripts/e2e-smoke.js",
-      "sha256": "70f02d6729a291919ccc27beb857994c75230bba0966e1c5059e3aebd0005af8",
-      "bytes": 14945
+      "sha256": "190b11449f413c118d6c79e5aa9ad40698c8d4ee2bf80183d23f9d97696e74ad",
+      "bytes": 15266
     },
     {
       "path": "scripts/gen-bazigo-golden.md",
@@ -814,8 +824,8 @@
     },
     {
       "path": "skills/bazi/SKILL.md",
-      "sha256": "0c57d0fd01bd5c56a896545e0b500029190f1a09b13f1daa2b7b9c13463984c2",
-      "bytes": 7570
+      "sha256": "2509f1b5377edd447304079febf48b6ca428b358c7d5ed4f47251531c52a0676",
+      "bytes": 7855
     },
     {
       "path": "skills/bazi/__tests__/analyze.test.js",
@@ -829,8 +839,8 @@
     },
     {
       "path": "skills/bazi/__tests__/reading.test.js",
-      "sha256": "34ccbcfd08ec81a2e6c7d4d578725a3535fb4e503a88ad5d512d47e5e07a8c38",
-      "bytes": 2275
+      "sha256": "a092ea1e31e7a9912f580ad0850b47fb7123b16a233910b758ad96868a9e9c2c",
+      "bytes": 3206
     },
     {
       "path": "skills/bazi/__tests__/visuals.test.js",
@@ -843,14 +853,19 @@
       "bytes": 10977
     },
     {
+      "path": "skills/bazi/lib/layer-guide.js",
+      "sha256": "403f967667055759c9809e90e3d801df7db4c7b78696542f6fc79d8242ec0139",
+      "bytes": 3211
+    },
+    {
       "path": "skills/bazi/lib/layers.js",
-      "sha256": "d75c9b3b806a396d431c79671b85464bf2b17ecddb9924c04f86c6fb046ee71a",
-      "bytes": 1902
+      "sha256": "adc77da45645dc9538f2750a0e4ff953230c4c4b2c91a109cc3fea7bb39de3bf",
+      "bytes": 2731
     },
     {
       "path": "skills/bazi/lib/reading.js",
-      "sha256": "9fecba9945fa3fb2fa6c343949efbce35d4cd3c96cb1ee46e02cda8a2aa2f6e1",
-      "bytes": 5641
+      "sha256": "259750a34dcd039b2fa25768e1a052bfd22fe69fbb998b2536c54719730e9695",
+      "bytes": 5058
     },
     {
       "path": "skills/bazi/lib/report.js",
@@ -869,8 +884,8 @@
     },
     {
       "path": "skills/bazi/lib/visuals/model.js",
-      "sha256": "7357bcb6cd954f79072ffa36d9d4642a54d78fc741dc6ec3f894d6f5a2797aae",
-      "bytes": 5125
+      "sha256": "3d8f8dd9e39c31c9293e9c93dc81d12d6232bbe48495dd4dbce111156833ecd1",
+      "bytes": 5217
     },
     {
       "path": "skills/bazi/lib/visuals/mountains.jpg",
@@ -884,8 +899,8 @@
     },
     {
       "path": "skills/bazi/lib/visuals/page.js",
-      "sha256": "dc301ecddc9095ff6a29967b3a57fe328ac694d71f551bf2c13d551d765804b1",
-      "bytes": 6101
+      "sha256": "2278ad54afb5555c4862b4ac6c3928c07627744cebd3d66b35e323bfada0e89a",
+      "bytes": 6147
     },
     {
       "path": "skills/bazi/lib/visuals/poster.js",
@@ -894,13 +909,13 @@
     },
     {
       "path": "skills/bazi/lib/visuals/viewer.css",
-      "sha256": "721b8587c18ffbdab75d4e9d2beda7750c6f69a099b843fba29cbda103a24cca",
-      "bytes": 12029
+      "sha256": "e93c70966a319e2072ff929361a968ad705e4b2338ecb4c01d8da579f20dc6ea",
+      "bytes": 12581
     },
     {
       "path": "skills/bazi/lib/visuals/viewer.js",
-      "sha256": "437d8149f66fb156ad58aebc0220c13d6c7e884570d089523b9e40ac678b8dd3",
-      "bytes": 7474
+      "sha256": "bcb6a9ba8a106bb90851b2d77bcbc47d18a1d49265ae7c3aab85fe8f93874b96",
+      "bytes": 8208
     },
     {
       "path": "skills/bazi/methodology.md",
