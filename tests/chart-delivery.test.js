@@ -13,7 +13,7 @@ const run = (skill, input) => spawnSync(process.execPath,[cli,'deliver','--skill
   cwd:dir,input:JSON.stringify(input),encoding:'utf8',timeout:10000,
 });
 
-test.each([['bazi',birth,'三合'],['ziwei',birth,'四化'],['love-marriage',pair,'日柱']])('%s delivers one verified report with no raw input', (skill,input,needle) => {
+test.each([['bazi',birth,'三合'],['ziwei',birth,'四化'],['wealth-career',birth,'专题范围'],['love-marriage',pair,'日柱']])('%s delivers one verified report with no raw input', (skill,input,needle) => {
   const out = run(skill,input);
   expect(out.stderr).toBe('');
   expect(out.status).toBe(0);

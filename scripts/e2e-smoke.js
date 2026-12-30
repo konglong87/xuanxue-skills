@@ -83,6 +83,8 @@ function verifyChartExport() {
     }
     check('baziCli', () => assert.match(fs.readFileSync(visuals.report, 'utf8'), /原局与岁运/));
     check('baziCli', () => assert.match(fs.readFileSync(visuals.text, 'utf8'), /反证/));
+    check('baziCli', () => assert.match(fs.readFileSync(visuals.life, 'utf8'), /八步大运/));
+    check('baziCli', () => assert.match(fs.readFileSync(visuals.career, 'utf8'), /留意代价/));
     const natal = fs.readFileSync(visuals.natal, 'utf8');
     check('baziCli', () => assert.ok(natal.includes('四柱详盘') && !natal.includes('1991-02-18')));
     for (const file of [visuals.image, visuals.page]) {
@@ -105,8 +107,8 @@ function verifyPackageCharts() {
     input: JSON.stringify(input), encoding: 'utf8', cwd: tmp, timeout: 10000,
   });
   try {
-    for (const [skill, category, input] of [['ziwei', 'ziwei', personA], ['love-marriage', 'domains', pair]]) {
-      const incomplete = execute(skill, skill === 'ziwei' ? {} : { personA });
+    for (const [skill, category, input] of [['ziwei', 'ziwei', personA], ['love-marriage', 'domains', pair], ['wealth-career', 'domains', personA]]) {
+      const incomplete = execute(skill, skill === 'love-marriage' ? { personA } : {});
       check(category, () => assert.equal(JSON.parse(incomplete.stdout).status, 'needs_input'));
       check(category, () => assert.ok(!fs.existsSync(path.join(tmp, skill))));
       const execution = execute(skill, input);
@@ -115,6 +117,9 @@ function verifyPackageCharts() {
       if (skill === 'ziwei') {
         check(category, () => assert.equal(report.supplement.advanced.流年.年份, TARGET_YEAR));
         check(category, () => assert.equal(report.supplement.advanced.流年.四化.length, 4));
+      } else if (skill === 'wealth-career') {
+        check(category, () => assert.equal(path.basename(report.visuals.image), 'career.svg'));
+        check(category, () => assert.match(fs.readFileSync(report.visuals.text, 'utf8'), /不承诺收入/));
       } else {
         check(category, () => assert.equal(report.variants[0].compatibility.跨盘四柱.length, 16));
       }

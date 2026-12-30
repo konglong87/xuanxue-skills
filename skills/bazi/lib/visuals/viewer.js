@@ -1,8 +1,8 @@
 'use strict';
 // This function is bundled as plain JS into each offline document. No birth data or network calls.
-function mount(bindChartExport, model, selectView, poster, renderNatal) {
+function mount(bindChartExport, model, selectView, poster, renderNatal, renderTimeline, atlas, initial) {
   const el = (id) => document.getElementById(id);
-  const state = { plan: 0, method: 0, year: model.target };
+  const state = { plan: 0, method: 0, year: model.target, mode: initial };
   const dialog = el('options');
   let view;
   function node(tag, label, className) {
@@ -122,7 +122,8 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
     el('next').disabled = index === method.periods.length - 1 || (!period && year > method.periods.at(-1).to);
     summary();
     showLayers();
-    if (state.natal) renderNatal(view, el, node);
+    if (state.mode === 'natal') renderNatal(view, el, node);
+    else renderTimeline(view, state.mode, el, node, choose);
     if (focus) el(focus).querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   }
   function step(direction) {
@@ -131,17 +132,18 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
     const destination = period ? method.periods[index + direction] : method.periods.at(direction > 0 ? 0 : -1);
     if (destination) choose(focusYear(destination));
   }
-  function switchView(natal) {
-    state.natal = natal;
-    el('cycles').hidden = natal;
-    el('natal').hidden = !natal;
-    el('natalTab').setAttribute('aria-pressed', String(natal));
-    el('cyclesTab').setAttribute('aria-pressed', String(!natal));
-    el('title').textContent = el(natal ? 'natalTab' : 'cyclesTab').textContent;
-    if (natal) renderNatal(view, el, node);
+  const modes = ['cycles', 'life', 'career', 'natal'];
+  function switchView(mode) {
+    state.mode = mode;
+    el('cycles').hidden = mode === 'natal';
+    el('natal').hidden = mode !== 'natal';
+    el('legend').hidden = mode === 'life';
+    for (const name of modes) el(name + 'Tab').setAttribute('aria-pressed', String(name === mode));
+    el('title').textContent = el(mode + 'Tab').textContent;
+    choose(state.year);
   }
-  el('natalTab').onclick = () => switchView(true);
-  el('cyclesTab').onclick = () => switchView(false);
+  for (const mode of modes) el(mode + 'Tab').onclick = () => switchView(mode);
+  el('lifeTarget').onclick = () => choose(model.target);
   el('prev').onclick = () => step(-1);
   el('next').onclick = () => step(1);
   el('target').onclick = () => choose(model.target);
@@ -170,8 +172,9 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
     choose(method.periods.some((p) => p.years.includes(state.year)) ? state.year : model.target);
   };
   bindChartExport(el('save'), el('feedback'), () => ({
-    name: state.natal ? `四柱详盘-${view.plan.master}` : `大运流年-${view.flow.year}-${view.flow.gz}`,
-    svg: poster(view, el('art').src, state.natal),
+    name: `${el('title').textContent}-${state.mode === 'natal' ? view.plan.master : view.flow.year + '-' + view.flow.gz}`,
+    svg: ['life', 'career'].includes(state.mode) ? atlas(view, el('art').src, state.mode)
+      : poster(view, el('art').src, state.mode === 'natal'),
   }));
   el('legend').append(
     ...Object.entries(model.colors).map(([element, color]) => {
@@ -180,6 +183,6 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
       return label;
     }),
   );
-  choose(model.target);
+  switchView(initial);
 }
 module.exports = { mount };

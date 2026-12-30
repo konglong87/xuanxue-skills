@@ -33,7 +33,9 @@ function makeProjection(chart) {
         return labels.length ? [[describe(p.甲), describe(p.乙), labels.join('、')]] : [];
       });
       const groups = dto.成局.map(g => `${g.柱位.map(describe).join('、')}：${g.类型} ${g.局}`);
-      cache.set(key, { links, groups, count: dto.关系.length, signals: signals.map(s => evidence(s, describe)) });
+      // Each annual pair counts once even if it has multiple branch and stem markers.
+      const annualCount = dto.关系.filter(p => p.乙 === '岁' && (p.干合 || p.地支.length)).length;
+      cache.set(key, { links, groups, annualCount, count: dto.关系.length, signals: signals.map(s => evidence(s, describe)) });
     }
     return cache.get(key);
   };

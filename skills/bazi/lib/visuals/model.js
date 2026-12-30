@@ -3,9 +3,11 @@ const { explanation, structureFor } = require('../structure');
 const { GUIDE, QUESTIONS } = require('../layer-guide');
 const { makeProjection } = require('../layers');
 const { PILLARS, shiShen, relation, ganHe, nayin, wuxingOf } = require('../../../../core/ganzhi');
+const { CAREER } = require('../../../_shared/career');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
 const { deepFreeze } = require('../../../../core/_shared/objects');
 
+const HEAT = ['#edf0e9', '#d2e4d9', '#9bc6b6', '#467a6d', '#256454', '#113e36'];
 const COLORS = Object.freeze({ 木: '#317561', 火: '#b4422c', 土: '#925e2d', 金: '#886519', 水: '#35658a' });
 
 function natalFacts(details) {
@@ -63,6 +65,7 @@ function projectPlan(chart, structure = structureFor(chart)) {
         age: p.起始虚岁,
         endAge: p.结束虚岁,
         years: p.流年.map((f) => f.年份),
+        counts: p.流年.map(f => overlays[`${p.干支}:${f.干支}`].annualCount),
       };
     });
     return { label: school.折算法, direction: school.顺排 ? '顺排' : '逆排', periods };
@@ -103,7 +106,7 @@ function chartModel(result) {
   return deepFreeze({
     target: result.calculation.目标流年.年份,
     plans, guide: GUIDE, questions: QUESTIONS,
-    colors: COLORS,
+    colors: COLORS, heat: HEAT, career: CAREER, careerNotice: DISCLAIMER_BASE[2],
     disclaimer: DISCLAIMER_BASE[0],
   });
 }
@@ -129,7 +132,8 @@ function selectView(model, state = {}) {
     note,
     flow,
     years: period ? period.years.map((year) => plan.years[year]) : [],
-    colors: model.colors,
+    colors: model.colors, heat: model.heat, career: model.career, careerNotice: model.careerNotice,
+    question: model.questions[flow.god],
     disclaimer: model.disclaimer,
     hasAlternate: model.plans.length > 1,
   };

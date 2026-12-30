@@ -509,8 +509,8 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "c91ecb5dd67197e66597f95b44a4b720752972d5dc6bb185c9ec42d501797b27",
-      "bytes": 6454
+      "sha256": "471934513a7d088ad8c0c22683831a3c2c95f3a13d42b0ce766a057c6bd5445c",
+      "bytes": 7593
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -519,8 +519,8 @@
     },
     {
       "path": "docs/CHARTS.md",
-      "sha256": "3af052fe5fbb6955335ad940f1826f99ee272b050543416b8dd5f7e5e72013af",
-      "bytes": 6696
+      "sha256": "42a630481bcc8b12fdd1ee32ac2c2e5e88a5722d981f56748dc69e2baa33c568",
+      "bytes": 8277
     },
     {
       "path": "docs/CONTENT-POLICY.md",
@@ -569,8 +569,8 @@
     },
     {
       "path": "docs/ZIWEI-ADVANCED.md",
-      "sha256": "ab71290b03bfc2995529b4bad00e5aa76fc8e8df5c1b190d4a6620e45bbd7f50",
-      "bytes": 6776
+      "sha256": "fb32914c6ef89c62ef0bd9639dd6f6d32ad40fdc4e3a09cb615c2a0ff1e41e6d",
+      "bytes": 10679
     },
     {
       "path": "docs/ZIWEI-REVIEW.md",
@@ -649,8 +649,8 @@
     },
     {
       "path": "scripts/agent-install/cli.js",
-      "sha256": "4a89d056483346b579e63bb6c878c13220277ee325a2d90cabcf4a4639b270ba",
-      "bytes": 2753
+      "sha256": "efa1eefbd7aa045c59a43e990ebdc97bee24a1dbaf2521cedb2d8460333f0d4c",
+      "bytes": 2847
     },
     {
       "path": "scripts/agent-install/constants.js",
@@ -684,8 +684,8 @@
     },
     {
       "path": "scripts/audit-release.js",
-      "sha256": "52754d97e0492b073d264300723dec0b528df627b1615b143d5ddfbad4a83e82",
-      "bytes": 4073
+      "sha256": "6bc0b96f308bbe83db84a0f91286d3bc6e3d4cfb68c7c69ba0ebbaa9ff1865f0",
+      "bytes": 4295
     },
     {
       "path": "scripts/benchmark/charts.js",
@@ -744,8 +744,8 @@
     },
     {
       "path": "scripts/e2e-smoke.js",
-      "sha256": "190b11449f413c118d6c79e5aa9ad40698c8d4ee2bf80183d23f9d97696e74ad",
-      "bytes": 15266
+      "sha256": "cba7271ca8547f0490920461a96abe847d3b92b3881742d4ecade1702f4eb684",
+      "bytes": 15761
     },
     {
       "path": "scripts/gen-bazigo-golden.md",
@@ -771,6 +771,11 @@
       "path": "skills/_shared/__tests__/safety.test.js",
       "sha256": "e3b5608c6f6e0eab76b5b71d807a9ef82206342941fbb48401e2f3f06c5bdd0b",
       "bytes": 4716
+    },
+    {
+      "path": "skills/_shared/career.js",
+      "sha256": "d627dfbc4126fdab43bba546998276856921a2f9a0e45eb38ac56738c2e8058a",
+      "bytes": 2656
     },
     {
       "path": "skills/_shared/chart-cli.js",
@@ -834,8 +839,8 @@
     },
     {
       "path": "skills/bazi/SKILL.md",
-      "sha256": "2509f1b5377edd447304079febf48b6ca428b358c7d5ed4f47251531c52a0676",
-      "bytes": 7855
+      "sha256": "61125cd9f2d8f870e991eb9c4ef7d9f3f8bcca4ba77ff1141e40fa1d7e076844",
+      "bytes": 8261
     },
     {
       "path": "skills/bazi/__tests__/analyze.test.js",
@@ -851,6 +856,11 @@
       "path": "skills/bazi/__tests__/reading.test.js",
       "sha256": "a092ea1e31e7a9912f580ad0850b47fb7123b16a233910b758ad96868a9e9c2c",
       "bytes": 3206
+    },
+    {
+      "path": "skills/bazi/__tests__/timeline.test.js",
+      "sha256": "f2212a044c8fd5a9630817eac5840b74851be149809efe9cfc8477ae9cc08f22",
+      "bytes": 3478
     },
     {
       "path": "skills/bazi/__tests__/visuals.test.js",
@@ -869,8 +879,8 @@
     },
     {
       "path": "skills/bazi/lib/layers.js",
-      "sha256": "adc77da45645dc9538f2750a0e4ff953230c4c4b2c91a109cc3fea7bb39de3bf",
-      "bytes": 2731
+      "sha256": "3499329450e50ba972d817dab6a002eced258107d04e9b9e4829670f3c9cd4bd",
+      "bytes": 2938
     },
     {
       "path": "skills/bazi/lib/reading.js",
@@ -888,14 +898,19 @@
       "bytes": 1763
     },
     {
+      "path": "skills/bazi/lib/visuals/atlas.js",
+      "sha256": "df7846551816962c3f9861765531d46463e400f586bc451d81a2666098c83213",
+      "bytes": 4674
+    },
+    {
       "path": "skills/bazi/lib/visuals/index.js",
-      "sha256": "fc31a0604a8479ed7923a73cb2c906c74830fa9d34d6fdfda480ba2ae0b3325a",
-      "bytes": 1035
+      "sha256": "b4414b1d5b60b1954c57a52c1c41c495f1e186554a05ca0e7038c4ab0c7a2965",
+      "bytes": 1796
     },
     {
       "path": "skills/bazi/lib/visuals/model.js",
-      "sha256": "3d8f8dd9e39c31c9293e9c93dc81d12d6232bbe48495dd4dbce111156833ecd1",
-      "bytes": 5217
+      "sha256": "7a0249ffc3bc6956babc4dffb0db3d04f85f9b2e141f96549f671f0b695bc762",
+      "bytes": 5614
     },
     {
       "path": "skills/bazi/lib/visuals/mountains.jpg",
@@ -909,8 +924,8 @@
     },
     {
       "path": "skills/bazi/lib/visuals/page.js",
-      "sha256": "2278ad54afb5555c4862b4ac6c3928c07627744cebd3d66b35e323bfada0e89a",
-      "bytes": 6147
+      "sha256": "481d015a65261ee42c994491daf22e73acbd0ea3cab8242f505011c89555735c",
+      "bytes": 7523
     },
     {
       "path": "skills/bazi/lib/visuals/poster.js",
@@ -918,14 +933,19 @@
       "bytes": 7155
     },
     {
+      "path": "skills/bazi/lib/visuals/timeline.js",
+      "sha256": "cba8b9a89b958124ac50a17b288d3eb40bf49c88645eb933529d328cad5643b4",
+      "bytes": 2624
+    },
+    {
       "path": "skills/bazi/lib/visuals/viewer.css",
-      "sha256": "e93c70966a319e2072ff929361a968ad705e4b2338ecb4c01d8da579f20dc6ea",
-      "bytes": 12581
+      "sha256": "6aecbf8f6fabb406f16472929e802bee1a147a81da0ae6fb362190890a0e8268",
+      "bytes": 15345
     },
     {
       "path": "skills/bazi/lib/visuals/viewer.js",
-      "sha256": "bcb6a9ba8a106bb90851b2d77bcbc47d18a1d49265ae7c3aab85fe8f93874b96",
-      "bytes": 8208
+      "sha256": "e472b1a1742d2b6c466ecd80c4ce281efdb24bfa954f72897704a289003837e4",
+      "bytes": 8516
     },
     {
       "path": "skills/bazi/methodology.md",
@@ -1089,8 +1109,8 @@
     },
     {
       "path": "skills/wealth-career/SKILL.md",
-      "sha256": "e75dd285973fef7f1acf4d283bfcced11e75d73973610210ebaff16bc0b9c167",
-      "bytes": 4286
+      "sha256": "b646e8e45a3bc3daded89addfbd9e7eafab199e7513661dadb4de7303d079412",
+      "bytes": 4968
     },
     {
       "path": "skills/wealth-career/__tests__/analyze.test.js",
@@ -1099,8 +1119,8 @@
     },
     {
       "path": "skills/wealth-career/lib/analyze.js",
-      "sha256": "d893a3fbb3a2445e4df4cd1242c076618925747c9a41bdac435888c2c4f6655b",
-      "bytes": 18774
+      "sha256": "7761c25618db69f09758259c70726cf9ae1f7fb7c4f36308a6d5f72410856acd",
+      "bytes": 17344
     },
     {
       "path": "skills/wealth-career/lib/industry.js",
@@ -1108,9 +1128,19 @@
       "bytes": 2853
     },
     {
+      "path": "skills/wealth-career/lib/reading.js",
+      "sha256": "f00af17fe202ad9ae3e923e2400c49fa87ee38e754fa1c5c8342829f3e10f25a",
+      "bytes": 1920
+    },
+    {
       "path": "skills/wealth-career/methodology.md",
       "sha256": "d4999eaea4bde8f52fc192ea4ad5ca6d810e2e017ca8eec491735752efdf7c03",
       "bytes": 5399
+    },
+    {
+      "path": "skills/wealth-career/scripts/calculate.js",
+      "sha256": "19a32b282d44aa2cd1be7d826d779ecf7536966f9eacd16d36c071c9cd5c80cf",
+      "bytes": 502
     },
     {
       "path": "skills/wealth-career/templates/report.md",
@@ -1119,8 +1149,8 @@
     },
     {
       "path": "skills/ziwei/SKILL.md",
-      "sha256": "96da887b5dde56a3ff8deb484a5235e90c3d886be5aedf6e010222f7914b813f",
-      "bytes": 5518
+      "sha256": "48bf374cc470786dc1bbe0ff749006347df8cc258e535f20ba1a69ae2dec187c",
+      "bytes": 6956
     },
     {
       "path": "skills/ziwei/__tests__/analyze.test.js",
@@ -1134,43 +1164,48 @@
     },
     {
       "path": "skills/ziwei/__tests__/reading.test.js",
-      "sha256": "35eebb875cd107ef6a582855ecfc7d48bcf5ff794bfdf20f0f567f5e1a90943e",
-      "bytes": 3974
+      "sha256": "a750a76f52d79e327ff48c5a681a5a03727dd6cf796e220dd56a712544620bf4",
+      "bytes": 6460
     },
     {
       "path": "skills/ziwei/__tests__/visuals.test.js",
-      "sha256": "753f3ba0c8e10ef98c1f3ed783c3dd93bdbaf18240908e2f85bc106acd2600b0",
-      "bytes": 6986
+      "sha256": "26a8411d71545a3a0c345acc5c3b2e2c9251d2a2cf9117d0a069224f0cdf4956",
+      "bytes": 10499
     },
     {
       "path": "skills/ziwei/lib/analyze.js",
-      "sha256": "dcd466ad79826c0d368336ae217a1fe4ac2f6fbcdd8635b590ee5ed2fcf6257c",
-      "bytes": 5263
+      "sha256": "7bb21ee4e62fe8479c179aef3c6f2372cd72ff99a9ac3302634f34763d303e7a",
+      "bytes": 6723
     },
     {
       "path": "skills/ziwei/lib/annual.js",
-      "sha256": "8fc1a9f6d1949d905d4395dd5ec34a794a85a622c65ad96479d211fa548255eb",
-      "bytes": 2505
+      "sha256": "a1bae8a1fe33b9620aea10254b04172b0ee6c210d638ee08a2fb3bedd986fb22",
+      "bytes": 5808
+    },
+    {
+      "path": "skills/ziwei/lib/insight.js",
+      "sha256": "1e171c0e747c9d6c2dd33d92426f386c450b94b3c2e05a05894f65369d9b046b",
+      "bytes": 9296
     },
     {
       "path": "skills/ziwei/lib/reading.js",
-      "sha256": "6bc0814f04fe02efaaf3c31fe2e2362ca4ac062d14e0fb2b64c8dc399a8ab3cb",
-      "bytes": 10978
+      "sha256": "17d90ee58e0cfa9fc77cd6b6fc852ecc45cd20713cab115141a996fcd4dee200",
+      "bytes": 7793
     },
     {
       "path": "skills/ziwei/lib/visuals/index.js",
-      "sha256": "1e8f9559b7e8cb170e13ffb34a8f745061633056dd0debaf8c88742f0f9f6315",
-      "bytes": 911
+      "sha256": "674316af453a240c2569be1c36ea0635ecdfb2116c404dd4b4c4b08154383306",
+      "bytes": 1002
     },
     {
       "path": "skills/ziwei/lib/visuals/model.js",
-      "sha256": "b8025aad614196922d5da910dbbb8718f58177ebb60d066fd6a0d125a96ba78e",
-      "bytes": 5018
+      "sha256": "b0af1865bd9531ee472c5674dc9af1c31f094bf037c9b4e93c2880ca48401fef",
+      "bytes": 1675
     },
     {
       "path": "skills/ziwei/lib/visuals/page.js",
-      "sha256": "9cd5b194a3ed97888541ef66630991ff4253c183c5b111f2504b181ad2a251d9",
-      "bytes": 3557
+      "sha256": "5edf5c74ddebed7ad31d35c9895971281504d7146f3b24de313497655fb03d6c",
+      "bytes": 3848
     },
     {
       "path": "skills/ziwei/lib/visuals/poster.js",
@@ -1179,13 +1214,13 @@
     },
     {
       "path": "skills/ziwei/lib/visuals/viewer.css",
-      "sha256": "46d065842281d206809d45358ef24c3806f1d956cb71b25c6d63130f4b00ec29",
-      "bytes": 5787
+      "sha256": "a8d5ed8a66ee8f0582385e9e0a8fe9b8931b4c41b635d5537bc6466ab5cbf71a",
+      "bytes": 6197
     },
     {
       "path": "skills/ziwei/lib/visuals/viewer.js",
-      "sha256": "885d0f925771c5f761e134eed518943fea3a63c590d18d4126b64e5989547968",
-      "bytes": 4352
+      "sha256": "b44629712147c7eb5438d16e95eae18d085df74353ad7f5861ef32245335e718",
+      "bytes": 4957
     },
     {
       "path": "skills/ziwei/methodology.md",
@@ -1224,8 +1259,8 @@
     },
     {
       "path": "tests/chart-delivery.test.js",
-      "sha256": "dfca2251b487110ba2eaa012cf51bc586360052d62858f582be00822905e2fce",
-      "bytes": 2238
+      "sha256": "925734dd86f8f233cb61fc614577530b8ac6d3c3d28a9a65f629a583ee8df0cb",
+      "bytes": 2277
     },
     {
       "path": "tests/chart-files.test.js",

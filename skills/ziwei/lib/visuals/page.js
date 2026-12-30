@@ -2,6 +2,7 @@
 const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
+const { createInterpreter } = require('../insight');
 const { poster } = require('./poster');
 const { bindChartExport } = require('../../../_shared/chart-export');
 const { mount } = require('./viewer');
@@ -12,7 +13,7 @@ function digest(content) {
 
 function page(model) {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()});`.replace(
+  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()}, (${createInterpreter.toString()})().explain);`.replace(
     /\r\n?/g,
     '\n',
   );
@@ -29,13 +30,17 @@ ${readingLink(model.target)}
 <div class="layout">
 <div id="board"></div>
 <section class="relations"><div class="heading"><h2>三方四正</h2><button id="home">回到命宫</button></div>
-<p>点选盘中任一宫，查看本宫、三方与对宫。</p>
+<p>点选宫位，查看本宫、三方与对宫。<a href="#insight">查看判读 ↓</a></p>
 <div id="links" aria-live="polite"></div></section>
 <section class="time"><div class="heading"><h2>大限流年</h2><button id="reset">重置运限</button></div>
 <div class="period"><button id="prev" aria-label="上一个大限">‹</button><select id="period" aria-label="大限"></select><button id="next" aria-label="下一个大限">›</button></div>
 <div id="years" role="group" aria-label="流年"></div>
 <div id="summary" aria-live="polite"></div>
 </section></div>
+<section id="insight" aria-labelledby="insight-title" tabindex="-1">
+<h2 id="insight-title" aria-live="polite">本宫判读</h2>
+<div id="notes"></div>
+</section>
 <details><summary>怎么看三层四化？</summary><p>先看选中宫的本命星曜，再对照大限和流年。比如「本禄」「年忌」表示同一颗星在本命化禄、流年化忌，一层不会抵消另一层。换年时本命不动，年运标记会更新。</p><p>三方和对宫提供其他观察角度。结合一件具体经历，分别找一条支持和一条相反的证据。单个记号不能证明某件事一定发生。</p></details>
 <footer>${model.policy}。宫内年龄为虚岁，身、限、年分别标记身宫、大限和流年。四化前缀「本」指本命。星下小字为亮度，未列者无数据。${model.disclaimer} 分享前请留意隐私。</footer>
 <div id="notice" role="status" hidden></div>

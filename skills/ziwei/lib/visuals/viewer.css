@@ -360,3 +360,27 @@ details p { margin-top: 8px; line-height: 1.8; }
   .period { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 4px; }
   .period select { font-size: 12px; }
 }
+
+.relations a {
+  color: var(--pine);
+  white-space: nowrap;
+}
+#insight {
+  margin-top: 16px;
+  scroll-margin-top: 12px;
+}
+#notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+  gap: 14px 28px;
+  margin-top: 14px;
+}
+#notes > div {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+#notes p {
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 5px 0 0;
+}

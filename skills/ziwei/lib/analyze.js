@@ -1,10 +1,13 @@
 'use strict';
 const { birthChart } = require('../../../core/ziwei');
-const { normalizeRequest, annualFor, annualEvidence } = require('./annual');
+const { normalizeRequest, annualFor, annualEvidence, projectFrame, selectView } = require('./annual');
+const { explain } = require('./insight');
 const { REQUIRED_FIELDS } = require('../../../core/ziwei/birth-input');
 const { disclaimerFor, EVIDENCE_RULES } = require('../../_shared/safety');
-const { deepFreeze } = require('../../_shared/lib/objects');
+const { debuglog, isDeepStrictEqual } = require('node:util');
 const { standardReport } = require('../../_shared/report');
+const debug = debuglog('ziwei');
+const originals = new WeakSet();
 
 const QUESTIONS = Object.freeze({
   birthDate: '请补充公历出生日期（YYYY-MM-DD，本版支持 1900–2100 年）。',
@@ -22,15 +25,16 @@ const LIMITS = Object.freeze([
 function missingFields(input) {
   return normalizeRequest(input).missing;
 }
-function signalFor(advanced, name, topic) {
-  const palace = advanced.宫位.find(p => p.宫名 === name);
-  const stars = palace.星曜.map(s => `${s.名称}${s.亮度 ? `（${s.亮度}）` : ''}${s.四化 ? `化${s.四化}` : ''}`).join('、');
-  const describe = i => advanced.宫位[i].宫名 + advanced.宫位[i].地支;
-  const { 三方, 对宫 } = palace.三方四正;
+function signalFor(frame, name, topic) {
+  const view = selectView(frame, { branch: frame.palaces.find(p => p.name === name).branch });
+  const { focus, allies, opposite } = view;
+  const note = explain(view);
+  const stars = focus.stars.map(s => `${s.name}${s.light ? `（${s.light}）` : ''}${s.change ? `化${s.change}` : ''}`).join('、');
+  const describe = p => p.name + p.branch;
   return { 主题: topic,
-    算出: `${name}位于${palace.天干}${palace.地支}，已实现星曜为${stars || '无'}；三方为${三方.map(describe).join('、')}，对宫为${describe(对宫)}`,
-    依据: '只引用已排出的宫位、星曜和四化；不把单星直接等同于现实事件。',
-    可供判读: `本宫在${advanced.目标年}对应流年${advanced.流年.宫名表[palace.索引]}。请列出与「${topic}」相关的一条经历及一个反例，证据不足时不作判断。` };
+    算出: `${name}位于${focus.gz}，本盘所列星曜为${stars || '无'}；三方为${allies.map(describe).join('、')}，对宫为${describe(opposite)}`,
+    依据: `按已排出的 advanced.宫位[${focus.index}].三方四正 回查各宫，按宫位索引和星名逐层核对四化。`,
+    可供判读: note.combo + note.relations + note.layers, 核验: note.check, 限制: note.limit };
 }
 function analyze(input = {}, options) {
   const normalized = normalizeRequest(input, options);
@@ -42,6 +46,7 @@ function analyze(input = {}, options) {
   if (result.verification.status !== 'passed') throw new Error('紫微验证未通过，停止判读');
   const chart = result.calculation;
   const advanced = annualFor(result, normalized.targetYear);
+  const frame = projectFrame(advanced);
   const report = standardReport({
     input: { ...result.input, targetYear: advanced.目标年, targetYearSource: normalized.targetYear === undefined ? 'reference-or-birth' : 'user', policies: result.policies, calendar: result.calendar },
     calculated: [
@@ -56,7 +61,7 @@ function analyze(input = {}, options) {
       { 算出: result.verification, 依据: '已支持的四种年界/日界组合均复算；结构校验不等同于外部独立验证。' },
       ...EVIDENCE_RULES.map(rule => ({ 算出: '标准判读规则', 依据: rule })),
     ],
-    interpretation: Object.entries(TOPICS).map(([name, topic]) => signalFor(advanced, name, topic)),
+    interpretation: Object.entries(TOPICS).map(([name, topic]) => signalFor(frame, name, topic)),
     actions: [
       '把宫位主题与真实经历核对，记录支持与不支持的证据。',
       '对 supplement.alternatives 中 differs 为 true 的完整对照盘分别解读，不得跨盘拼接星曜。',
@@ -66,6 +71,27 @@ function analyze(input = {}, options) {
     supplement: { skill: 'ziwei', version: 3, advanced, calculation: chart, rules: chart.规则说明,
       alternatives: result.alternatives, verification: result.verification },
   });
-  return deepFreeze(report);
+  // standardReport deep-freezes this exact object. Never trust a copy just because its flags say passed.
+  originals.add(report);
+  debug('主盘判读完成：%d 个主题', report.可供判读.length);
+  return report;
 }
-module.exports = { DISCLAIMER, REQUIRED_FIELDS, analyze, missingFields };
+
+function verifiedReport(report) {
+  if (originals.has(report)) return report;
+  const { policies, calendar, targetYearSource, ...request } = report?.输入口径 || {};
+  const supplied = report?.supplement;
+  const failed = new Error('紫微主盘、对照盘或年运数据未通过一致性校验');
+  if (report?.status !== 'ready' || !policies || !calendar || !Number.isInteger(request.targetYear) ||
+      !supplied?.advanced || supplied.verification?.status !== 'passed') throw failed;
+  // Replay only imported data, with its saved target (even if originally defaulted), never today's clock.
+  const fresh = analyze(request, policies);
+  const { 年运表, ...snapshot } = supplied.advanced;
+  if (fresh.status !== 'ready' || !isDeepStrictEqual(calendar, fresh.输入口径.calendar) ||
+      !isDeepStrictEqual(policies, fresh.输入口径.policies) ||
+      !isDeepStrictEqual({ ...supplied, advanced: snapshot }, fresh.supplement) ||
+      (年运表 !== undefined && !isDeepStrictEqual(年运表, fresh.supplement.advanced.年运表))) throw failed;
+  debug('重载报告校验通过，使用同一主盘的完整年运表');
+  return fresh;
+}
+module.exports = { DISCLAIMER, REQUIRED_FIELDS, analyze, missingFields, verifiedReport };

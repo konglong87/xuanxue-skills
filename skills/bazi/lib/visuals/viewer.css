@@ -188,3 +188,44 @@ nav ~ .sheet { margin-top: 0; }
 .reasons .limit { color: #52635a; font-size: .94em; margin-top: 5px; }
 .question { display: flex; gap: 4px 16px; flex-wrap: wrap; padding: 12px 0; }
 .question b { color: var(--pine); }
+#legend[hidden] { display: none; }
+#life, #career { border: 0; }
+#lifeTarget { margin-left: auto; padding: 0 8px; color: var(--pine); }
+#heatmap { margin: 16px 0; display: grid; gap: 7px; }
+#heatmap > div { display: grid; grid-template-columns: 110px repeat(10,minmax(0,1fr)); gap: 6px; align-items: center; }
+#heatmap > div > div { display: grid; gap: 4px; }
+#heatmap > div > div span { color: var(--muted); font-size: 12px; }
+#heatmap button { flex-direction: column; border: none; font-size: 13px; padding: 6px 0; gap: 0; }
+#heatmap button b { font: bold 20px var(--serif); }
+#heatmap button[aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--cinnabar), inset 0 0 0 4px #fff; }
+#heatmap button:hover { outline: 2px solid #a37f43; }
+.heatSelection, #careerFocus { padding: 13px 16px; background: #faf1e2; color: #743f26; border-radius: 9px; line-height: 1.7; }
+#ledger button, .ledgerHead { display: grid; grid-template-columns: 1fr 1.4fr 1.3fr 1.4fr; width: 100%; gap: 6px; text-align: left; padding: 12px 16px; border: 0; }
+.ledgerHead { font-size: 13px; color: var(--muted); margin-top: 8px; }
+#ledger button { font-size: 15px; font-weight: normal; }
+#ledger button:nth-child(odd) { background: #f1f4ec; }
+#ledger button span:last-child { color: #95462e; }
+#ledger button:hover { box-shadow: inset 0 0 0 2px #afc5b8; }
+#ledger button[aria-pressed=true], #ledger button[aria-pressed=true] span { background: var(--pine); color: white; }
+#careerNotice { margin-top: 16px; line-height: 1.7; }
+@media(max-width:750px) {
+  nav { gap: 0; }
+  nav button { font-size: clamp(12px,3.5vw,15px); padding: 0; white-space: nowrap; }
+  #heatmap > div { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px; }
+  #heatmap > div > div { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; margin-top: 5px; }
+  #heatmap button { font-size: 12px; padding: 4px 0; }
+  #heatmap button b { font-size: 16px; }
+  #lifeTarget { font-size: 12px; padding: 0 5px; }
+  #life .heading, #career .heading { flex-wrap: wrap; }
+  .heatSelection, #careerFocus { font-size: 14px; padding: 10px 12px; }
+  .ledgerHead { display: none; }
+  #ledger { margin-top: 10px; }
+  #ledger button { grid-template-columns: 1fr 1fr; font-size: 13px; padding: 11px 9px; gap: 5px; }
+  #ledger button span:nth-of-type(2)::before { content: '尝试 · '; }
+  #ledger button span:last-child::before { content: '留意 · '; }
+}
+@media(max-width:365px) { #ledger button { font-size: 12px; padding: 10px 4px; } }
+
+.heatSelection { margin-top: 12px; position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.heatSelection a { color: var(--pine); white-space: nowrap; }
+#heatmap button { scroll-margin-top: 100px; }

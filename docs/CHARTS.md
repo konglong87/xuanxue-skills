@@ -15,22 +15,29 @@
 node scripts/agent-install/cli.js deliver --skill bazi --out ./chart-output/reading < birth.json
 ```
 
-支持 `bazi`、`ziwei`、`love-marriage`（双人）。已安装技能对应 `node "<技能目录>/scripts/calculate.js" --deliver "<新的私有目录>"`，由 stdin 输入。成功返回 `status: ready` 和 `visuals` 路径；缺资料返回缺项和问题，不回显已填资料，不创建目录。`chart` / `--chart` 生成相同文件并保留完整分析 JSON，适合需要结构化字段的宿主。无参数调用技能脚本仍然不写文件。
+支持 `bazi`、`wealth-career`、`ziwei`、`love-marriage`（双人）。已安装技能对应 `node "<技能目录>/scripts/calculate.js" --deliver "<新的私有目录>"`，由 stdin 输入。成功返回 `status: ready` 和 `visuals` 路径；缺资料返回缺项和问题，不回显已填资料，不创建目录。`chart` / `--chart` 生成相同文件并保留完整分析 JSON，适合需要结构化字段的宿主。无参数调用技能脚本仍然不写文件。
 
 - `visuals.report` 是无脚本的 `report.html`，图片内嵌，可以单独阅读、打印或用浏览器另存 PDF；`visuals.text` 是同一份文字的 `report.md`。
 - `visuals.page` 是 `index.html`。报告与交互页相互链接，保留同一文件夹即可往返。报告对应最初请求，交互页切换时不会改写静态报告。
-- `visuals.image` 是默认 SVG；八字另有 `visuals.natal`。移动端优先从报告或交互页阅读。不要公开含有命盘的文件夹。
+- `visuals.image` 是默认 SVG；八字另有 `visuals.natal`、`visuals.life`、`visuals.career`。事业专题以 `career.svg` 为主图，其余三张通过 `dayun`、`natal`、`life` 取用。移动端优先从报告或交互页阅读。不要公开含有命盘的文件夹。
 - [岁运对照](BAZI-LAYERS.md)按换日分盘、折算方法、所选年分别取值。出生前不展示个人岁运对照，未起运或超范围不借用最近大运。
 
-## 三类图页
+## 四个出图入口
 
 | `chart --skill` | 交互方式 | 初始结果图 |
 |---|---|---|
-| `bazi`（默认） | 在大运流年与四柱详盘间切换；换日会同步更新藏干、十神、五行、六对干支关系、结构依据和反证 | `dayun.svg`、`natal.svg` |
+| `bazi`（默认） | 在大运流年、人生阶段、事业财运和四柱详盘间切换；换日会同步更新藏干、十神、五行、六对干支关系、结构依据和反证 | `dayun.svg`、`natal.svg`、`life.svg`、`career.svg` |
+| `wealth-career` | 同一套八字图，默认打开事业财运；报告另列原局十神位置数量和复盘问题 | `career.svg` 为主图，另有其余三张 |
 | `ziwei` | 点选十二宫，核对三方四正和亮度；切换大限与年，查看本命、限、年三层四化 | `ziwei.svg` |
 | `love-marriage` | 双人模式下可独立选择换日口径、点击 4×4 柱位矩阵、查看互看十神、五行及婚恋信号 | `pair.svg` |
 
 每组附独立 `index.html`。浏览器按当前所选盘导出 PNG，合盘导出该换日组合的双人总览，不截取当前标签页。未起限、超限时不硬套大限；紫微只画指定年界和日界的盘，若存在分歧，可按对照口径另生成一组。紫微不沿用八字的起运算法。图中不输出命定吉凶或婚恋匹配分。
+
+### 人生阶段与事业财运
+
+- **人生阶段**：按当前换日和折算口径展示 8 行 × 10 年。每年只取「年柱、月柱、日柱、时柱、大运」各自对流年的五组关系；有天干五合或任一表内地支关系就记这一对，同一对多标签也只记 1。不把原局对大运的四组常驻关系、三支成局或解释条数加进数字。点任意格，再点“看依据”核对下方含「流年」的柱对。0 不表示没有三支组合，5 也不表示更吉或更凶。
+- **事业财运**：沿用同盘十神分组，按岁干对日主的十神给每年一组复盘主题、可尝试事项与代价。十年表按选中大运生成，未起运或超范围只列目标流年，出生前不作个人判读。页面和图片不含可选奇门盘，专题不作投资、薪酬或职位预测。用 `node scripts/agent-install/cli.js deliver --skill wealth-career --out ./chart-output/career < birth.json` 单独交付。
+- 两张图均支持切换口径与导出；静态报告和 SVG 固定使用主盘、第一种折算及请求年份，切换页面不会覆盖原文件。缺出生时间等必要资料时只追问，不创建目录。
 
 ## 接口
 
@@ -72,5 +79,5 @@ node skills/love-marriage/scripts/calculate.js --chart ./chart-output/pair < pai
 - v0.4.0：内置浏览器检查桌面、320 和 390 像素布局，实测四柱视图、紫微迁移宫联动、进入下一大限并选 2041 辛酉、合盘同支点击和互看十神。核查四类实际下载 PNG。验收数据为上述虚构示例。`NODE_DEBUG=xuanxue,ziwei` 可选择开启 stderr 流程日志，勿记录含原始输入的 stdout。
 
 - `skills/bazi/lib/visuals/model.js` 只投影通过研究校验的盘；五行、十神与地支关系复用 `core/ganzhi`。不由页面或模型重排四柱，不生成吉凶分数。
-- 生成时和浏览器使用同一套选择和海报渲染函数。运行 `npm test -- --runInBand skills/bazi`，检查两种折算法下的全部 160 个年份位置、两派日主、超范围、未知输入与防覆盖。`npm run test:e2e` 从 CLI 验证三类页面和四张 SVG。
+- 生成时和浏览器使用同一套选择和海报渲染函数。运行 `npm test -- --runInBand skills/bazi`，检查两种折算法下的全部 160 个年份位置、两派日主、超范围、未知输入与防覆盖。`npm run test:e2e` 从 CLI 验证四个出图入口与各类结果图。
 - 版本 0.3.3 人工验收：1280、390、320 像素浏览器宽度，切换 2035–2044 大运 → 2041 辛酉 → 定位 2026 丙午；换日分盘从庚申切至己未；临界时间 2017-08-21 23:03 显示核实提示。实测 PNG 下载后复查图片尺寸、字符与四柱。此处测试的是命盘绘制，不是手相或奇门的真实图片识别。

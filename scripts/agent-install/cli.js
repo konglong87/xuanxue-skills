@@ -6,6 +6,7 @@ const { OUTPUT } = require('../../skills/_shared/chart-cli');
 const CHART_RUNNERS = Object.freeze({
   bazi: argv => require('../../skills/bazi/scripts/calculate').runBazi(argv),
   ziwei: argv => require('../../skills/ziwei/scripts/calculate').run(argv),
+  'wealth-career': argv => require('../../skills/wealth-career/scripts/calculate').run(argv),
   'love-marriage': argv => require('../../skills/love-marriage/scripts/calculate').run(argv),
 });
 const CHART_USAGE = `<${Object.keys(OUTPUT).join('|')}> [--skill ${Object.keys(CHART_RUNNERS).join('|')}] --out <new-directory>`;

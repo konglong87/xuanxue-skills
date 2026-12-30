@@ -2,6 +2,8 @@
 
 const { analyze } = require('../lib/analyze');
 const { reading } = require('../lib/reading');
+const { chartModel, selectView } = require('../lib/visuals/model');
+const { explain } = require('../lib/insight');
 
 const birth = {
   birthDate: '1990-01-01', birthTime: '12:17', longitude: 121.47123,
@@ -75,4 +77,49 @@ test('缺资料、校验失败或分盘缺失时拒绝判读', () => {
   }
   alternatives.pop();
   expect(() => reading(report)).toThrow(/校验/);
+});
+
+test('四个主题与图页共用星曜、两拱对宫和限年解释，静态正文固定在目标年', () => {
+  const result = analyze(birth);
+  const dto = result.supplement.advanced;
+  const frame = chartModel(result);
+  const original = body(reading(result));
+  for (const [i, name] of ['命宫', '夫妻宫', '官禄宫', '财帛宫'].entries()) {
+    const p = dto.宫位.find(x => x.宫名 === name);
+    const note = explain(selectView(frame, { branch: p.地支 }));
+    const row = result.可供判读[i];
+    expect(row.依据).toContain(`宫位[${p.索引}].三方四正`);
+    expect(row.可供判读).toBe(note.combo + note.relations + note.layers);
+    expect(row.核验).toContain('反例');
+    expect(row.限制).toContain('证据不足');
+    expect(original).toContain(note.combo);
+    for (const j of [...p.三方四正.三方, p.三方四正.对宫]) {
+      const cell = dto.宫位[j];
+      expect(note.relations).toContain(`${cell.宫名}（${cell.天干}${cell.地支}）`);
+      for (const star of cell.星曜.filter(s => s.类别 === '主星')) expect(note.relations).toContain(star.名称);
+    }
+    if (p.命宫) for (const text of Object.values(note)) expect(original).toContain(text);
+  }
+  expect(explain(selectView(frame, { year: 2030 })).layers).toContain('2030年');
+  expect(body(reading(result))).toBe(original);
+});
+
+test('不能用通过校验的另一盘、另一年或篡改的非目标年行替换局部数据', () => {
+  const source = analyze(boundary);
+  const other = analyze({ ...boundary, options: { dayBoundary: '00:00' } });
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const mixed = clone(source);
+  mixed.supplement.advanced = other.supplement.advanced;
+  const differentDay = clone(source);
+  differentDay.supplement.alternatives[0] = differentDay.supplement.alternatives[1];
+  const switched = clone(source);
+  const rows = source.supplement.advanced.年运表;
+  switched.supplement.advanced.流年 = rows.find(r => r.年份 === 2027).流年;
+  const injected = clone(source);
+  injected.supplement.advanced.年运表 = clone(rows);
+  injected.supplement.advanced.年运表.at(-1).流年.宫名表.reverse();
+  for (const report of [mixed, differentDay, switched, injected]) {
+    expect(() => reading(report)).toThrow(/校验/);
+    expect(() => chartModel(report)).toThrow(/校验/);
+  }
 });

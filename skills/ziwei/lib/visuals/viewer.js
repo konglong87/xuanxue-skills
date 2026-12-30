@@ -1,7 +1,7 @@
 'use strict';
 
 // This function is embedded in the CSP-hashed script. Keep browser code independent of Node APIs.
-function mount(bindChartExport, model, selectView, poster) {
+function mount(bindChartExport, model, selectView, poster, explain) {
   const el = id => document.getElementById(id);
   const board = el('board');
   const picker = el('period');
@@ -42,6 +42,20 @@ function mount(bindChartExport, model, selectView, poster) {
     return button;
   }
 
+  function drawInsight() {
+    const { combo, relations, layers, check, limit } = explain(view);
+    el('insight-title').textContent = `本命${view.focus.name} · ${view.focus.gz} · ${view.flow.year} 年`;
+    const block = (label, ...lines) => {
+      const part = node('div');
+      part.append(node('strong', label), ...lines.map(line => node('p', line)));
+      return part;
+    };
+    el('notes').replaceChildren(
+      block('星曜组合', combo), block('三方四正', relations),
+      block('四化联动', layers), block('如何核验', check, limit),
+    );
+  }
+
   function draw() {
     view = selectView(model, state);
     const { focus, allies, opposite } = view;
@@ -51,6 +65,7 @@ function mount(bindChartExport, model, selectView, poster) {
       ...allies.map(p => related(p, '三方')),
       related(opposite, '对宫'),
     );
+    drawInsight();
   }
 
   function choosePalace(branch, keyboard) {
