@@ -21,7 +21,7 @@ printf '%s\n' '{"birthDate":"2024-02-10","birthTime":"00:30","longitude":120,"ut
 ```
 
 3. `needs_input`：按 `missing`/`questions` 一次问全并停止判读。脚本非零退出、`status:error`、缺字段或验证非 `passed` 时同样停止，不得补造命盘。
-4. `ready`：同时检查 `supplement.verification.status`、`supplement.calculation.verification.status`，均为 `passed` 才解读。只引用 `supplement.calculation` 的宫位、星曜、四化、大限；按 [templates/report.md](templates/report.md) 输出。
+4. `ready`：先披露 `输入口径.calendar.trueSolar.warnings` 中的临界提示（关闭校正时为 null），核实出生时间精度，不能擅自跨日。同时检查 `supplement.verification.status`、`supplement.calculation.verification.status`，均为 `passed` 才解读。只引用 `supplement.calculation` 的宫位、星曜、四化、大限；按 [templates/report.md](templates/report.md) 输出。
 5. 读取 [methodology.md](methodology.md)。披露 `输入口径.policies` 和 `calendar`。三个 `supplement.alternatives` 是另外三种已支持年界/日界组合的完整盘；对 `differs:true` 的盘分别展示，不得跨盘拼接。
 
 ## 口径与能力

@@ -13,6 +13,7 @@ function buildReport(result) {
     status: 'ready',
     sections: [...(result.analysisContext?.报告契约?.章节 || [])],
     输入与口径: result.input,
+    临界提示: pillars.真太阳时信息?.临界提示 || [],
     计算核验: {
       模式: result.research?.模式 || 'research',
       版本: result.research?.版本 || 1,
@@ -90,7 +91,7 @@ function toStandardReport(result) {
     ],
     interpretation: [report.综合.可供判读, report.事业财运概览.可供判读],
     actions: [report.阶段趋势.建议行动, report.婚恋概览.建议行动],
-    boundaries: report.免责声明,
+    boundaries: [...report.临界提示, ...report.免责声明],
   });
 }
 

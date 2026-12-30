@@ -49,8 +49,8 @@
     },
     {
       "path": "core/calendar/__tests__/bazi.test.js",
-      "sha256": "525c816c9429514b9272ae9dff3f4793339a30c9edd4cfcbdaec32784a5cd8ae",
-      "bytes": 4989
+      "sha256": "df339616552deb52adaa7198b8a8f4b389378da371c31def04decfa1561fc1ce",
+      "bytes": 5090
     },
     {
       "path": "core/calendar/__tests__/boundary-regression.test.js",
@@ -103,6 +103,11 @@
       "bytes": 6027
     },
     {
+      "path": "core/calendar/__tests__/solar-precision.test.js",
+      "sha256": "f2005453abf6445c94087a588e9ad9a147d015e5ea27672ba03f43e03c633b7d",
+      "bytes": 6228
+    },
+    {
       "path": "core/calendar/__tests__/term-clock.test.js",
       "sha256": "1710edde9b26d7197823f7cb52b1f0c5610df197610a6f9e083af1edfb8a6397",
       "bytes": 5133
@@ -124,8 +129,8 @@
     },
     {
       "path": "core/calendar/civil-time.js",
-      "sha256": "b07b777dcdea2c1bd861d83d4160debd023be9af70d526c91eefd6218c620d62",
-      "bytes": 4178
+      "sha256": "dc7f2df0d26c5187c5ff11116c867d847177200089b443ab7d7ee696214b6357",
+      "bytes": 4879
     },
     {
       "path": "core/calendar/cycles.js",
@@ -153,9 +158,14 @@
       "bytes": 4781
     },
     {
+      "path": "core/calendar/solar-equation.js",
+      "sha256": "be8bf132c4f699336241b7ec6d008e7a7a0414713d20816bd7c4031d0980acbf",
+      "bytes": 2064
+    },
+    {
       "path": "core/calendar/time-context.js",
-      "sha256": "5d16fe442fdf327e7c7ef99aff9a891647e45412f4aa1011139626c8e700fc6f",
-      "bytes": 2108
+      "sha256": "8421c4c7ed7b2a5128e337264d54ea7fde603a5496019b5ca1d10a663f4dafaf",
+      "bytes": 1645
     },
     {
       "path": "core/calendar/timezone.js",
@@ -164,8 +174,8 @@
     },
     {
       "path": "core/calendar/truesolar.js",
-      "sha256": "9e5283ba5590007d84ca7555d9f1f09e84b5c279ca9661a2624d790223b30f4b",
-      "bytes": 2879
+      "sha256": "4f114596398e4fab1b898d09f8f92cc757c6002740d63039fca3107c67850ab2",
+      "bytes": 4044
     },
     {
       "path": "core/direction/__tests__/declination.test.js",
@@ -384,8 +394,8 @@
     },
     {
       "path": "core/ziwei/calendar.js",
-      "sha256": "9c2c9973df6cb006fd8af70b92f44899eb2f63af90682ab1abc2657ecef4b676",
-      "bytes": 3170
+      "sha256": "90b305e36934102a028f9be9698134bdc19e3ef83a0a9ee248c86064f43181bf",
+      "bytes": 3213
     },
     {
       "path": "core/ziwei/chart.js",
@@ -423,6 +433,11 @@
       "bytes": 9226
     },
     {
+      "path": "docs/CALENDAR-COMPARISON.md",
+      "sha256": "2a7f5b4ebc542c02e7cbaaa38492bb33e100ae198b7ed2f59cf882936c09ddde",
+      "bytes": 6742
+    },
+    {
       "path": "docs/CONTENT-POLICY.md",
       "sha256": "498d6bf6cb2e7c93ded2150b6ceb02b13f4934e826dd9341191d5e497373b1b4",
       "bytes": 2871
@@ -448,9 +463,14 @@
       "bytes": 10608
     },
     {
+      "path": "docs/SOLAR-PRECISION.md",
+      "sha256": "aeb907ce93020e7a2c272c497c4c319d87c6a9d680f60ba36ca9374984c186aa",
+      "bytes": 6444
+    },
+    {
       "path": "docs/TEST-CASES.md",
-      "sha256": "4329d66b47bc859d083db71aa6d4b98a74b57eeeb3c2923c1c50c40a6247fd9d",
-      "bytes": 12562
+      "sha256": "4484f5fa89b751272724bde1d41b79ee530ed51d450742afedb7d164faa0fd6e",
+      "bytes": 12686
     },
     {
       "path": "docs/ZIWEI-REVIEW.md",
@@ -573,6 +593,11 @@
       "bytes": 4757
     },
     {
+      "path": "scripts/compare-calendar.js",
+      "sha256": "e53c66bb5ac1c21e063d0f09b062376da7be319cbfe7a2a519ed663ead6ec897",
+      "bytes": 11230
+    },
+    {
       "path": "scripts/e2e-smoke.js",
       "sha256": "5fb6636ac14b1cb7f84f43c590632d31d8edac6ed506e1b4068576f4a6e2c5db",
       "bytes": 11347
@@ -614,8 +639,8 @@
     },
     {
       "path": "skills/_shared/qimen-report.js",
-      "sha256": "749ef1ae6c6cb647cf32e3c6b65c6310710de0fa180758782bbcf89c96fe841f",
-      "bytes": 4509
+      "sha256": "3ebf1c2e040da01a7d2f514ec7c6e7bd1a499ba98ee84e23b251d7f78dd4cb51",
+      "bytes": 4590
     },
     {
       "path": "skills/_shared/report.js",
@@ -654,8 +679,8 @@
     },
     {
       "path": "skills/bazi/lib/report.js",
-      "sha256": "5c056c66c6093fe2ba545248c48ac44880a5993c23bd8577ef3bda47dadf21c7",
-      "bytes": 4125
+      "sha256": "3bcba93a6b24b484eaf771366415e6b56b4b7bde28e0133e6273515c1276908a",
+      "bytes": 4220
     },
     {
       "path": "skills/bazi/methodology.md",
@@ -784,8 +809,8 @@
     },
     {
       "path": "skills/ziwei/SKILL.md",
-      "sha256": "aebd51130e446fbcba1f50d500e4fc9d706a8f925ce976caaafc5b355a1ccbfb",
-      "bytes": 3679
+      "sha256": "63e7213370321a56b05487a02acb19f636fff8aaa92b65ea0cebbbb58bfbd007",
+      "bytes": 3830
     },
     {
       "path": "skills/ziwei/__tests__/analyze.test.js",
@@ -799,8 +824,8 @@
     },
     {
       "path": "skills/ziwei/lib/analyze.js",
-      "sha256": "24628806d8e28c9889ec1ddc6a3149757098b9b3c28fe9e5fc27b71590a5b229",
-      "bytes": 4598
+      "sha256": "677165b40dce24f325442d736e86df28b2b8712fd4738758b8343011f67fc07d",
+      "bytes": 4646
     },
     {
       "path": "skills/ziwei/methodology.md",
@@ -816,6 +841,11 @@
       "path": "skills/ziwei/templates/report.md",
       "sha256": "8ece68a96f408b8cc0c9ae7eb2d7f3546e7708204186f204a2cf3d7a6143a019",
       "bytes": 784
+    },
+    {
+      "path": "tests/calendar-comparison.test.js",
+      "sha256": "be5c1646add72cd844e7142e50e32581063b0c3ca65b18d1a57fa579ad672014",
+      "bytes": 4368
     },
     {
       "path": "tests/contracts/bazi.test.js",
@@ -901,6 +931,11 @@
       "path": "tests/routing-contract.test.js",
       "sha256": "8cf3d17cf371aac0fd9ddd25a06451449410133b6408d76a490bc57f2dfab032",
       "bytes": 11793
+    },
+    {
+      "path": "tests/solar-notices.test.js",
+      "sha256": "1a70494d23f51e16cb9ef3017f66b5b52f3608985c9eb83025b212e7c24e4f45",
+      "bytes": 1405
     },
     {
       "path": "tests/vendor-provenance.test.js",

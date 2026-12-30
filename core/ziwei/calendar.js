@@ -25,7 +25,8 @@ function calculateVariant(input, time, policies) {
   return {
     calendar: { civilTime: time.civil.toString(), referenceTime: reference.toString(),
       lunarDateReference: date.toString().slice(0, 10), lunar, year, timeBranch,
-      trueSolar: policies.useTrueSolar ? { standardMeridian: time.solar.标准经线, offsetMinutes: time.solar.总偏移分钟 } : null },
+      trueSolar: policies.useTrueSolar ? { standardMeridian: time.solar.标准经线, offsetMinutes: time.solar.总偏移分钟,
+        warnings: time.solar.临界提示 } : null },
     calculation: chart,
   };
 }

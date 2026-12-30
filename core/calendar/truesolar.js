@@ -1,24 +1,40 @@
+'use strict';
+
 const {
   dateTimeValueOf,
   dateFromTimeValue,
   isValidDateTime,
   standardMeridianOf,
+  wallToUtcMillis, MINUTES_PER_DEGREE, MS_PER_MINUTE, MS_PER_SECOND,
 } = require('./civil-time');
+const { equationAtUtc } = require('./solar-equation');
 
-const DAY_MS = 86_400_000;
+const MS_PER_HOUR = 60 * MS_PER_MINUTE;
+const WARNING_WINDOW_MS = MS_PER_MINUTE;
 
-function dayOfYear(date) {
-  const current = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-  const start = Date.UTC(date.getFullYear(), 0, 1);
-  return Math.floor((current - start) / DAY_MS) + 1;
-}
-
-function equationOfTime(date) {
+function equationOfTime(date, utcOffsetMinutes) {
   if (!isValidDateTime(date)) {
     throw new Error(`date 须为合法 Date，收到：${date}`);
   }
-  const angle = (2 * Math.PI * (dayOfYear(date) - 81)) / 364;
-  return 9.87 * Math.sin(2 * angle) - 7.53 * Math.cos(angle) - 1.5 * Math.sin(angle);
+  const meridian = standardMeridianOf({ utcOffsetMinutes });
+  return equationAtUtc(wallToUtcMillis(date, meridian * MINUTES_PER_DEGREE));
+}
+
+function boundaryWarnings(solar) {
+  const withinHour = solar.getMinutes() * MS_PER_MINUTE
+    + solar.getSeconds() * MS_PER_SECOND + solar.getMilliseconds();
+  const distance = Math.min(withinHour, MS_PER_HOUR - withinHour);
+  if (distance > WARNING_WINDOW_MS) return [];
+
+  const hour = (solar.getHours() + Math.round(withinHour / MS_PER_HOUR)) % 24;
+  if (hour !== 0 && hour % 2 === 0) return [];
+  let boundary = '时辰';
+  if (hour === 23) boundary = '时辰及子初换日';
+  if (hour === 0) boundary = '子夜换日';
+  const clock = `${String(hour).padStart(2, '0')}:00`;
+  const gap = distance < MS_PER_SECOND ? '不足 1 秒' : `约 ${Math.round(distance / MS_PER_SECOND)} 秒`;
+  const affected = hour === 0 || hour === 23 ? '日柱或时柱' : '时柱';
+  return [`真太阳时距 ${clock} ${boundary}边界${gap}，请核对出生时间、经度和时区偏移，误差可能改变${affected}。`];
 }
 
 function longitudeDifference(longitude, standardMeridian) {
@@ -58,14 +74,15 @@ function trueSolarTime({ datetime, longitude, utcOffsetMinutes, standardMeridian
   }
 
   const 标准经线 = resolveStandardMeridian({ utcOffsetMinutes, standardMeridian });
-  const 经度时差 = longitudeDifference(longitude, 标准经线) * 4;
-  const 均时差 = equationOfTime(datetime);
+  const 经度时差 = longitudeDifference(longitude, 标准经线) * MINUTES_PER_DEGREE;
+  // 同一经线可对应不同日期（UTC+14 与 UTC−10），显式偏移优先。
+  const offset = utcOffsetMinutes ?? 标准经线 * MINUTES_PER_DEGREE;
+  const 均时差 = equationAtUtc(wallToUtcMillis(datetime, offset));
   const 总偏移分钟 = 经度时差 + 均时差;
+  const 真太阳时 = dateFromTimeValue(datetime, dateTimeValueOf(datetime) + 总偏移分钟 * MS_PER_MINUTE);
   return {
-    真太阳时: dateFromTimeValue(
-      datetime,
-      dateTimeValueOf(datetime) + 总偏移分钟 * 60_000,
-    ),
+    真太阳时,
+    临界提示: boundaryWarnings(真太阳时),
     标准经线,
     经度时差: +经度时差.toFixed(4),
     均时差: +均时差.toFixed(4),

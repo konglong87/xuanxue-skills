@@ -1,25 +1,15 @@
 'use strict';
 
-const { civilFromMillis, dateTimeValueOf, isValidDateTime } = require('./civil-time');
+const { civilFromMillis, wallToUtcMillis, isValidDateTime, MS_PER_MINUTE, MINUTES_PER_DEGREE } = require('./civil-time');
 const { checkTimeZone } = require('./timezone');
 const { trueSolarTime, resolveStandardMeridian } = require('./truesolar');
 
 // 历表的标度是固定 UTC+8，不是带有历史夏令时的 Asia/Shanghai。
 const TERM_OFFSET_MINUTES = 8 * 60;
-const MS_PER_MINUTE = 60_000;
-const MINUTES_PER_DEGREE = 4;
 
 function termClockAt(instant) {
   if (!(instant instanceof Date) || !isValidDateTime(instant)) throw new Error('now 必须是有效时刻');
   return civilFromMillis(instant.getTime() + TERM_OFFSET_MINUTES * MS_PER_MINUTE);
-}
-
-// 旧 fourPillars(Date) 调用传入的是墙钟字段；与 AI 调用时刻的 Date 语义不同。
-function wallMillis(civil) {
-  if (!(civil instanceof Date)) return dateTimeValueOf(civil);
-  const wall = new Date(0);
-  wall.setUTCFullYear(civil.getFullYear(), civil.getMonth(), civil.getDate());
-  return wall.setUTCHours(civil.getHours(), civil.getMinutes(), civil.getSeconds(), civil.getMilliseconds());
 }
 
 function birthTimeContext(civil, { longitude, utcOffsetMinutes, standardMeridian, timeZone }, useTrueSolar) {
@@ -31,7 +21,7 @@ function birthTimeContext(civil, { longitude, utcOffsetMinutes, standardMeridian
   if (timeZone !== undefined && utcOffsetMinutes == null && standardMeridian === undefined) {
     throw new Error('timeZone 仅用于核对，请提供 UTC 偏移或标准经线');
   }
-  const instant = new Date(wallMillis(civil) - Math.round(offset * MS_PER_MINUTE));
+  const instant = new Date(wallToUtcMillis(civil, offset));
   checkTimeZone(timeZone, instant, civil);
   const termClock = termClockAt(instant);
   const solar = useTrueSolar ? trueSolarTime({ datetime: civil, longitude, ...zone }) : null;

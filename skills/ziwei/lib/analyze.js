@@ -57,7 +57,7 @@ function analyze(input = {}, options) {
       '对 supplement.alternatives 中 differs 为 true 的完整对照盘分别解读，不得跨盘拼接星曜。',
       '深入婚恋或事业财运可转对应技能；领域技能尚未自动接入紫微增强，不从单一符号替用户决定。',
     ],
-    boundaries: [...DISCLAIMER, ...LIMITS],
+    boundaries: [...(result.calendar.trueSolar?.warnings || []), ...DISCLAIMER, ...LIMITS],
     supplement: { skill: 'ziwei', version: 2, calculation: chart, rules: chart.规则说明,
       alternatives: result.alternatives, verification: result.verification },
   });

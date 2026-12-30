@@ -97,7 +97,8 @@ function domainReport(result, { main, alternate, projectReady, interpretation, a
     ].filter(Boolean),
     interpretation,
     actions,
-    boundaries: [...new Set([...contract.disclaimer, ...(qimen?.disclaimer || [])])],
+    boundaries: [...new Set([...(bazi.calculation.四柱结果.真太阳时信息?.临界提示 || []),
+      ...contract.disclaimer, ...(qimen?.disclaimer || [])])],
   });
 }
 

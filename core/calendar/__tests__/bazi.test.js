@@ -40,7 +40,8 @@ describe('完整八字确定性命盘', () => {
     const result = baziChart(fixtureInput(jobs));
     const [sect1, sect2] = result.起运大运.起运流派;
 
-    expect(result.四柱结果.真太阳时信息.真太阳时.toString()).toBe('1955-02-24T18:51:28');
+    // DE421：均时差 −798.598 秒；西经 122.4194° 相对西经 120° 再减 580.656 秒。
+    expect(result.四柱结果.真太阳时信息.真太阳时.toString()).toBe('1955-02-24T18:52:00');
     // PST 2/24 19:15 = UTC+8 2/25 11:15。上节 2/4 22:17:36，实差 29577.4 分钟。
     // 分钟法为 6*4320 + 10*360 + 4*12 + 9，时辰法为 20 天又 7 个时辰。
     expect(sect1).toMatchObject({

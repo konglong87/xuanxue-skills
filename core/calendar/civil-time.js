@@ -3,6 +3,9 @@ const MIN_UTC_OFFSET_MINUTES = -720;
 const MAX_UTC_OFFSET_MINUTES = 840;
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/;
+const MINUTES_PER_DEGREE = 4;
+const MS_PER_SECOND = 1000;
+const MS_PER_MINUTE = 60 * MS_PER_SECOND;
 const DAY_MS = 86_400_000;
 const TIME_VALUE = Symbol('civilTimeValue');
 
@@ -110,6 +113,16 @@ function parseCivilDateTime({ date, time } = {}) {
   return new CivilDateTime(carrier.getTime());
 }
 
+// 旧 Date 入参也表示出生地墙钟，不使用宿主时区换算出的时间戳。
+function wallToUtcMillis(date, utcOffsetMinutes) {
+  const offset = Math.round(utcOffsetMinutes * MS_PER_MINUTE);
+  if (!(date instanceof Date)) return dateTimeValueOf(date) - offset;
+  const wall = new Date(0);
+  wall.setUTCFullYear(date.getFullYear(), date.getMonth(), date.getDate());
+  wall.setUTCHours(date.getHours(), date.getMinutes(), date.getSeconds(), date.getMilliseconds());
+  return wall.getTime() - offset;
+}
+
 function standardMeridianOf({ utcOffsetMinutes } = {}) {
   if (utcOffsetMinutes === undefined) return DEFAULT_STANDARD_MERIDIAN;
   if (
@@ -122,10 +135,11 @@ function standardMeridianOf({ utcOffsetMinutes } = {}) {
       `utcOffsetMinutes 须为 -720~840 之间的有限数字，收到：${utcOffsetMinutes}`,
     );
   }
-  return utcOffsetMinutes / 4;
+  return utcOffsetMinutes / MINUTES_PER_DEGREE;
 }
 
 module.exports = {
+  wallToUtcMillis, MINUTES_PER_DEGREE, MS_PER_MINUTE, MS_PER_SECOND,
   civilFromMillis,
   addDateTimeDays,
   dateTimeValueOf,
