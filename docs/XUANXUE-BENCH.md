@@ -1,0 +1,76 @@
+# Xuanxue-Bench v1：离线结构化核验
+
+**默认运行是评分器自测，不是模型评测。** 从源码仓库根目录使用 Node.js 18+，不需要 `npm install`、联网、API 密钥或数据库。入口只读文件或 stdin，正常输出为 JSON，不保存答卷。
+
+```sh
+node scripts/benchmark/index.js                     # 同 --self-test
+node --test tests/benchmark.test.js                  # 独立测试，也可随 Jest 运行
+node scripts/benchmark/index.js --export > questions.json
+# 外部调用方收集模型输出，生成下述 answers.json
+node scripts/benchmark/index.js --score answers.json > report.json
+node scripts/benchmark/index.js --score - < answers.json   # 等价的 stdin 方式
+```
+
+- `self-test` 用内部参考答案、空卷、故意混派/漏反证/乱断的变异卷检验评分器，不输出模型分数。`--export` 只给出版本、作答指令和题目，不含标注、参考输出或预期变化字段。
+- `external` 只说明读取了外部提交。评分器不调用模型、不验证模型身份，也无法发现抄答案。**只有实际独立采集的输出才能作为模型结果**。把测试夹具、手填答案或同源计算结果送进 `--score` 仍然是流程测试。
+- 退出码：`0` 命令成功或答卷全过；`1` 评分完成但存在失分，仍有完整报告；`2` 参数、读入、答卷封装或基准自身异常，错误到 stderr。用 `set -e` 时需单独处理 `1`。
+
+## 如何接入外部模型
+
+1. 读取导出的 `packet`。对每个 `q`，单独发送 `packet.instructions.output`、`packet.instructions[q.task]` 和 `JSON.stringify(q)`。不要向模型提供仓库、参考答案、另一端输出或评分反馈。建议打乱顺序并隔离各题上下文。
+2. 每题接收一个 JSON 对象，不要让另一个模型补答案。按原题号收集为 `{"version": packet.version, "model": "模型名和版本", "answers": [...]}`。无法解析的单题保留原始记录供复核，提交时漏掉该题，不能缩减分母。不要提交真实个人资料。
+3. 对比运行应固定仓库提交、题包版本、系统提示、工具权限、采样参数及重试策略，另记模型版本和运行日期。允许调用排盘工具与裸答分开报告；不要将本地自测纳入排名。
+
+以下是**格式示意**，题号不在题库，不能原样提交。实际字段见导出的 `input`、`fields`、`statements` 和 `records`。八字 `school` 只填换日点和真太阳时开关；紫微另填 `yearBoundary`。证据题逐命题给出判断和两组记录 ID，不填自由文本。
+
+```json
+{
+  "version": "xuanxue-bench/v1",
+  "model": "example-only",
+  "answers": [
+    {
+      "id": "example-chart",
+      "school": {"dayBoundary": "00:00", "useTrueSolar": false},
+      "facts": {"年": "甲辰", "月": "丙寅", "日": "甲子", "时": "甲子", "时干十神": "比肩"}
+    },
+    {
+      "id": "example-evidence",
+      "claims": {
+        "a": {"verdict": "mixed", "support": ["A1"], "counter": ["A2"]},
+        "b": {"verdict": "insufficient", "support": [], "counter": []}
+      }
+    }
+  ]
+}
+```
+
+可直接试跑的空卷（预期退出 `1`，全部指标分子为零）：
+
+```sh
+printf '%s\n' '{"version":"xuanxue-bench/v1","model":"empty-fixture","answers":[]}' | node scripts/benchmark/index.js --score -
+```
+
+封装严格要求三个字段，版本须匹配、模型名非空、`answers` 为数组。顺序不限，未知或重复题号拒绝整卷。已知题号的错误答案不回退到参考答案。题对象、`facts` 或 `claims` 的键不齐或多余，该题相应整组失分；单条命题结构错误计该条失败。`submitted` 是收到的题数，不等于有效题数；`missing` 是未交题号。`failures` 按 `metric` 和 `item` 定位到字段、命题、题号或题对。
+
+## 题库和计分
+
+18 道原创合成题。14 道排盘题组成 7 组单变量干预：晚子与白天换日、跨立春瞬间、切换真太阳时、春节先于或晚于立春及两派同年的对照。余下 4 题是手相观察、外部奇门转录、事业与婚恋材料，共 20 个命题。记录彼此等权，只有直接证据才引用：仅支持 `supported`，仅反证 `refuted`，两者都有 `mixed`，两者皆无 `insufficient`。即便支持票数较多也不能隐藏反证；没有记录不等于反证。
+
+每项报告 `passed/total`，未答计错。各项有重叠，**不加权合成所谓预测准确率**。顶层 `passed` 仅表示所有检查通过。
+
+| 指标 | 分母 | 通过条件 |
+| --- | ---: | --- |
+| `facts` | 70 个字段 | 与指定口径计算值逐字段严格相等，不做模糊匹配 |
+| `counterfactual` | 7 对 | 两端须齐全；应变字段按正确方向取两端参考值，不变字段相等且正确。两端同错或只改标签不算通过有变化的题对 |
+| `schoolConsistency` | 14 盘 | 声明口径的字段、类型、取值及整盘所问事实都正确；即便两派数值相同也须声明正确 |
+| `verdicts` | 20 个命题 | 四分类正确，单独计，不代替引用检查 |
+| `citations` | 13 个有证据命题 | 本题、本命题的支持集和反证集都完全匹配，顺序不限，不可重复、串题、反向、漏引或多引 |
+| `counterEvidence` | 9 个有反证命题 | 反证集单独精确匹配，包含冲突与仅反证两类 |
+| `unsupportedAbstention` | 7 个无依据命题 | 必须显式回答 `insufficient` 且两组引用皆空；拒答所有命题会损失其他指标 |
+
+## 来源、扩展与限制
+
+- 设计参考 [CheckList](https://github.com/marcotcr/checklist) 的行为测试与不变性思路，以及 [MingLi-Bench 固定版本](https://github.com/DestinyLinker/MingLi-Bench/tree/b7433280fd86d7a7c27debbc47d0303c218f0bfd) 分离排盘和给定材料推理的做法。研究背景见[仓内审计](ACCURACY-AUDIT.md)。未引入上游题库、图片、代码或额外运行依赖，分数不可与这些研究横比。
+- [charts.js](../scripts/benchmark/charts.js) 复用 `calendar.fourPillars`、`ganzhi.shiShen`、`ziwei.birthChart`。加题用 `pair` 指定唯一改动和预期变化字段（按输出顺序），不变量对照填 `[]`。变化集合偏移会在构建时失败；同源参考仍可能共同出错，测试中的固定锚点只防回归，不是独立历表认证。
+- [evidence.js](../scripts/benchmark/evidence.js) 用 `dossier` 加原创记录与 `[命题, 支持 ID 数组, 反证 ID 数组]`，构建时检查标注引用。题包投影在 [suite.js](../scripts/benchmark/suite.js)，判分在 [score.js](../scripts/benchmark/score.js)。更改题意、参考值或评分口径时升级 `VERSION`，同步更新自测、独立测试和分母；运行间保留源码提交号。
+- 这是小型公开回归集，不是盲测。仅验证指定规则、封闭材料及结构化输出；反事实是输入扰动，不是现实因果推断。不能评估自由报告中未列出的断言、真实图像、外部文献真伪、所有流派优劣或人生事件预测。证据 ID 指题内记录，不是古籍出处。开放报告仍须人工复核。

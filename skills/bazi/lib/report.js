@@ -1,5 +1,6 @@
 'use strict';
 
+const { explanation } = require('./structure');
 const { deepFreeze } = require('../../_shared/lib/objects');
 const { standardReport } = require('../../_shared/report');
 const { EVIDENCE_RULES } = require('../../_shared/safety');
@@ -25,6 +26,9 @@ function buildReport(result) {
       依据: pillars.采用规则.说明,
       可供判读: '日主作为观察原点，四柱提供阶段、环境与关系结构的符号证据。',
     },
+    结构判读: [result.structure, result.alternateStructure].filter(Boolean).map(item => ({
+      换日: item.换日, 依据与反证: explanation(item),
+    })),
     性格与资源: {
       算出: calculation.命盘详情.十神统计,
       依据: '十神由日干与其余天干、藏干的五行生克及阴阳关系确定。',
@@ -85,6 +89,7 @@ function toStandardReport(result) {
     evidence: [
       ...EVIDENCE_RULES,
       report.计算核验,
+      ...report.结构判读,
       ...(result.research?.证据包 || []),
       report.综合.依据,
       report.性格与资源.依据,

@@ -253,6 +253,11 @@
       "bytes": 1173
     },
     {
+      "path": "core/ganzhi/__tests__/structure.test.js",
+      "sha256": "8216074baf08259728c93b9c1cb9f96529689f5c70fb6b7e9121e56aacf62327",
+      "bytes": 7584
+    },
+    {
       "path": "core/ganzhi/basic.js",
       "sha256": "ac468536d2d623af4b6512e8fe7f663dcaab3189b6ee8c05b43cfe55c5a04832",
       "bytes": 1299
@@ -274,8 +279,8 @@
     },
     {
       "path": "core/ganzhi/index.js",
-      "sha256": "dce607a5ef619eeb6dab0d1bb73b0eb5a1bbbff965efb4c49b713aff76f651f8",
-      "bytes": 597
+      "sha256": "5d9dcb49240a4e4a0c9263c860482313ad08e170ea3e116863d0ffe01c68e0af",
+      "bytes": 626
     },
     {
       "path": "core/ganzhi/marriage.js",
@@ -291,6 +296,16 @@
       "path": "core/ganzhi/shishen.js",
       "sha256": "9c43f7513c8ae367a1746b1dca2f929d9ee26702be889e6a02323e70855dcb65",
       "bytes": 650
+    },
+    {
+      "path": "core/ganzhi/structure-usage.js",
+      "sha256": "edbb1531639ec9692a3a15ad9f933737dd1ff03c006ba39da63a38d0f3626534",
+      "bytes": 3893
+    },
+    {
+      "path": "core/ganzhi/structure.js",
+      "sha256": "9dcf7e169b4e41524b4f59d487462db70ffc97376fbbb8424c2959bb9a2d0ad0",
+      "bytes": 8355
     },
     {
       "path": "core/gua/__tests__/gua.test.js",
@@ -433,6 +448,11 @@
       "bytes": 9530
     },
     {
+      "path": "docs/BAZI-RULES.md",
+      "sha256": "3f5831dde1c1bc922bb2e381dd63c63d99b720ea555f00ce8d7455a16dda3c08",
+      "bytes": 5133
+    },
+    {
       "path": "docs/CALENDAR-COMPARISON.md",
       "sha256": "2a7f5b4ebc542c02e7cbaaa38492bb33e100ae198b7ed2f59cf882936c09ddde",
       "bytes": 6742
@@ -478,6 +498,11 @@
       "bytes": 12686
     },
     {
+      "path": "docs/XUANXUE-BENCH.md",
+      "sha256": "e8c7d81a1ac7c14325c9465c073ca8accc9504e9180a1c7008608782cae93c69",
+      "bytes": 7128
+    },
+    {
       "path": "docs/ZIWEI-REVIEW.md",
       "sha256": "f8d4b64155ffdbc1fffe18304d59bf091949dd30f730d3bbeab6fb2e98f25c83",
       "bytes": 4454
@@ -504,8 +529,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "8c2dd91f7072d8b5d00d66d30533e8a119992bff9642712f80f1ee2f9371f528",
-      "bytes": 1381
+      "sha256": "9b5297eb811d90b5159d0f6d3833ebddf198d9a074bb07ec3353721ae63d0ddf",
+      "bytes": 1429
     },
     {
       "path": "plugin.json",
@@ -593,6 +618,31 @@
       "bytes": 3188
     },
     {
+      "path": "scripts/benchmark/charts.js",
+      "sha256": "4ea5a1e2cd57a57bde87bd936e21f80f221f160b6e6836d0137af25aa6d82b42",
+      "bytes": 3423
+    },
+    {
+      "path": "scripts/benchmark/evidence.js",
+      "sha256": "521e25c4a693cb5293c86dc3e44663f4b1738f20a9a666ea23758a214bdcf3aa",
+      "bytes": 3364
+    },
+    {
+      "path": "scripts/benchmark/index.js",
+      "sha256": "0ea921035dfd470761b9ad961d6f329d356e26b27d5f8bdf6c0f2bab2b90278e",
+      "bytes": 2421
+    },
+    {
+      "path": "scripts/benchmark/score.js",
+      "sha256": "3f3bb690878ba49645a4901c5b59108c889a5b073ac12fe7271d872c9765b747",
+      "bytes": 4194
+    },
+    {
+      "path": "scripts/benchmark/suite.js",
+      "sha256": "d57f1c57b34c124adda61ff0bda98cbbb355325981599149cc416cab79358e47",
+      "bytes": 1947
+    },
+    {
       "path": "scripts/build-public-tree.js",
       "sha256": "ed8f8f7090d7f5b7a1f62333514aa8f7a939d8f8ace352894ef9a45398647c81",
       "bytes": 4757
@@ -674,13 +724,13 @@
     },
     {
       "path": "skills/bazi/SKILL.md",
-      "sha256": "6aa0c58b933ce70a75a6af036c7dde77fae76f6eb1f99b0e40023ef1c8dc3563",
-      "bytes": 6007
+      "sha256": "4a9bade366022845b0c59a38b850d173ec5ed3f8a037c85e21d95ee5ded8ca9d",
+      "bytes": 6618
     },
     {
       "path": "skills/bazi/__tests__/analyze.test.js",
-      "sha256": "1543210c43a713682b12130bb068f262bda362cc17e1fc823f836612b3c14737",
-      "bytes": 17125
+      "sha256": "deece8e7ae437520aed703b5dc1dfff8dab434d5e4e419910389901c57b0d328",
+      "bytes": 17837
     },
     {
       "path": "skills/bazi/__tests__/input-contract.test.js",
@@ -689,28 +739,33 @@
     },
     {
       "path": "skills/bazi/__tests__/visuals.test.js",
-      "sha256": "db038441c76e14bb35d5876940947fd2723a9618278549e9d93c01f95cff6d92",
-      "bytes": 4792
+      "sha256": "fdfe4dc276a94d42f1aa12db4ab8854fe5ab7889d12f1e1c7d2d862de53e0ea9",
+      "bytes": 6162
     },
     {
       "path": "skills/bazi/lib/analyze.js",
-      "sha256": "82944629a0ec59fd41fac38d301d1b9801d17f68ab52a37f17e653982459f709",
-      "bytes": 10624
+      "sha256": "76dce22f24caa974573d78cdabcb88a512e5f76d9f2c275b2c20c63987ffe839",
+      "bytes": 10805
     },
     {
       "path": "skills/bazi/lib/report.js",
-      "sha256": "3bcba93a6b24b484eaf771366415e6b56b4b7bde28e0133e6273515c1276908a",
-      "bytes": 4220
+      "sha256": "f817d67047bed872e9ee56f4f9d2d85d10c131131ab9d7de002b6d05ff93eaa9",
+      "bytes": 4465
+    },
+    {
+      "path": "skills/bazi/lib/structure.js",
+      "sha256": "23e65f22bdc1c3d3d8b0dd5fcf549854122f94e2f1c200de67a2e9465d541ce7",
+      "bytes": 1763
     },
     {
       "path": "skills/bazi/lib/visuals/index.js",
-      "sha256": "36d13e931875a4450621719d646bf75686c753fb6666f00d2917253238096c1f",
-      "bytes": 620
+      "sha256": "9030f714bd4763d92afc422e0f5efe001533795a92656b915a2d2f55227f48ae",
+      "bytes": 675
     },
     {
       "path": "skills/bazi/lib/visuals/model.js",
-      "sha256": "a478e91d42eda6a766c1e31402b18015531ba57ea8dcbc6c28648c503fde43f2",
-      "bytes": 3421
+      "sha256": "279f5954b8fb5ea8e1d511b91d8ac2de68245d46542df866cfcd09131d8a2d2b",
+      "bytes": 4677
     },
     {
       "path": "skills/bazi/lib/visuals/mountains.jpg",
@@ -718,24 +773,29 @@
       "bytes": 129639
     },
     {
+      "path": "skills/bazi/lib/visuals/natal.js",
+      "sha256": "7663fca93828edafadf888c052e4bbd21018f0e779c4e46c91e3c453cb09bfb0",
+      "bytes": 2137
+    },
+    {
       "path": "skills/bazi/lib/visuals/page.js",
-      "sha256": "c2d066d4e31740fd1152f24a33ce9d01fa593ec2b106ceb0c8f41db9a723241e",
-      "bytes": 4504
+      "sha256": "0dd3fdd46bbfe539af15de607eb787e089ac22494463d0205b2349d60969808f",
+      "bytes": 5774
     },
     {
       "path": "skills/bazi/lib/visuals/poster.js",
-      "sha256": "02be8b08cf3b70a4791c809e13b7a09b223ce61dfb8dd375b4ff9915dc8e0553",
-      "bytes": 4575
+      "sha256": "e604eae70e12c9e184747471e96e426024f3194fbe5212960e3e882913994867",
+      "bytes": 7155
     },
     {
       "path": "skills/bazi/lib/visuals/viewer.css",
-      "sha256": "13cd8a85c9f5052290e2dd490504b23e1ace0dd7cdea83fd6cab616e908ba9ec",
-      "bytes": 9327
+      "sha256": "6d13f5c853dd320245aec00eaa23fb6c9102fff9ff11dd6155be35dc354825c8",
+      "bytes": 11399
     },
     {
       "path": "skills/bazi/lib/visuals/viewer.js",
-      "sha256": "e8f2f4b8f5ceaf7c62f5652b48a177c116003cbd82295b9f0c0a8076af1d9500",
-      "bytes": 7378
+      "sha256": "1af73239b5b4f68c4005731aa32e5b02191efcb9c4b898a7e389dde567e22f57",
+      "bytes": 7993
     },
     {
       "path": "skills/bazi/methodology.md",
@@ -896,6 +956,11 @@
       "path": "skills/ziwei/templates/report.md",
       "sha256": "8ece68a96f408b8cc0c9ae7eb2d7f3546e7708204186f204a2cf3d7a6143a019",
       "bytes": 784
+    },
+    {
+      "path": "tests/benchmark.test.js",
+      "sha256": "9efa00f648c73e947a304bf99b93bb9e0bb03ae7a18336b05dc53754bdb4faca",
+      "bytes": 7423
     },
     {
       "path": "tests/calendar-comparison.test.js",

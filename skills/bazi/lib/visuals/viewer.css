@@ -138,3 +138,38 @@ dialog p { color: var(--muted); font-size: 14px; margin-top: 14px; }
   #profile { font-size: 12px; }
 }
 @media print { header, .tools, .pager, #target, dialog, #feedback { display: none; } main { width: 100%; } body { print-color-adjust: exact; } }
+nav { display: flex; gap: 24px; border-bottom: 1px solid var(--rule); margin: 8px 0 14px; }
+nav button { min-height: 46px; padding: 0 6px; font-size: 16px; border: 0; border-radius: 0; color: var(--muted); }
+nav [aria-pressed=true] { color: var(--pine); font-weight: bold; box-shadow: 0 3px var(--pine); }
+nav ~ .sheet { margin-top: 0; }
+#natal { padding-bottom: 0; }
+#natal table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+#columns th { width: 12%; font-weight: normal; color: var(--muted); }
+#columns td { padding: 7px 0; line-height: 1.65; vertical-align: top; }
+#columns td:nth-child(4) { background: #edf3e9; }
+#columns tr:nth-child(2), #columns tr:nth-child(5), #columns tr:last-child, #read, .compare { border-top: 1px solid var(--rule); }
+#columns strong { font: bold 34px var(--serif); }
+#columns small { margin-left: 8px; color: var(--muted); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; }
+.compare section + section { border: 0; }
+.compare p { margin-top: 12px; }
+#elements > div, #pairs > div { display: flex; align-items: center; gap: 12px; height: 34px; }
+#elements > div > div, #pairs i { flex: 1; }
+#elements > div > div div, #elements i { height: 6px; background: #edece4; border-radius: 5px; display: block; }
+#elements > div > div div + div { margin-top: 4px; opacity: .65; }
+#elements span { min-width: 52px; text-align: right; }
+#pairs > div { height: 28.33px; }
+#pairs i { height: 1px; background: #d9ddcf; }
+#pairs em { color: var(--cinnabar); font-style: normal; }
+#reasoning p { margin: 8px 0; line-height: 1.8; color: #415851; }
+#reasoning b { margin-right: 1em; color: var(--pine); }
+@media(max-width: 750px) {
+  nav { margin: 3px 0 10px; gap: 14px; }
+  nav button { flex: 1; font-size: 14px; min-height: 40px; }
+  #natal { font-size: clamp(12px,3.45vw,15px); }
+  #columns small { display: block; margin: 0; }
+  #columns strong { font-size: 26px; }
+  .compare { display: block; }
+  .compare section + section { border-top: 1px solid var(--rule); }
+  #pairs > div { gap: 5px; }
+}

@@ -13,6 +13,7 @@ module.exports = {
   ...require('./relation'),
   ...require('./shishen'),
   ...require('./chart'),
+  ...require('./structure'),
   ...require('./marriage'),
   ...require('./domains'),
   format: formatValue,

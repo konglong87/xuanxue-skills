@@ -22,6 +22,7 @@
   "scripts": {
     "test": "jest",
     "test:core": "jest core/",
+    "bench": "node scripts/benchmark/index.js",
     "test:watch": "jest --watch",
     "test:e2e": "node scripts/e2e-smoke.js",
     "test:ci": "npm test -- --runInBand && npm run test:e2e && npm run audit:release && git diff --check",

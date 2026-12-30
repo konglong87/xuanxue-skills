@@ -109,3 +109,29 @@ test('package CLI can generate both files from outside the project', () => {
   expect(fs.existsSync(report.visuals.page)).toBe(true);
   expect(fs.existsSync(report.visuals.image)).toBe(true);
 });
+
+test('the natal view keeps hidden stems, counts and each pair of pillars on its own calendar', () => {
+  const result = analyze({ ...INPUT, birthTime: '23:35', options: { useTrueSolar: false } });
+  const model = chartModel(result);
+  for (const [i, calc] of [result.calculation, result.alternateCalculation].entries()) {
+    const plan = model.plans[i];
+    expect(plan.distribution.map(d => d.visible)).toEqual(Object.values(calc.命盘详情.五行统计.明八字));
+    expect(plan.distribution.map(d => d.hidden)).toEqual(Object.values(calc.命盘详情.五行统计.藏干));
+    for (const p of plan.pillars) {
+      const source = calc.命盘详情.四柱[p.name[0]];
+      expect(p.hidden.map(h => h.label)).toEqual(source.藏干.map(h => `${h.干} ${h.十神}`));
+      expect(p.god).toBe(source.天干十神);
+    }
+    expect(plan.pairs).toHaveLength(6);
+  }
+});
+
+test('natal poster is a separate image and records real relationships, not raw input', () => {
+  const files = writeChart(analyze(INPUT), path.join(tmp, '盘'));
+  const image = fs.readFileSync(files.natal, 'utf8');
+  expect(image).toContain('四柱详盘');
+  expect(image).toContain('甲 正官');
+  expect(image).toContain('相害、相刑');
+  expect(image).not.toMatch(/<script|1991-02-18|09:30|120\.123456/);
+  expect(fs.readFileSync(files.page, 'utf8')).toContain('四柱详盘');
+});

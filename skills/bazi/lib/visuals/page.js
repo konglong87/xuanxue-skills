@@ -4,6 +4,7 @@ const path = require('path');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
 const { poster } = require('./poster');
+const { renderNatal } = require('./natal');
 const { mount } = require('./viewer');
 
 const ICONS = {
@@ -20,7 +21,7 @@ function icon(name) {
 
 function page(model, landscape) {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const code = `(${mount.toString()})(${data}, ${selectView.toString()}, ${poster.toString()});`.replace(
+  const code = `(${mount.toString()})(${data}, ${selectView.toString()}, ${poster.toString()}, ${renderNatal.toString()});`.replace(
     /\r\n?/g,
     '\n',
   );
@@ -33,10 +34,19 @@ function page(model, landscape) {
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#174d43"/><circle cx="25" cy="12" r="3.4" fill="#efc586"/><path d="M4 25 15 12l10 14M16 26l10-8 10 9M10 29h20" stroke="#faf5dc" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>岁序<span>八字命盘</span></div>
 <div class="tools"><button id="settings">${icon('settings')}排盘口径</button><button id="save" class="primary">${icon('save')}保存图片</button></div></header>
-<section class="landscape"><img id="art" alt="" src="${landscape}"><div class="mast"><h1>大运流年<span class="seal">四柱</span></h1><div id="pillars"></div><div id="profile"></div></div></section>
+<section class="landscape"><img id="art" alt="" src="${landscape}"><div class="mast"><h1><span id="title">大运流年</span><span class="seal">四柱</span></h1><div id="pillars"></div><div id="profile"></div></div></section>
 <noscript>请启用 JavaScript 查看交互命盘，或直接打开同目录的 SVG 图片。</noscript>
 <p id="alert" hidden></p>
-<div class="sheet">
+<nav aria-label="命盘视图"><button id="cyclesTab" aria-pressed="true" aria-controls="cycles">大运流年</button><button id="natalTab" aria-pressed="false" aria-controls="natal">四柱详盘</button></nav>
+<div class="sheet" id="natal" hidden>
+<section><table aria-label="四柱详盘"><tbody id="columns"></tbody></table></section>
+<div class="compare">
+<section><div class="heading"><h2>五行分布</h2><span class="hint">明八字 / 藏干</span></div><div id="elements"></div><p class="hint">逐项计数，不加权，不等同于旺衰。</p></section>
+<section><div class="heading"><h2>干支关系</h2><span class="hint">干合不代表合化</span></div><div id="pairs"></div><p class="hint" id="groups"></p></section>
+</div>
+<section id="read"><div class="heading"><h2>结构判读</h2><span class="hint">传统规则 · 非现实预测</span></div><div id="reasoning"></div></section>
+</div>
+<div class="sheet" id="cycles">
 <section><div class="heading"><h2>大运</h2><span class="hint">每十年一运 · 虚岁</span><button id="target">${icon('target')}定位 ${model.target}</button></div>
 <div id="decades" class="grid" role="group" aria-label="选择大运"></div></section>
 <section><div class="heading"><h2>流年</h2><span id="range" class="hint"></span>
@@ -46,6 +56,7 @@ function page(model, landscape) {
 </div>
 <div class="notes"><div id="legend"></div><span>流年以立春为界，大运按起运年份分段。</span></div>
 <details><summary>怎么看这张图？</summary><p id="guide"></p>
+<p>四柱详盘从左至右为年、月、日、时。藏干按本气、中气、余气排列。五行条形上方是明八字，下方是藏干。干支关系中，干合指天干五合，其余为地支关系；空线表示本口径未列关系。</p>
 <p>大运把时间按十年分组，流年是其中的单个年份。点大运换十年，点年份看下方详情。虚岁从出生年算 1 岁。</p>
 <p>十神根据天干与日主的生克、阴阳关系取名；纳音是干支组合的传统名称。与日支关系只比较流年地支和日柱地支，不表示事情一定发生。</p></details>
 <footer>${model.disclaimer} 图中含四柱和年龄，分享前请留意隐私。</footer>

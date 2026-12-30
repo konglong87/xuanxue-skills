@@ -12,6 +12,7 @@ function writeChart(result, directory) {
   return writeChartFiles(directory, {
     'index.html': page(model, art),
     'dayun.svg': poster(selectView(model), art),
+    'natal.svg': poster(selectView(model), art, true),
   });
 }
 module.exports = { writeChart };

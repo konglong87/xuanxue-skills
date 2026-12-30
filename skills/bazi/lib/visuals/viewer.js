@@ -1,6 +1,6 @@
 'use strict';
 // This function is bundled as plain JS into each offline document. No birth data or network calls.
-function mount(model, selectView, poster) {
+function mount(model, selectView, poster, renderNatal) {
   const el = (id) => document.getElementById(id);
   const state = { plan: 0, method: 0, year: model.target };
   const dialog = el('options');
@@ -91,6 +91,7 @@ function mount(model, selectView, poster) {
     el('prev').disabled = index === 0 || (!period && year < method.periods[0].from);
     el('next').disabled = index === method.periods.length - 1 || (!period && year > method.periods.at(-1).to);
     summary();
+    if (state.natal) renderNatal(view, el, node);
     if (focus) el(focus).querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   }
   function step(direction) {
@@ -99,6 +100,17 @@ function mount(model, selectView, poster) {
     const destination = period ? method.periods[index + direction] : method.periods.at(direction > 0 ? 0 : -1);
     if (destination) choose(focusYear(destination));
   }
+  function switchView(natal) {
+    state.natal = natal;
+    el('cycles').hidden = natal;
+    el('natal').hidden = !natal;
+    el('natalTab').setAttribute('aria-pressed', String(natal));
+    el('cyclesTab').setAttribute('aria-pressed', String(!natal));
+    el('title').textContent = el(natal ? 'natalTab' : 'cyclesTab').textContent;
+    if (natal) renderNatal(view, el, node);
+  }
+  el('natalTab').onclick = () => switchView(true);
+  el('cyclesTab').onclick = () => switchView(false);
   el('prev').onclick = () => step(-1);
   el('next').onclick = () => step(1);
   el('target').onclick = () => choose(model.target);
@@ -144,8 +156,8 @@ function mount(model, selectView, poster) {
   }
   el('save').onclick = async () => {
     const selected = view;
-    const name = `大运流年-${selected.flow.year}-${selected.flow.gz}`;
-    const vector = new Blob([poster(selected, el('art').src)], { type: 'image/svg+xml;charset=utf-8' });
+    const name = state.natal ? `四柱详盘-${selected.plan.master}` : `大运流年-${selected.flow.year}-${selected.flow.gz}`;
+    const vector = new Blob([poster(selected, el('art').src, state.natal)], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(vector);
     el('save').disabled = true;
     try {

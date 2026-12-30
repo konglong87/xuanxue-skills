@@ -464,3 +464,15 @@ describe('默认目标年按干支年注入', () => {
     expect(result.calculation.目标流年.年份).toBe(2026);
   });
 });
+
+test('结构证据随日主独立计算，报告逐盘保留反证', () => {
+  const r = analyze({ ...COMPLETE_INPUT, birthTime: '23:30', options: { useTrueSolar: false } });
+  const parts = buildReport(r).结构判读;
+  expect(parts).toHaveLength(2);
+  for (const [i, [chart, record]] of [[r.calculation, r.structure], [r.alternateCalculation, r.alternateStructure]].entries()) {
+    expect(record.日主).toEqual(chart.命盘详情.日主);
+    expect(record.换日).toBe(chart.四柱结果.采用规则.dayBoundary);
+    expect(parts[i].依据与反证).toContainEqual(['反证', record.旺衰.反证.join('、') || '未见']);
+  }
+  expect(r.structure.日主).not.toEqual(r.alternateStructure.日主);
+});

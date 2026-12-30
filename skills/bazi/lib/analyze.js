@@ -1,3 +1,4 @@
+const { structureFor } = require('./structure');
 const { validateBaziInput } = require('../../../core/calendar/bazi-input');
 const { baziChart, ganzhiYearOf } = require('../../../core/calendar');
 const { DISCLAIMER_BASE, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
@@ -223,6 +224,8 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
     calculation,
     alternateCalculation,
     research,
+    structure: structureFor(calculation),
+    alternateStructure: alternateCalculation ? structureFor(alternateCalculation) : null,
     analysisContext,
   };
 }

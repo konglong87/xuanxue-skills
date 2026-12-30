@@ -1,13 +1,37 @@
 'use strict';
-const { shiShen, relation, nayin, wuxingOf } = require('../../../../core/ganzhi');
+const { explanation, structureFor } = require('../structure');
+const { shiShen, relation, ganHe, nayin, wuxingOf } = require('../../../../core/ganzhi');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
 const { deepFreeze } = require('../../../../core/_shared/objects');
 
 const PILLARS = Object.freeze(['年', '月', '日', '时']);
 const COLORS = Object.freeze({ 木: '#317561', 火: '#b4422c', 土: '#925e2d', 金: '#886519', 水: '#35658a' });
 
+function natalFacts(details) {
+  const columns = details.四柱;
+  const counts = details.五行统计;
+  return {
+    pillars: PILLARS.map((key) => {
+      const p = columns[key];
+      return {
+        name: key + '柱', gz: p.干支, god: p.天干十神, sound: p.纳音,
+        elements: [p.天干五行, p.地支五行], polarity: [p.天干阴阳, p.地支阴阳],
+        hidden: p.藏干.map(h => ({ label: `${h.干} ${h.十神}`, element: h.五行, type: h.类型 })),
+      };
+    }),
+    distribution: Object.keys(COLORS).map(name => ({ name, visible: counts.明八字[name], hidden: counts.藏干[name] })),
+    pairs: details.地支关系.map(({ 柱一: a, 柱二: b, 关系: links }) => {
+      const left = columns[a], right = columns[b];
+      const match = ganHe(left.天干, right.天干).成立;
+      return { left: a + ' ' + left.干支, right: b + ' ' + right.干支,
+        label: [...(match ? ['干合'] : []), ...links].join('、') };
+    }),
+    groups: [details.三合.局 || details.三合.半合, details.三会.局].filter(Boolean),
+  };
+}
+
 // Project only calculated fields. Neither the page nor the poster receives the request or the full analysis.
-function projectPlan(chart) {
+function projectPlan(chart, structure = structureFor(chart)) {
   const { 四柱结果: pillars, 起运大运: cycles, 目标流年: target } = chart;
   const [stem, branch] = pillars.日;
   const facts = (gz) => ({
@@ -47,7 +71,8 @@ function projectPlan(chart) {
     solar: pillars.采用规则.useTrueSolar,
     warnings: pillars.真太阳时信息?.临界提示 || [],
     master: stem + wuxingOf(stem),
-    pillars: PILLARS.map((key) => ({ name: key + '柱', gz: pillars[key] })),
+    ...natalFacts(chart.命盘详情),
+    notes: explanation(structure),
     methods,
     years,
   };
@@ -62,7 +87,8 @@ function chartModel(result) {
   ) {
     throw new Error('未取得通过校验的完整命盘，不生成图表');
   }
-  const plans = [result.calculation, result.alternateCalculation].filter(Boolean).map(projectPlan);
+  const plans = [projectPlan(result.calculation, result.structure)];
+  if (result.alternateCalculation) plans.push(projectPlan(result.alternateCalculation, result.alternateStructure));
   return deepFreeze({
     target: result.calculation.目标流年.年份,
     plans,
