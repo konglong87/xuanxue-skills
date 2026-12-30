@@ -16,10 +16,11 @@ const GROUP = process.platform !== 'win32';
 const SIGNALS = { SIGINT: 130, SIGTERM: 143 };
 
 // 只读 --export 的公开投影。最后一行是原题；不拼接相邻题或参考示例。
-function buildPrompt({ instructions }, question) {
+function buildPrompt({ instructions }, question, context) {
   return [
     '请独立完成以下单题。仅依据题面作答，不调用工具，不检索文件或网络。',
     instructions.output, instructions[question.task],
+    ...(context ? [`题面附录（本题确定性排盘记录）：${JSON.stringify(context)}`] : []),
     '只输出有效 JSON，不要 Markdown 代码围栏、推理过程或其他文字。题目：',
     JSON.stringify(question), '',
   ].join('\n');
@@ -140,7 +141,7 @@ async function collect(packet, options) {
       let cwd;
       try {
         cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'xuanxue-bench-'));
-        const result = await invoke(options, cwd, buildPrompt(packet, q), q, active);
+        const result = await invoke(options, cwd, buildPrompt(packet, q, options.context), q, active);
         if (result.row) rows[index] = result.row;
         else console.error(`${q.id}: ${result.error}`);
       } catch {
