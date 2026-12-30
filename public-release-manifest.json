@@ -613,6 +613,11 @@
       "bytes": 151
     },
     {
+      "path": "skills/_shared/qimen-report.js",
+      "sha256": "749ef1ae6c6cb647cf32e3c6b65c6310710de0fa180758782bbcf89c96fe841f",
+      "bytes": 4509
+    },
+    {
       "path": "skills/_shared/report.js",
       "sha256": "cb3f4eeba44deaf9232ae06c767bcfb762d99825b356c0651bd5b3862318e39d",
       "bytes": 1326
@@ -679,8 +684,8 @@
     },
     {
       "path": "skills/love-marriage/lib/analyze.js",
-      "sha256": "59cce6f58a18cf192bcdff1f1d22ddeda9e8652eca32755659d337e9dce303ae",
-      "bytes": 7832
+      "sha256": "c680d61171d240fef2b3aacc2f5b6fa7a5ad7b88a504c315ce4fce20d3c7f465",
+      "bytes": 9237
     },
     {
       "path": "skills/love-marriage/methodology.md",
@@ -759,8 +764,8 @@
     },
     {
       "path": "skills/wealth-career/lib/analyze.js",
-      "sha256": "7e6ea14938016902a6f15bb7e0a809971646bcf36538f43673134c788ab713b1",
-      "bytes": 17569
+      "sha256": "d893a3fbb3a2445e4df4cd1242c076618925747c9a41bdac435888c2c4f6655b",
+      "bytes": 18774
     },
     {
       "path": "skills/wealth-career/lib/industry.js",
@@ -889,8 +894,8 @@
     },
     {
       "path": "tests/report-contract.test.js",
-      "sha256": "1fd6a72085b4ff875805c0a3ccad400fdd96ea212fd856acdb4334f13c467304",
-      "bytes": 3815
+      "sha256": "dab588251e1ca1b7ab3bd84b28ca846d35cfdaf92cc4551c3170687a06572b40",
+      "bytes": 10629
     },
     {
       "path": "tests/routing-contract.test.js",

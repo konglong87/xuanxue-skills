@@ -1,12 +1,12 @@
 const { tenGodStructure } = require('../../../core/ganzhi');
 const { analyze: analyzeBazi } = require('../../bazi/lib/analyze');
 const {
-  normalizeChart,
+  normalizeChart, 地支, 九星, 八门,
   REPORT_CONTRACT: QIMEN_REPORT_CONTRACT,
 } = require('../../qimen/lib/chart');
 const { EVIDENCE_RULES, REDLINES, disclaimerFor, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
 const { INDUSTRY_SYMBOL_SEEDS, OPEN_MAPPING_NOTE } = require('./industry');
-const { standardReport } = require('../../_shared/report');
+const { domainReport, uniquePalace, publicSymbol } = require('../../_shared/qimen-report');
 const { deepFreeze, isPlainObject } = require('../../_shared/lib/objects');
 
 const REPORT_SECTIONS = Object.freeze([
@@ -238,10 +238,20 @@ function palaceCandidate(context, palace) {
   };
 }
 
-function observationItem(id, 名称, status, options = {}) {
+const ITEM_NAMES = Object.freeze({
+  'capital-wu': '戊', 'profit-door': '生门', union: '六合', 'month-command': '月令',
+  industry: '行业', execution: '实干', 'stem-wealth': '干财',
+  'open-door': '开门', 'scenery-door': '景门', 'black-tortoise': '玄武',
+  'geng-tiger': '庚/虎', chiefs: '符使', 'people-stems': '诸干',
+});
+const ITEM_STATUS = Object.freeze({
+  SUPPORTED: 'chart-supported', AMBIGUOUS: 'ambiguous', NEEDS_CONTEXT: 'needs_context', UNSUPPORTED: 'unsupported',
+});
+
+function observationItem(id, status, options = {}) {
   return {
     id,
-    名称,
+    名称: ITEM_NAMES[id],
     status,
     observations: options.observations ?? [],
     problems: options.problems ?? [],
@@ -256,12 +266,13 @@ function palaceObservations(context, field, value, symbol) {
     .map(palace => palaceObservation(context, palace, { 符号: symbol, 来源字段: field }));
 }
 
-function uniqueObservation(id, name, context, field, value, symbol = value) {
+function uniqueObservation(id, context, field, value) {
+  const symbol = ITEM_NAMES[id];
   const observations = palaceObservations(context, field, value, symbol);
   const problems = observations.length === 1
     ? []
     : [`${field}中${symbol}出现 ${observations.length} 次，须唯一确认后才能使用。`];
-  return observationItem(id, name, problems.length === 0 ? 'chart-supported' : 'ambiguous', {
+  return observationItem(id, problems.length === 0 ? ITEM_STATUS.SUPPORTED : ITEM_STATUS.AMBIGUOUS, {
     observations,
     problems,
   });
@@ -274,14 +285,14 @@ function wuItem(context) {
     const count = observations.filter(item => item.来源字段 === field).length;
     return count === 1 ? [] : [`${field}中戊出现 ${count} 次，须唯一确认后才能使用。`];
   });
-  return observationItem('capital-wu', '戊', problems.length === 0 ? 'chart-supported' : 'ambiguous', {
+  return observationItem('capital-wu', problems.length === 0 ? ITEM_STATUS.SUPPORTED : ITEM_STATUS.AMBIGUOUS, {
     observations,
     problems,
   });
 }
 
 function monthCommandItem(chart) {
-  return observationItem('month-command', '月令', 'chart-supported', {
+  return observationItem('month-command', ITEM_STATUS.SUPPORTED, {
     observations: [{
       来源字段: '月令',
       值: chart.月令.value,
@@ -291,16 +302,16 @@ function monthCommandItem(chart) {
   });
 }
 
-function requiredItem(id, name, contexts, limitation) {
-  return observationItem(id, name, 'needs_context', {
+function requiredItem(id, contexts, limitation) {
+  return observationItem(id, ITEM_STATUS.NEEDS_CONTEXT, {
     requiredContext: contexts,
     limitation,
   });
 }
 
 
-function unsupportedItem(id, name, limitation) {
-  return observationItem(id, name, 'unsupported', { limitation });
+function unsupportedItem(id, limitation) {
+  return observationItem(id, ITEM_STATUS.UNSUPPORTED, { limitation });
 }
 
 function markerObservations(context, markerName) {
@@ -327,7 +338,7 @@ function gengTigerItem(context) {
   const problems = categories.flatMap(category => category.observations.length === 1
     ? []
     : [`${category.来源字段}中${category.符号}出现 ${category.observations.length} 次，必须独立唯一确认。`]);
-  return observationItem('geng-tiger', '庚/虎', problems.length === 0 ? 'chart-supported' : 'ambiguous', {
+  return observationItem('geng-tiger', problems.length === 0 ? ITEM_STATUS.SUPPORTED : ITEM_STATUS.AMBIGUOUS, {
     observations,
     problems,
     limitation: '庚天盘、庚地盘、白虎八神与原始虎标记分别保留，不互相等同。',
@@ -354,7 +365,7 @@ function chiefsItem(context) {
     chiefObservation(context, '值使', '值使', '八门'),
   ];
   const problems = candidates.map(item => item.problem).filter(Boolean);
-  return observationItem('chiefs', '符使', problems.length === 0 ? 'chart-supported' : 'ambiguous', {
+  return observationItem('chiefs', problems.length === 0 ? ITEM_STATUS.SUPPORTED : ITEM_STATUS.AMBIGUOUS, {
     observations: candidates.map(item => item.observation),
     problems,
     limitation: '仅定位盘头九星与八门候选，不推导领导支持或协调结果。',
@@ -364,24 +375,24 @@ function chiefsItem(context) {
 function wealthItems(context) {
   return [
     wuItem(context),
-    uniqueObservation('profit-door', '生门', context, '八门', '生', '生门'),
-    uniqueObservation('union', '六合', context, '八神', '六合'),
+    uniqueObservation('profit-door', context, '八门', '生'),
+    uniqueObservation('union', context, '八神', '六合'),
     monthCommandItem(context.chart),
-    requiredItem('industry', '行业', ['用户当前行业或目标岗位', '采用的行业取象符号与来源'], '外部局盘不包含用户行业语境。'),
-    requiredItem('execution', '实干', ['现实市场需求', '平台与资源承载条件'], '实干需要现实机会、平台和需求证据，不能只由局盘确定。'),
-    unsupportedItem('stem-wealth', '干财', '仓内没有日干财、生年财及资源控制深度的确定性算法。'),
+    requiredItem('industry', ['用户当前行业或目标岗位', '采用的行业取象符号与来源'], '外部局盘不包含用户行业语境。'),
+    requiredItem('execution', ['现实市场需求', '平台与资源承载条件'], '实干需要现实机会、平台和需求证据，不能只由局盘确定。'),
+    unsupportedItem('stem-wealth', '仓内没有日干财、生年财及资源控制深度的确定性算法。'),
   ];
 }
 
 function careerItems(context) {
   return [
-    uniqueObservation('open-door', '开门', context, '八门', '开', '开门'),
-    uniqueObservation('scenery-door', '景门', context, '八门', '景', '景门'),
-    uniqueObservation('black-tortoise', '玄武', context, '八神', '玄武'),
+    uniqueObservation('open-door', context, '八门', '开'),
+    uniqueObservation('scenery-door', context, '八门', '景'),
+    uniqueObservation('black-tortoise', context, '八神', '玄武'),
     gengTigerItem(context),
-    requiredItem('industry', '行业', ['用户当前行业或目标岗位', '采用的行业取象符号与来源'], '外部局盘不包含岗位适配语境。'),
+    requiredItem('industry', ['用户当前行业或目标岗位', '采用的行业取象符号与来源'], '外部局盘不包含岗位适配语境。'),
     chiefsItem(context),
-    unsupportedItem('people-stems', '诸干', 'qimen DTO 不含起局年干、月干、时干；不得以出生八字干支替代。'),
+    unsupportedItem('people-stems', 'qimen DTO 不含起局年干、月干、时干；不得以出生八字干支替代。'),
   ];
 }
 
@@ -433,27 +444,42 @@ function analyze(input, options) {
   };
 }
 
-function toStandardReport(result) {
-  if (!result || result.status !== 'ready') {
-    return standardReport({
-      status: result?.status || 'needs_input',
-      input: result?.input,
-      missing: result?.missing || [],
-      questions: result?.questions || [],
-      boundaries: result?.analysisContext?.报告契约?.disclaimer || [],
-    });
+function publicObservation({ 来源字段, 值, 角色, 盘头值, 候选宫位, 符号, 宫位 }) {
+  if (来源字段 === '月令') return 地支.includes(值) ? { 来源字段, 值 } : null;
+  if (角色 === '值符' || 角色 === '值使') {
+    const allowed = 角色 === '值符' ? 九星 : 八门;
+    const field = 角色 === '值符' ? '九星' : '八门';
+    if (!allowed.includes(盘头值) || 来源字段 !== field) return null;
+    const palace = uniquePalace(候选宫位);
+    return palace && { 角色, 盘头值, 来源字段, 候选宫位: [palace] };
   }
-  return standardReport({
-    input: result.bazi.input,
-    calculated: [result.wealthCareerSignals, result.alternateWealthCareerSignals].filter(Boolean),
-    evidence: [
-      ...result.analysisContext.报告契约.evidenceRules,
-      result.bazi.research?.一致性校验 || null,
-      ...(result.bazi.research?.证据包 || []),
-    ].filter(Boolean),
+  return publicSymbol(来源字段, 符号, 宫位);
+}
+
+function publicItems(items) {
+  return items.flatMap(({ id, status, observations }) => {
+    if (typeof id !== 'string' || !Object.hasOwn(ITEM_NAMES, id)) return [];
+    if (!Object.values(ITEM_STATUS).includes(status)) return [];
+    const confirmed = status === ITEM_STATUS.SUPPORTED ? observations.map(publicObservation) : [];
+    const invalid = confirmed.includes(null);
+    return [{
+      id, 名称: ITEM_NAMES[id], status: invalid ? ITEM_STATUS.AMBIGUOUS : status,
+      observations: invalid ? [] : confirmed,
+    }];
+  });
+}
+
+function projectQimen({ 财富七项, 事业七项 }) {
+  return { 财富七项: publicItems(财富七项), 事业七项: publicItems(事业七项) };
+}
+
+function toStandardReport(result) {
+  return domainReport(result, {
+    main: result?.wealthCareerSignals,
+    alternate: result?.alternateWealthCareerSignals,
+    projectReady: projectQimen,
     interpretation: ['事业与财运信号只形成待核验假设，不代表职位、收益或必然适职。'],
     actions: ['结合工作反馈、项目结果和收支记录逐项核验。'],
-    boundaries: result.analysisContext.报告契约.disclaimer,
   });
 }
 

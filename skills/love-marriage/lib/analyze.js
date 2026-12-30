@@ -2,12 +2,12 @@ const { marriageSignals } = require('../../../core/ganzhi/domains');
 const { hehun } = require('../../../core/ganzhi/marriage');
 const { analyze: analyzeBazi } = require('../../bazi/lib/analyze');
 const {
-  normalizeChart,
+  normalizeChart, 天干,
   REPORT_CONTRACT: QIMEN_REPORT_CONTRACT,
 } = require('../../qimen/lib/chart');
 const { EVIDENCE_RULES, REDLINES, disclaimerFor, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
 const { deepFreeze, isPlainObject } = require('../../_shared/lib/objects');
-const { standardReport } = require('../../_shared/report');
+const { domainReport, publicPalace, uniquePalace, publicSymbol } = require('../../_shared/qimen-report');
 const REPORT_SECTIONS = Object.freeze([
   '输入与口径',
   '八字婚恋信号',
@@ -195,27 +195,52 @@ function analyze(input, options) {
   };
 }
 
+function publicLocations({ 天盘, 地盘 }) {
+  const heaven = uniquePalace(天盘);
+  const earth = uniquePalace(地盘);
+  return heaven && earth ? { 天盘: [heaven], 地盘: [earth] } : null;
+}
+
+function publicPair({ 日干层, 所合干层, 宫位 }) {
+  const validLayers = (日干层 === '天盘' && 所合干层 === '地盘')
+    || (日干层 === '地盘' && 所合干层 === '天盘');
+  const palace = publicPalace(宫位);
+  return validLayers && palace ? { 日干层, 所合干层, 宫位: palace } : null;
+}
+
+function publicPairing(pairing, label) {
+  const { 日干, 所合之干, 状态 } = pairing;
+  if (!天干.includes(日干) || !天干.includes(所合之干)) return { ...label, 状态: '不足' };
+  const stems = { ...label, 日干, 所合之干 };
+  if (!['同宫', '分宫'].includes(状态)) return { ...stems, 状态: '不足' };
+  const 日干宫位 = publicLocations(pairing.日干宫位);
+  const 所合之干宫位 = publicLocations(pairing.所合之干宫位);
+  const 同宫组合 = pairing.同宫组合.map(publicPair);
+  if (!日干宫位 || !所合之干宫位 || 同宫组合.includes(null)) return { ...stems, 状态: '不足' };
+  return { ...stems, 状态, 日干宫位, 所合之干宫位, 同宫组合 };
+}
+
+function projectQimen(qimen, labels) {
+  const { 六合宫, 六害观察 } = qimen;
+  const union = 六合宫.状态 === '已确认' && uniquePalace(六合宫.候选);
+  return {
+    干合宫位: publicPairing(qimen.干合宫位, labels.main),
+    另一派干合宫位: labels.alternate && publicPairing(qimen.另一派干合宫位, labels.alternate),
+    六合宫: union ? { 状态: '已确认', 候选: [union] } : { 状态: '不足' },
+    六害观察: 六害观察.flatMap(({ 名称, 来源字段, 宫位 }) => {
+      const signal = publicSymbol(来源字段, 名称, 宫位);
+      return signal ? [{ 名称, 来源字段, 宫位: signal.宫位 }] : [];
+    }),
+  };
+}
+
 function toStandardReport(result) {
-  if (!result || result.status !== 'ready') {
-    return standardReport({
-      status: result?.status || 'needs_input',
-      input: result?.input,
-      missing: result?.missing || [],
-      questions: result?.questions || [],
-      boundaries: result?.analysisContext?.报告契约?.disclaimer || [],
-    });
-  }
-  return standardReport({
-    input: result.bazi.input,
-    calculated: [result.marriageSignals, result.alternateMarriageSignals].filter(Boolean),
-    evidence: [
-      ...result.analysisContext.报告契约.evidenceRules,
-      result.bazi.research?.一致性校验 || null,
-      ...(result.bazi.research?.证据包 || []),
-    ].filter(Boolean),
+  return domainReport(result, {
+    main: result?.marriageSignals,
+    alternate: result?.alternateMarriageSignals,
+    projectReady: projectQimen,
     interpretation: ['婚恋信号只形成互动倾向与现实核验假设。'],
     actions: ['结合真实互动记录核对期待、边界和沟通方式。'],
-    boundaries: result.analysisContext.报告契约.disclaimer,
   });
 }
 
