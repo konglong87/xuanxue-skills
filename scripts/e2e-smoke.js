@@ -76,6 +76,8 @@ function verifyChartExport() {
     const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18' }), ['--chart', dir]);
     check('baziCli', () => assert.equal(chart.status, 0));
     const { visuals, calculation } = JSON.parse(chart.stdout);
+    check('baziCli', () => assert.match(fs.readFileSync(visuals.report, 'utf8'), /原局与岁运/));
+    check('baziCli', () => assert.match(fs.readFileSync(visuals.text, 'utf8'), /反证/));
     const natal = fs.readFileSync(visuals.natal, 'utf8');
     check('baziCli', () => assert.ok(natal.includes('四柱详盘') && !natal.includes('1991-02-18')));
     for (const file of [visuals.image, visuals.page]) {
@@ -111,7 +113,9 @@ function verifyPackageCharts() {
       } else {
         check(category, () => assert.equal(report.variants[0].compatibility.跨盘四柱.length, 16));
       }
-      const { page, image } = report.visuals;
+      const { page, image, report: reading, text } = report.visuals;
+      check(category, () => assert.match(fs.readFileSync(reading, 'utf8'), /打开交互盘/));
+      check(category, () => assert.doesNotMatch(fs.readFileSync(text, 'utf8'), /1991-02-18|1993-07-22|undefined/));
       const html = fs.readFileSync(page, 'utf8'), svg = fs.readFileSync(image, 'utf8');
       check(category, () => assert.match(html, /Content-Security-Policy/));
       check(category, () => assert.match(svg, /^<svg/));

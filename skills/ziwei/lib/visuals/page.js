@@ -1,6 +1,5 @@
 'use strict';
-const fs = require('fs');
-const path = require('path');
+const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
 const { poster } = require('./poster');
@@ -17,7 +16,7 @@ function page(model) {
     /\r\n?/g,
     '\n',
   );
-  const css = fs.readFileSync(path.join(__dirname, 'viewer.css'), 'utf8').replace(/\r\n?/g, '\n');
+  const css = viewerStyles(__dirname);
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src ${digest(css)}; script-src ${digest(code)}; base-uri 'none'; form-action 'none'">
@@ -25,6 +24,7 @@ function page(model) {
 <body><main>
 <header><h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#164940"/><g fill="#ffe6a7" stroke="#ffe6a7"><path d="m7 16 6-5 6 7 6-1 6 2-2 8-6-2 2-8" fill="none"/><circle cx="7" cy="16" r="1.5"/><circle cx="13" cy="11" r="1.4"/><circle cx="19" cy="18" r="1.5"/><circle cx="25" cy="17" r="1"/><circle cx="31" cy="19" r="1"/><circle cx="29" cy="27" r="1"/><circle cx="23" cy="25" r="1"/></g></svg>紫微斗数<span>十二宫星盘</span></h1>
 <button id="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存高清 PNG</button></header>
+${readingLink(model.target)}
 <noscript>请开启 JavaScript，或直接打开同目录的 ziwei.svg 查看静态命盘。</noscript>
 <div class="layout">
 <div id="board"></div>

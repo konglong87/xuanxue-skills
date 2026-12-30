@@ -53,6 +53,8 @@ function buildReport(result) {
         另一派完整命盘: result.alternateCalculation,
         起运大运: cycles,
         目标流年: calculation.目标流年,
+        岁运对照: result.layers,
+        另一派岁运对照: result.alternateLayers,
       },
       依据: '大运顺逆取年干阴阳与性别，起运保留既定折算口径。',
       可供判读: '阶段信息用于提出窗口与风险假设，不直接断言具体事件。',

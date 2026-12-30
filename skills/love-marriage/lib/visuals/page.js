@@ -1,7 +1,6 @@
 'use strict';
 
-const fs = require('node:fs');
-const path = require('node:path');
+const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
 const { createHash } = require('node:crypto');
 const { PILLARS } = require('../../../../core/ganzhi/compatibility');
 const { escape: e, COLORS } = require('./model');
@@ -80,11 +79,12 @@ function sheet(model, view, index, svg) {
 function page(model, posters) {
   const js = `(${mount.toString()})(${bindChartExport.toString()});`.replace(/\r\n?/g, '\n');
   const colors = Object.values(COLORS).map(color => `.${colorClass(color)}{color:${color}}`).join('');
-  const css = fs.readFileSync(path.join(__dirname, 'viewer.css'), 'utf8').replace(/\r\n?/g, '\n') + colors;
+  const css = viewerStyles(__dirname) + colors;
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'sha256-${sha(css)}'; script-src 'sha256-${sha(js)}'; base-uri 'none'; form-action 'none'">
   <title>婚恋合盘 · 岁序</title><style>${css}</style></head><body><main>
   <header><div class="brand">岁序 <span>双人命盘</span></div><button id="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存 PNG</button></header>
+${readingLink(model.year)}
   <div class="hero"><svg aria-hidden="true" viewBox="0 0 1024 256">${landscape()}</svg><h1>婚恋合盘<span>四柱</span></h1><p>甲乙对照　·　${e(model.year)} ${e(model.views[0].annual)}年</p></div>
   <noscript>请启用 JavaScript 切换视图和保存图片。</noscript>
   <div class="paper">${switches(model)}${model.views.map((v, i) => sheet(model, v, i, posters[i])).join('')}

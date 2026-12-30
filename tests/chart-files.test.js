@@ -25,3 +25,15 @@ test('rejects path traversal and cleans up partial output on failed writes', () 
   expect(() => writeChartFiles(dir, files)).toThrow('disk');
   expect(fs.readdirSync(root)).toEqual([]);
 });
+
+test('a failed report write removes the two charts and leaves no orphaned report', () => {
+  const dest = path.join(root, 'report');
+  expect(() => writeChartFiles(dest, { ...files, 'report.md': 'incomplete' })).toThrow();
+  const original = fs.writeFileSync;
+  jest.spyOn(fs, 'writeFileSync').mockImplementation((fd, data) => {
+    if (data === 'last') throw Error('disk');
+    return original(fd, data);
+  });
+  expect(() => writeChartFiles(dest, { ...files, 'report.html': 'html', 'report.md': 'last' })).toThrow('disk');
+  expect(fs.readdirSync(root)).toEqual([]);
+});

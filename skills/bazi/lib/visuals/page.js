@@ -1,6 +1,5 @@
 'use strict';
-const fs = require('fs');
-const path = require('path');
+const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
 const { poster } = require('./poster');
@@ -27,7 +26,7 @@ function page(model, landscape) {
     '\n',
   );
   const digest = createHash('sha256').update(code).digest('base64');
-  const css = fs.readFileSync(path.join(__dirname, 'viewer.css'), 'utf8');
+  const css = viewerStyles(__dirname);
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; base-uri 'none'; form-action 'none'">
@@ -35,6 +34,7 @@ function page(model, landscape) {
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#174d43"/><circle cx="25" cy="12" r="3.4" fill="#efc586"/><path d="M4 25 15 12l10 14M16 26l10-8 10 9M10 29h20" stroke="#faf5dc" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>岁序<span>八字命盘</span></div>
 <div class="tools"><button id="settings">${icon('settings')}排盘口径</button><button id="save" class="primary">${icon('save')}保存图片</button></div></header>
+${readingLink(model.target)}
 <section class="landscape"><img id="art" alt="" src="${landscape}"><div class="mast"><h1><span id="title">大运流年</span><span class="seal">四柱</span></h1><div id="pillars"></div><div id="profile"></div></div></section>
 <noscript>请启用 JavaScript 查看交互命盘，或直接打开同目录的 SVG 图片。</noscript>
 <p id="alert" hidden></p>
@@ -54,6 +54,8 @@ function page(model, landscape) {
 <div class="pager"><button id="prev" aria-label="上一步大运">${icon('prev')}</button><button id="next" aria-label="下一步大运">${icon('next')}</button></div></div>
 <div id="years" class="grid" role="group" aria-label="选择流年"></div></section>
 <div id="focus" aria-live="polite"></div>
+<section id="layers"><div class="heading"><h2>岁运对照</h2><span class="hint" id="layerYear"></span></div>
+<div id="layerLinks"></div><div id="formations"></div><p id="layerNote" class="hint"></p></section>
 </div>
 <div class="notes"><div id="legend"></div><span>流年以立春为界，大运按起运年份分段。</span></div>
 <details><summary>怎么看这张图？</summary><p id="guide"></p>

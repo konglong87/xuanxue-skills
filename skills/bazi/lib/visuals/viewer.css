@@ -173,3 +173,10 @@ nav ~ .sheet { margin-top: 0; }
   .compare section + section { border-top: 1px solid var(--rule); }
   #pairs > div { gap: 5px; }
 }
+.sheet #layers { padding-bottom: 0; border: 0; }
+#layerLinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 0 36px; }
+#layerLinks div { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+#layerLinks b { font-size: .93em; color: var(--cinnabar); font-weight: 500; }
+#formations p { margin-top: 10px; padding: 10px 14px; background: #edf3e9; border-radius: 6px; }
+#layerNote { margin-top: 12px; line-height: 1.7; }
+@media(max-width: 480px) { #layers { font-size: 13px; } #layers .heading { flex-wrap: wrap; } }

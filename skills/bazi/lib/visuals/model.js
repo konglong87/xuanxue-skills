@@ -1,10 +1,10 @@
 'use strict';
 const { explanation, structureFor } = require('../structure');
-const { shiShen, relation, ganHe, nayin, wuxingOf } = require('../../../../core/ganzhi');
+const { makeProjection } = require('../layers');
+const { PILLARS, shiShen, relation, ganHe, nayin, wuxingOf } = require('../../../../core/ganzhi');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
 const { deepFreeze } = require('../../../../core/_shared/objects');
 
-const PILLARS = Object.freeze(['年', '月', '日', '时']);
 const COLORS = Object.freeze({ 木: '#317561', 火: '#b4422c', 土: '#925e2d', 金: '#886519', 水: '#35658a' });
 
 function natalFacts(details) {
@@ -42,9 +42,17 @@ function projectPlan(chart, structure = structureFor(chart)) {
     links: relation(branch, gz[1]),
   });
   const years = {};
+  const project = makeProjection(chart);
+  // A year may belong to different decades under the two methods. Never cache by year alone.
+  const overlays = {};
+  function record(period, flow) {
+    const key = `${period || ''}:${flow.干支}`;
+    overlays[key] ??= project(period, flow.干支);
+  }
   const methods = cycles.起运流派.map((school) => {
     const periods = school.大运.map((p) => {
       for (const flow of p.流年) {
+        record(p.干支, flow);
         years[flow.年份] = { ...facts(flow.干支), year: flow.年份, age: flow.虚岁 };
       }
       return {
@@ -59,6 +67,7 @@ function projectPlan(chart, structure = structureFor(chart)) {
     return { label: school.折算法, direction: school.顺排 ? '顺排' : '逆排', periods };
   });
   const age = target.年份 - cycles.起运流派[0].出生年份 + 1;
+  if (age > 0) record(null, target);
   years[target.年份] = {
     ...facts(target.干支),
     year: target.年份,
@@ -74,6 +83,7 @@ function projectPlan(chart, structure = structureFor(chart)) {
     ...natalFacts(chart.命盘详情),
     notes: explanation(structure),
     methods,
+    overlays,
     years,
   };
 }
@@ -114,6 +124,7 @@ function selectView(model, state = {}) {
     plan,
     method,
     period,
+    overlay: plan.overlays[`${period?.gz || ''}:${flow.gz}`] ?? null,
     note,
     flow,
     years: period ? period.years.map((year) => plan.years[year]) : [],

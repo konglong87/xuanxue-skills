@@ -23,7 +23,8 @@ afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
 test('写入离线图页，脚本和样式哈希匹配，所有视图仅含展示字段', () => {
   const paths = writeChart({ ...result, input: { personA, personB, note: '个人隐私标记' } }, dir);
-  expect(paths).toEqual({ page: path.join(dir, 'index.html'), image: path.join(dir, 'pair.svg') });
+  expect(paths).toEqual({ page: path.join(dir, 'index.html'), image: path.join(dir, 'pair.svg'),
+    report: path.join(dir, 'report.html'), text: path.join(dir, 'report.md') });
   const html = fs.readFileSync(paths.page, 'utf8');
   const svg = fs.readFileSync(paths.image, 'utf8');
   expect(html).toContain("default-src 'none'");

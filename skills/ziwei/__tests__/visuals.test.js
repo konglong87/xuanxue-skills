@@ -97,7 +97,8 @@ test('offline output has hashed CSP, scriptless SVG, no raw birth inputs and no 
   const directory = path.join(tmp, '星 盘');
   const source = report();
   const paths = writeChart(source, directory);
-  expect(paths).toEqual({ page: path.join(directory, 'index.html'), image: path.join(directory, 'ziwei.svg') });
+  expect(paths).toEqual({ page: path.join(directory, 'index.html'), image: path.join(directory, 'ziwei.svg'),
+    report: path.join(directory, 'report.html'), text: path.join(directory, 'report.md') });
   const html = fs.readFileSync(paths.page, 'utf8');
   const svg = fs.readFileSync(paths.image, 'utf8');
   for (const tag of ['style', 'script']) {

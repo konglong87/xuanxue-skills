@@ -70,6 +70,19 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
       view.hasAlternate ? `换日分歧：当前按 ${plan.boundary}，可在「排盘口径」切换对照盘。` : '',
     ].join(' ');
   }
+  function showLayers() {
+    const { flow, overlay, period, note } = view;
+    el('layerYear').textContent = `${period ? period.gz + '大运' : note} · ${flow.year} ${flow.gz}`;
+    el('layerLinks').replaceChildren(...(overlay?.links || []).map(([a, b, label]) => {
+      const row = node('div');
+      row.append(node('span', a), node('b', label), node('span', b));
+      return row;
+    }));
+    el('formations').replaceChildren(...(overlay?.groups || []).map(text => node('p', text)));
+    el('layerNote').textContent = overlay
+      ? `核对 ${overlay.count} 组柱位，仅列有标记的关系。${overlay.links.length ? '' : '未见所列合冲刑害等关系。'}三合、三会只列原局之外新凑齐的三支，不表示必然合化。`
+      : '目标年早于出生年，不对照个人岁运。';
+  }
   function choose(year, focus) {
     state.year = year;
     view = selectView(model, state);
@@ -91,6 +104,7 @@ function mount(bindChartExport, model, selectView, poster, renderNatal) {
     el('prev').disabled = index === 0 || (!period && year < method.periods[0].from);
     el('next').disabled = index === method.periods.length - 1 || (!period && year > method.periods.at(-1).to);
     summary();
+    showLayers();
     if (state.natal) renderNatal(view, el, node);
     if (focus) el(focus).querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   }

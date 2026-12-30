@@ -1,3 +1,4 @@
+const { targetLayers } = require('./layers');
 const { structureFor } = require('./structure');
 const { validateBaziInput } = require('../../../core/calendar/bazi-input');
 const { baziChart, ganzhiYearOf } = require('../../../core/calendar');
@@ -224,6 +225,8 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
     calculation,
     alternateCalculation,
     research,
+    layers: targetLayers(calculation),
+    alternateLayers: alternateCalculation ? targetLayers(alternateCalculation) : null,
     structure: structureFor(calculation),
     alternateStructure: alternateCalculation ? structureFor(alternateCalculation) : null,
     analysisContext,
