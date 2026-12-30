@@ -15,6 +15,8 @@ description: Use when the user supplies 出生资料 and an explicit 婚恋问�
 
 ## 双人合盘与图页
 
+仅限双人模式。有私有附件能力且用户未要求纯文字时，默认一次计算同时交付图文报告 `visuals.report`、交互盘 `visuals.page`、结果图 `visuals.image` 和文字版 `visuals.text`，核验后优先展示报告链接和图片。不要把完整 JSON 当作用户报告。若只需交付附件，不需要模型再判读，可用本技能绝对路径 `scripts/calculate.js --deliver "<新目录>"` 从 stdin 读取同一 JSON；成功只返回状态与路径。需要核对结构化证据时用 `--chart`，不重复排盘。静态报告以原始请求为准，避免把切换后的视图当作报告原始口径。
+
 询问两个人的合婚、相处或婚恋合盘图时，先确认双方同意使用资料。用本技能 `lib/analyze.js` 的 `analyze({ personA, personB, targetYear })`，不要把两人合成一个八字，也不要让甲乙顺序代表性别。每一方独立传 `birthDate`（公历）、`birthTime`（当地民用时）、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`（male/female），可各设 `options.dayBoundary`（23:00 或 00:00）及 `options.useTrueSolar`。共同的 `targetYear` 写在顶层，省略时披露 `targetYearSource`，流年以立春为界。外部奇门局只用于单人流程，不能推定同一个局代表双方。
 
 1. 只要出现 `personA` 或 `personB` 就走双人模式。缺一方也不回退单人；`needs_input` 时按 `questions` 一次问全，区分甲乙，不判读、不出图。只在 `ready` 且 `analysisContext.一致性校验` 双方均为 `passed` 时继续。

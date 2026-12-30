@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.4.0",
+  "projectVersion": "0.4.1",
   "currentSkills": [
     "bazi",
     "palm",
@@ -26,6 +26,12 @@
         "https://docs.anthropic.com/en/docs/claude-code/slash-commands"
       ],
       "evidence": [
+        {
+          "type": "runtime",
+          "status": "passed",
+          "checkedAt": "2026-12-30",
+          "detail": "Claude Code CLI 2.1.358 经本机 Router，临时会话仅放行一条固定示例命令，调用项目安装的 bazi --deliver；五个文件和两套晚子时日时柱核对通过。限指定命令的集成验收，不代表自然语言自主路由或其他宿主已验证。"
+        },
         {
           "type": "discovery",
           "status": "passed",

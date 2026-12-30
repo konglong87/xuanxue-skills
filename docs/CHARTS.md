@@ -9,6 +9,19 @@
 - **对照规则**：「排盘口径」可切换时辰与分钟起运折算；23 点与零点换日实际产生不同盘时可切换两套命盘。换日结果相同则禁用该选择。出生时间靠近时辰边界时先核实原始资料。
 - **保存与分享**：本地直接打开 `index.html`，按当前视图「保存图片」导出 2160 × 2880 PNG。浏览器不支持转换时退回 SVG。如果聊天预览屏蔽脚本，下载 HTML 在完整浏览器打开，或直接打开 `dayun.svg`。后者固定为初始目标年和第一种折算法。
 
+## 一次生成整套文件
+
+```sh
+node scripts/agent-install/cli.js deliver --skill bazi --out ./chart-output/reading < birth.json
+```
+
+支持 `bazi`、`ziwei`、`love-marriage`（双人）。已安装技能对应 `node "<技能目录>/scripts/calculate.js" --deliver "<新的私有目录>"`，由 stdin 输入。成功返回 `status: ready` 和 `visuals` 路径；缺资料返回缺项和问题，不回显已填资料，不创建目录。`chart` / `--chart` 生成相同文件并保留完整分析 JSON，适合需要结构化字段的宿主。无参数调用技能脚本仍然不写文件。
+
+- `visuals.report` 是无脚本的 `report.html`，图片内嵌，可以单独阅读、打印或用浏览器另存 PDF；`visuals.text` 是同一份文字的 `report.md`。
+- `visuals.page` 是 `index.html`。报告与交互页相互链接，保留同一文件夹即可往返。报告对应最初请求，交互页切换时不会改写静态报告。
+- `visuals.image` 是默认 SVG；八字另有 `visuals.natal`。移动端优先从报告或交互页阅读。不要公开含有命盘的文件夹。
+- [岁运对照](BAZI-LAYERS.md)按换日分盘、折算方法、所选年分别取值。出生前不展示个人岁运对照，未起运或超范围不借用最近大运。
+
 ## 三类图页
 
 | `chart --skill` | 交互方式 | 初始结果图 |

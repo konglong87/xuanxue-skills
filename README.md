@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.0" src="https://img.shields.io/badge/version-v0.4.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.4.1" src="https://img.shields.io/badge/version-v0.4.1-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -92,24 +92,24 @@
 
 对 Agent 说：**「排完八字后，把目标年的大运和十年流年画出来，给我图片和可切换年份的页面。」**
 
-完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、四柱详盘两张 SVG 结果图和一个离线 HTML。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
+完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、四柱详盘两张 SVG 结果图、交互页面、图文报告和 Markdown 正文。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
 
 本地运行（以下为虚构示例，输出目录须为新目录）：
 
 ```sh
-printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js chart --out ./chart-output/demo
+printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js deliver --out ./chart-output/demo
 ```
 
-用浏览器打开 `chart-output/demo/index.html`，或者直接看 `dayun.svg`、`natal.svg`。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
+用浏览器打开 `chart-output/demo/report.html` 读图文报告，可打印或另存为 PDF。点击“打开交互盘”进入 `index.html`，切换年份查看[原局、大运和流年关系](docs/BAZI-LAYERS.md)，或者直接看 `dayun.svg`、`natal.svg`。`deliver` 成功时只返回状态与文件路径，`chart` 额外返回完整计算 JSON。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
 
 还可以说「给我紫微十二宫图，标出今年的四化」或「把双方的四柱放在一起，让我点开看每组关系」。本地入口：
 
 ```sh
-node scripts/agent-install/cli.js chart --skill ziwei --out ./chart-output/stars < birth.json
-node scripts/agent-install/cli.js chart --skill love-marriage --out ./chart-output/pair < pair.json
+node scripts/agent-install/cli.js deliver --skill ziwei --out ./chart-output/stars < birth.json
+node scripts/agent-install/cli.js deliver --skill love-marriage --out ./chart-output/pair < pair.json
 ```
 
-`birth.json` 可用上面的示例；`pair.json` 是 `{ "personA": <甲方出生对象>, "personB": <乙方出生对象>, "targetYear": 2026 }`，双方同意后再使用。详见[数据示例](docs/CHARTS.md)、[八字规则与反证](docs/BAZI-RULES.md)、[紫微限年对照](docs/ZIWEI-ADVANCED.md)。开发者用 `npm run bench` 自测 [Xuanxue-Bench](docs/XUANXUE-BENCH.md) 评分器，不代表模型实测成绩。
+`birth.json` 可用上面的示例；`pair.json` 是 `{ "personA": <甲方出生对象>, "personB": <乙方出生对象>, "targetYear": 2026 }`，双方同意后再使用。详见[数据示例](docs/CHARTS.md)、[八字规则与反证](docs/BAZI-RULES.md)、[紫微限年对照](docs/ZIWEI-ADVANCED.md)。开发者用 `npm run bench` 自测 [Xuanxue-Bench](docs/XUANXUE-BENCH.md) 评分器。另见[串行采集与首轮真实盲测](docs/BENCH-COLLECT.md)，实测与评分器自测分开记录。
 
 ## 为什么不是普通提示词
 

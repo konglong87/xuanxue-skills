@@ -31,7 +31,7 @@ describe('explicit versioned release contracts', () => {
     expect(() => validateManifest(manifestFor(version, CURRENT_SKILLS))).toThrow(/5 个链接/);
   });
 
-  test.each(['0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.4.0'])('requires all six skills for %s', version => {
+  test.each(['0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.4.0', '0.4.1'])('requires all six skills for %s', version => {
     const manifest = manifestFor(version, CURRENT_SKILLS);
     expect(assertManifestInstallation(manifest, OPTIONS)).toBe(manifest);
     expect(publishedSkillsForVersion(version)).toEqual(CURRENT_SKILLS);
@@ -43,7 +43,7 @@ describe('explicit versioned release contracts', () => {
     Object.values(PUBLISHED_SKILLS_BY_VERSION).forEach(skills => expect(Object.isFrozen(skills)).toBe(true));
   });
 
-  test.each(['0.1.2', '0.1.99', '0.2.2', '0.3.4', '0.4.1', '1.0.0', '0.3.1-rc.1',
+  test.each(['0.1.2', '0.1.99', '0.2.2', '0.3.4', '0.4.2', '1.0.0', '0.3.1-rc.1',
     '__proto__', 'constructor', '../../outside', '0.3.1/../../outside'])('rejects unknown version %s', version => {
     expect(() => validateManifest(manifestFor(version))).toThrow(/version 不受支持/);
   });
