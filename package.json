@@ -20,12 +20,13 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "jest",
-    "test:core": "jest core/",
+    "test": "jest --runInBand",
+    "test:core": "jest --runInBand core/",
     "bench": "node scripts/benchmark/index.js",
-    "test:watch": "jest --watch",
+    "test:watch": "jest --runInBand --watch",
     "test:e2e": "node scripts/e2e-smoke.js",
-    "test:ci": "npm test -- --runInBand && npm run test:e2e && npm run audit:release && git diff --check",
+    "bench:collect": "node scripts/benchmark/collect.js",
+    "test:ci": "npm test && npm run test:e2e && npm run audit:release && git diff --check",
     "audit:release": "node scripts/audit-release.js"
   },
   "devDependencies": {

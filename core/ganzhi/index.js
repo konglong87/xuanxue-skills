@@ -14,6 +14,7 @@ module.exports = {
   ...require('./shishen'),
   ...require('./chart'),
   ...require('./structure'),
+  ...require('./layers'),
   ...require('./marriage'),
   compatibility: require('./compatibility').compatibility,
   ...require('./domains'),

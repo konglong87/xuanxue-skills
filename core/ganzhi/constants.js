@@ -51,7 +51,10 @@ const NAYIN = Object.fromEntries(
   JIAZI.map((ganzhi, index) => [ganzhi, NAYIN_PAIRS[Math.floor(index / 2)]]),
 );
 
+const PILLARS = Object.freeze(['年', '月', '日', '时']);
+
 module.exports = {
+  PILLARS,
   TIANGAN,
   DIZHI,
   JIAZI,

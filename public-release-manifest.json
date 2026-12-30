@@ -243,6 +243,11 @@
       "bytes": 5779
     },
     {
+      "path": "core/ganzhi/__tests__/layers.test.js",
+      "sha256": "c264223e05251ea215c64879a07b187bf61b3d1f3e93442bb3a5afc94ecf97e1",
+      "bytes": 4202
+    },
+    {
       "path": "core/ganzhi/__tests__/marriage.test.js",
       "sha256": "fb50ca7d1806d9bb6c2d07de8bc4af455dd2a0a5c558fa5b6adb768c2a7df401",
       "bytes": 1360
@@ -269,18 +274,18 @@
     },
     {
       "path": "core/ganzhi/chart.js",
-      "sha256": "e5a3526cecd198e2663eb89032ee1432305b95c737885d7d0f3e26b21008c825",
-      "bytes": 3386
+      "sha256": "7ab306400e929d4a34ab3222aa98caec7303155a0f91a858239ccc26fd13b591",
+      "bytes": 3319
     },
     {
       "path": "core/ganzhi/compatibility.js",
-      "sha256": "94c22b4d767a77f601a652eca59dc5680278f56e151697a3a08ea7592bc61f3c",
-      "bytes": 2826
+      "sha256": "2105f69cae3e0a0429ce23de1f4d859cf23503bf033bd14f1cd505b7d00267a9",
+      "bytes": 2809
     },
     {
       "path": "core/ganzhi/constants.js",
-      "sha256": "cd8d580259a76515d717b8d404de04b9bda16cc46f37d6fcfa7dff8b9f1680ed",
-      "bytes": 2561
+      "sha256": "9bb49a40a9a25f677f8d7b3e269f387cc21a5d8e3a0dd3986339c5c2ec5f31ae",
+      "bytes": 2634
     },
     {
       "path": "core/ganzhi/domains.js",
@@ -289,8 +294,13 @@
     },
     {
       "path": "core/ganzhi/index.js",
-      "sha256": "c97a88112c27b10e77d05a1df2b5ee1bec444d70091ba3e53d0165038ff705ce",
-      "bytes": 685
+      "sha256": "395778fefd80266dc5bbfc15f9f9a433b5153ea8c300187157b388ed4a41d4d5",
+      "bytes": 711
+    },
+    {
+      "path": "core/ganzhi/layers.js",
+      "sha256": "6887e40c90e934693ae1464bcf30370750c1a71fe409b27a597ed6817e47ca88",
+      "bytes": 2567
     },
     {
       "path": "core/ganzhi/marriage.js",
@@ -314,8 +324,8 @@
     },
     {
       "path": "core/ganzhi/structure.js",
-      "sha256": "9dcf7e169b4e41524b4f59d487462db70ffc97376fbbb8424c2959bb9a2d0ad0",
-      "bytes": 8355
+      "sha256": "c441262696dd5b54bc3e99508b683183436bb0e028a53dec5b37a46b3ae393eb",
+      "bytes": 8353
     },
     {
       "path": "core/gua/__tests__/gua.test.js",
@@ -478,9 +488,19 @@
       "bytes": 9530
     },
     {
+      "path": "docs/BAZI-LAYERS.md",
+      "sha256": "24113e934207615acd48dd3a31300db4a949c12a2326137e0d8f495723520b56",
+      "bytes": 2503
+    },
+    {
       "path": "docs/BAZI-RULES.md",
       "sha256": "3f5831dde1c1bc922bb2e381dd63c63d99b720ea555f00ce8d7455a16dda3c08",
       "bytes": 5133
+    },
+    {
+      "path": "docs/BENCH-COLLECT.md",
+      "sha256": "8c4757bc8ef77c7bc7fa1fc99197ec5c2132220f733a690fc199dcfbd4a11803",
+      "bytes": 1831
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -529,8 +549,8 @@
     },
     {
       "path": "docs/XUANXUE-BENCH.md",
-      "sha256": "e8c7d81a1ac7c14325c9465c073ca8accc9504e9180a1c7008608782cae93c69",
-      "bytes": 7128
+      "sha256": "3af10e567662ff06f3ae1f2dedbf376dff2d23c6aa1fc232cb3b08d6efe941a5",
+      "bytes": 7246
     },
     {
       "path": "docs/ZIWEI-ADVANCED.md",
@@ -564,8 +584,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "b6d4f67a6f72e99d7e6ba72710c6eafef8953b131dd75c977444b6deadb9093d",
-      "bytes": 1429
+      "sha256": "994a535e4eae9c8bed8e73c619daab7dea6b4af5463405da290053d65980c471",
+      "bytes": 1508
     },
     {
       "path": "plugin.json",
@@ -656,6 +676,11 @@
       "path": "scripts/benchmark/charts.js",
       "sha256": "4ea5a1e2cd57a57bde87bd936e21f80f221f160b6e6836d0137af25aa6d82b42",
       "bytes": 3423
+    },
+    {
+      "path": "scripts/benchmark/collect.js",
+      "sha256": "09ddf84981eac50f6e1bdf389fe01760eed9a65cfb5bb4dfae6063e296f2907a",
+      "bytes": 6791
     },
     {
       "path": "scripts/benchmark/evidence.js",
@@ -1091,6 +1116,11 @@
       "path": "skills/ziwei/templates/report.md",
       "sha256": "2f864f9ed5a4a83dee1f9b0e531f7bd43e3883543646eaad7562bf1ba5bca103",
       "bytes": 835
+    },
+    {
+      "path": "tests/benchmark-collect.test.js",
+      "sha256": "7d08e84fd3684903d1cd60a432d82d1c94d4caf9b6c7a2f07f735aa823eae600",
+      "bytes": 2343
     },
     {
       "path": "tests/benchmark.test.js",

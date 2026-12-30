@@ -3,7 +3,7 @@ const { shengke } = require('./basic');
 const { ganHe } = require('./relation');
 const { usage, TREND } = require('./structure-usage');
 
-const PILLARS = ['年', '月', '日', '时'];
+const { PILLARS } = require('./constants');
 const MAIN = '本气';
 const SEASON_STATE = { 同: '旺', 生: '相', 被生: '休', 被克: '囚', 克: '死' };
 const LU = { 甲: '寅', 乙: '卯', 丙: '巳', 丁: '午', 戊: '巳', 己: '午', 庚: '申', 辛: '酉', 壬: '亥', 癸: '子' };

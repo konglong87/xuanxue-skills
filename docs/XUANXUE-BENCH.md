@@ -74,3 +74,5 @@ printf '%s\n' '{"version":"xuanxue-bench/v1","model":"empty-fixture","answers":[
 - [charts.js](../scripts/benchmark/charts.js) 复用 `calendar.fourPillars`、`ganzhi.shiShen`、`ziwei.birthChart`。加题用 `pair` 指定唯一改动和预期变化字段（按输出顺序），不变量对照填 `[]`。变化集合偏移会在构建时失败；同源参考仍可能共同出错，测试中的固定锚点只防回归，不是独立历表认证。
 - [evidence.js](../scripts/benchmark/evidence.js) 用 `dossier` 加原创记录与 `[命题, 支持 ID 数组, 反证 ID 数组]`，构建时检查标注引用。题包投影在 [suite.js](../scripts/benchmark/suite.js)，判分在 [score.js](../scripts/benchmark/score.js)。更改题意、参考值或评分口径时升级 `VERSION`，同步更新自测、独立测试和分母；运行间保留源码提交号。
 - 这是小型公开回归集，不是盲测。仅验证指定规则、封闭材料及结构化输出；反事实是输入扰动，不是现实因果推断。不能评估自由报告中未列出的断言、真实图像、外部文献真伪、所有流派优劣或人生事件预测。证据 ID 指题内记录，不是古籍出处。开放报告仍须人工复核。
+
+如需串行运行外部模型、隔离每道题并保留缺答分母，参见[盲测采集器](BENCH-COLLECT.md)。

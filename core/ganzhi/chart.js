@@ -1,15 +1,14 @@
-const { JIAZI } = require('./constants');
+const { JIAZI, PILLARS } = require('./constants');
 const { wuxingOf, yinyangOf, canggan, nayin } = require('./basic');
 const { shiShen } = require('./shishen');
 const { relation, sanhe, sanhui } = require('./relation');
 
-const PILLAR_NAMES = ['年', '月', '日', '时'];
 const ELEMENTS = ['木', '火', '土', '金', '水'];
 const ELEMENT_STATS_NOTE = '明八字按四个天干与四个地支本五行计数；藏干逐项计数、不加权，仅展示组成，不等于旺衰。';
 
 function validatePillars(pillars) {
   if (!pillars || typeof pillars !== 'object') throw new Error('pillars 必须是四柱对象');
-  PILLAR_NAMES.forEach(name => {
+  PILLARS.forEach(name => {
     const ganzhi = pillars[name];
     if (ganzhi === undefined) throw new Error(`缺少${name}柱`);
     if (!JIAZI.includes(ganzhi)) throw new Error(`${name}柱必须是合法干支，收到：${ganzhi}`);
@@ -68,8 +67,8 @@ function tenGodStats(details) {
 
 function branchRelations(details) {
   const pairs = [];
-  PILLAR_NAMES.forEach((leftName, leftIndex) => {
-    PILLAR_NAMES.slice(leftIndex + 1).forEach(rightName => {
+  PILLARS.forEach((leftName, leftIndex) => {
+    PILLARS.slice(leftIndex + 1).forEach(rightName => {
       pairs.push({
         柱一: leftName,
         地支一: details[leftName].地支,
@@ -86,9 +85,9 @@ function chartDetails(pillars) {
   validatePillars(pillars);
   const dayStem = pillars.日[0];
   const 四柱 = Object.fromEntries(
-    PILLAR_NAMES.map(name => [name, pillarDetails(name, pillars[name], dayStem)]),
+    PILLARS.map(name => [name, pillarDetails(name, pillars[name], dayStem)]),
   );
-  const branches = PILLAR_NAMES.map(name => 四柱[name].地支);
+  const branches = PILLARS.map(name => 四柱[name].地支);
   return {
     日主: { 天干: dayStem, 五行: wuxingOf(dayStem), 阴阳: yinyangOf(dayStem) },
     四柱,

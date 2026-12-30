@@ -6,7 +6,7 @@ const { shengke } = require('./basic');
 const { shiShen } = require('./shishen');
 const { ganHe, relation } = require('./relation');
 
-const PILLARS = Object.freeze(['年', '月', '日', '时']);
+const { PILLARS } = require('./constants');
 const RULES = Object.freeze({
   日主关系: '以观察方日干为基准，按五行生克及阴阳同异取对方日干的十神；五合只记配对，不断合化。',
   夫妻宫关系: '各取本盘日支。跨盘逐柱查六合、六冲、相刑、相害、相破、暗合，可并存；同支另记。',
