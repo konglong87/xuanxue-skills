@@ -9,6 +9,7 @@ const {
   buildResearchContext,
 } = require('../../_shared/research');
 const { buildReport, toStandardReport } = require('./report');
+const { normalizeHistory } = require('../../_shared/history-check');
 
 const REQUIRED_FIELDS = Object.freeze([
   'birthDate',
@@ -179,13 +180,14 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
   if (!isPlainObject(input)) {
     throw new Error('input 必须是非数组的普通对象');
   }
-  const { researchPlan: requestedResearchPlan, ...sourceInput } = input;
+  const { researchPlan: requestedResearchPlan, history: requestedHistory, ...sourceInput } = input;
+  const history = normalizeHistory(requestedHistory);
   validateBaziInput(sourceInput);
   const researchPlan = normalizeResearchPlan(requestedResearchPlan, sourceInput.options);
   const options = { dayBoundary: researchPlan.dayBoundary, useTrueSolar: researchPlan.useTrueSolar };
-  const missing = missingFields(input);
+  const missing = missingFields(sourceInput);
   if (missing.length > 0) {
-    return { status: 'needs_input', input: { ...sourceInput, options }, missing, questions: questionsFor(missing) };
+    return { status: 'needs_input', input: { ...sourceInput, options }, missing, questions: questionsFor(missing), history };
   }
 
   const targetYearInjected = isMissing(input.targetYear);
@@ -230,6 +232,7 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
     structure: structureFor(calculation),
     alternateStructure: alternateCalculation ? structureFor(alternateCalculation) : null,
     analysisContext,
+    history,
   };
 }
 

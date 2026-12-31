@@ -1,5 +1,6 @@
 'use strict';
 const { PILLARS } = require('../../../core/ganzhi');
+const { historySection } = require('../../_shared/history-check');
 const { targetLayers } = require('./layers');
 const { structureFor } = require('./structure');
 
@@ -75,6 +76,11 @@ function reading(result) {
     sections[0].paragraphs.unshift('两种换日口径得出不同日柱。静态图使用主盘，后文另列对照盘，不跨盘合并证据。');
     sections.push(...sectionsFor(result.alternateCalculation, result.alternateStructure, result.alternateLayers, '对照盘'));
   }
+  const history = historySection(result.history, [
+    '按事业、关系、学习、资源或其他主题选一个过去年份，先写当时可观察的事实。',
+    '若标记为支持或反例，请补一条相反经历，避免只挑符合的记忆。',
+  ]);
+  if (history) sections.push(history);
   return sections;
 }
 module.exports = { reading };

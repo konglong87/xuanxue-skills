@@ -6,6 +6,7 @@ const { REQUIRED_FIELDS } = require('../../../core/ziwei/birth-input');
 const { disclaimerFor, EVIDENCE_RULES } = require('../../_shared/safety');
 const { debuglog, isDeepStrictEqual } = require('node:util');
 const { standardReport } = require('../../_shared/report');
+const { normalizeHistory } = require('../../_shared/history-check');
 const debug = debuglog('ziwei');
 const originals = new WeakSet();
 
@@ -37,7 +38,9 @@ function signalFor(frame, name, topic) {
     可供判读: note.combo + note.relations + note.layers, 核验: note.check, 限制: note.limit };
 }
 function analyze(input = {}, options) {
-  const normalized = normalizeRequest(input, options);
+  const { history: requestedHistory, ...sourceInput } = input;
+  const history = normalizeHistory(requestedHistory);
+  const normalized = normalizeRequest(sourceInput, options);
   if (normalized.missing.length) {
     return standardReport({ status: 'needs_input', input: { ...normalized.input, ...(normalized.targetYear === undefined ? {} : { targetYear: normalized.targetYear }), options: normalized.policies }, missing: normalized.missing,
       questions: normalized.missing.map(field => ({ field, question: QUESTIONS[field] })), boundaries: DISCLAIMER });
@@ -48,7 +51,7 @@ function analyze(input = {}, options) {
   const advanced = annualFor(result, normalized.targetYear);
   const frame = projectFrame(advanced);
   const report = standardReport({
-    input: { ...result.input, targetYear: advanced.目标年, targetYearSource: normalized.targetYear === undefined ? 'reference-or-birth' : 'user', policies: result.policies, calendar: result.calendar },
+    input: { ...result.input, history, targetYear: advanced.目标年, targetYearSource: normalized.targetYear === undefined ? 'reference-or-birth' : 'user', policies: result.policies, calendar: result.calendar },
     calculated: [
       { 算出: `采用农历日期${result.calendar.lunar.中文}`, 依据: '先校正出生墙钟时间，再按换日口径移动完整日期，最后公历转农历。' },
       { 算出: `命宫${chart.命身.命宫}、身宫${chart.命身.身宫}、${chart.五行局.name}`, 依据: chart.规则.palaces },
@@ -68,7 +71,7 @@ function analyze(input = {}, options) {
       '深入婚恋或事业财运可转对应技能；领域技能尚未自动接入紫微增强，不从单一符号替用户决定。',
     ],
     boundaries: [...(result.calendar.trueSolar?.warnings || []), ...DISCLAIMER, ...LIMITS],
-    supplement: { skill: 'ziwei', version: 3, advanced, calculation: chart, rules: chart.规则说明,
+    supplement: { skill: 'ziwei', version: 3, advanced, calculation: chart, rules: chart.规则说明, history,
       alternatives: result.alternatives, verification: result.verification },
   });
   // standardReport deep-freezes this exact object. Never trust a copy just because its flags say passed.
@@ -79,13 +82,13 @@ function analyze(input = {}, options) {
 
 function verifiedReport(report) {
   if (originals.has(report)) return report;
-  const { policies, calendar, targetYearSource, ...request } = report?.输入口径 || {};
+  const { policies, calendar, targetYearSource, history, ...request } = report?.输入口径 || {};
   const supplied = report?.supplement;
   const failed = new Error('紫微主盘、对照盘或年运数据未通过一致性校验');
   if (report?.status !== 'ready' || !policies || !calendar || !Number.isInteger(request.targetYear) ||
       !supplied?.advanced || supplied.verification?.status !== 'passed') throw failed;
   // Replay only imported data, with its saved target (even if originally defaulted), never today's clock.
-  const fresh = analyze(request, policies);
+  const fresh = analyze({ ...request, ...(history ? { history } : {}) }, policies);
   const { 年运表, ...snapshot } = supplied.advanced;
   if (fresh.status !== 'ready' || !isDeepStrictEqual(calendar, fresh.输入口径.calendar) ||
       !isDeepStrictEqual(policies, fresh.输入口径.policies) ||

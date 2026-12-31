@@ -55,3 +55,14 @@ test('optional PDF degrades explicitly without dropping the rest of the delivery
   expect(receipt.visuals.pdf).toBeUndefined();
   expect(Object.values(receipt.visuals).every(file => fs.existsSync(file))).toBe(true);
 });
+
+test('optional history checks appear as structured user markings and preserve privacy', () => {
+  const result = { ...birth, history: { checks: [{ year: 2020, domain: 'career', assessment: 'mixed' }] } };
+  const out = run('bazi', result);
+  expect(out.status).toBe(0);
+  const { visuals } = JSON.parse(out.stdout);
+  const html = fs.readFileSync(visuals.report, 'utf8');
+  expect(html).toContain('历史经历回溯 · 用户自标记');
+  expect(html).toContain('2020 · career · mixed');
+  expect(html).not.toContain('note');
+});

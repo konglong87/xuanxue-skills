@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "65c0fa18ce4358250008e5d84769f646b1a27e919aaa9ae4d5883cfd8c0728ea",
+      "sha256": "96f6c5a1dd13154b12940fb035b31e4cacf471799f32d2dad5e92fab742c5cbd",
       "bytes": 777
     },
     {
@@ -24,17 +24,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "0fa17180def42f9d03f68293663ff1698e498e5bffcfe6c152c46696039ed49e",
-      "bytes": 12761
+      "sha256": "deb1293e18a0a0fc4815cbfd6e9f3db6afd32b2f20d934d2ddf23e0f3cd5bc75",
+      "bytes": 12993
     },
     {
       "path": "README_EN.md",
-      "sha256": "9b1f6cb3f97aa861ddd256bbb6c05fdc00cb591c96c7d13ed443b4b4620ac6b2",
-      "bytes": 12403
+      "sha256": "ed38bfd5b1d9bcbd7663e46364573e218b0e7523e9d34f87bc365230e8123540",
+      "bytes": 12589
     },
     {
       "path": "VERSION",
-      "sha256": "97a5d6e540a6120d09c39ddb667e0e8e2bac7fcc2ffef813b82e08fd60365bce",
+      "sha256": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32",
       "bytes": 6
     },
     {
@@ -528,6 +528,11 @@
       "bytes": 2871
     },
     {
+      "path": "docs/CROSS-SYSTEM.md",
+      "sha256": "eacafdc577bcf4138cfe653568b6eb972b472ea94a87fffc4437bad34c6bb954",
+      "bytes": 1967
+    },
+    {
       "path": "docs/GOLDEN-CASES.md",
       "sha256": "c776fc079255c25f28c2c2acb338f49754d9e797208b96cecbca762f731cff55",
       "bytes": 8161
@@ -539,8 +544,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "3827112a7ba7b0d791f5d150322838ed60951c4c141dc70237bada21086ef0d9",
-      "bytes": 33914
+      "sha256": "ff5fbd96cecdafd75876815a5b6cc172c1e5cfd9ad2cf878ec17449c632a724b",
+      "bytes": 34121
     },
     {
       "path": "docs/SKILL-CONTRACTS.md",
@@ -549,7 +554,7 @@
     },
     {
       "path": "docs/SKILL-TAXONOMY.md",
-      "sha256": "437434cfd5f5f5013abb4097d38dc7c63ec0ab03b4112e243eed14a262676823",
+      "sha256": "7c16645b83132010d3da48105a2a0e3662708495c41b8f9ca044b4a5ee35245a",
       "bytes": 10611
     },
     {
@@ -579,7 +584,7 @@
     },
     {
       "path": "docs/agent-compatibility.json",
-      "sha256": "6d684f5615c82b347027ff0932a6afc481df0a82b8b4bf0d523b771409bc097c",
+      "sha256": "d2211955ea8ff29873e3127859915d3f821816325fed7004dc45bb64afda56dd",
       "bytes": 8198
     },
     {
@@ -594,17 +599,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "34b3ea924ef486f5aed15996a0e3fdb3cc8e6a7d189eceac17e8080801fdce28",
+      "sha256": "d97481f7ca26a4572909a33b349f6731ace0a623de6cf74aa855817142a8b753",
       "bytes": 161627
     },
     {
       "path": "package.json",
-      "sha256": "24cf37e4f5eae8228b806445c38bb64c3fd81a3dd542a4153acf2f3441e13881",
+      "sha256": "f829c10be437e412f79552e5c6bdf98e543f660ced69d231ddea61bc012599b3",
       "bytes": 1508
     },
     {
       "path": "plugin.json",
-      "sha256": "2a44a783fdf28461ac9e8efedaaf31fe94d4d10ac1563b343a439a1d5f9aa421",
+      "sha256": "82ddd68ed88dacfe4d5528667fd8a5be846859800988d36dd5ecdc14ec9e188a",
       "bytes": 1171
     },
     {
@@ -629,8 +634,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/manifest.test.js",
-      "sha256": "385cbaa0cb2039408eed88d1609579614e647112c69421fa1869651cfc3b245a",
-      "bytes": 3711
+      "sha256": "a8accd61177a99e316f55b8ba74f6fbb7a94059598c9cf1d7c6ef18030170232",
+      "bytes": 3720
     },
     {
       "path": "scripts/agent-install/__tests__/paths.test.js",
@@ -639,8 +644,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/upgrade.test.js",
-      "sha256": "5f852c38a7e56466c5ac522a3fd4ac4a2583fd3ab26fb5a613d238f7bedabf60",
-      "bytes": 11820
+      "sha256": "048d2b80579da412dd5c8fb95fd1aec45d67c8ca33938d33e07f7c8e3ccc39d1",
+      "bytes": 11829
     },
     {
       "path": "scripts/agent-install/__tests__/verify.test.js",
@@ -649,13 +654,18 @@
     },
     {
       "path": "scripts/agent-install/cli.js",
-      "sha256": "e9607d07ba7c2244c7f8169b0093f46a673c8641948c3917749cf00ea2eaa164",
-      "bytes": 3130
+      "sha256": "649e286bffa1763feb2c112aa1ba154495467b8ec7eb919d1430e6da2fba8cd6",
+      "bytes": 3310
     },
     {
       "path": "scripts/agent-install/constants.js",
-      "sha256": "e62ca9b1b4621b56284cb9823d38af4bda4f4335053af37d82936cf3200a5ff2",
-      "bytes": 3094
+      "sha256": "e8d6884c7f51a803a4d4e26a0bcacf14f6db3e3b7e4521591575fbb39905f6a7",
+      "bytes": 3127
+    },
+    {
+      "path": "scripts/agent-install/cross-check.js",
+      "sha256": "b02f16b68d0f4fc081d4bb88065b5d49f168c74bee8c4334c4110821c62f7a7f",
+      "bytes": 895
     },
     {
       "path": "scripts/agent-install/install.js",
@@ -684,8 +694,8 @@
     },
     {
       "path": "scripts/audit-release.js",
-      "sha256": "f9ff8139c62b9b23dfca72c4fd973fe6f7f362fbd4d248c857fb1be2b637f7b9",
-      "bytes": 4472
+      "sha256": "99f1c7586962d041bf719cddb11e3ff9335e36f30d59cc34888b444c211fc48f",
+      "bytes": 4581
     },
     {
       "path": "scripts/benchmark/ccr-adapter.js",
@@ -753,6 +763,11 @@
       "bytes": 11230
     },
     {
+      "path": "scripts/cross-check.js",
+      "sha256": "6805c29d3148fad1b8b288e026081e04432fd670ccbd22578e5838e3f1f94c99",
+      "bytes": 142
+    },
+    {
       "path": "scripts/e2e-smoke.js",
       "sha256": "cba7271ca8547f0490920461a96abe847d3b92b3881742d4ecade1702f4eb684",
       "bytes": 15761
@@ -781,6 +796,11 @@
       "path": "scripts/release-policy.js",
       "sha256": "35409ac60474d3715e05e50559291aaa01e0a3ccdd36358271698a229df43949",
       "bytes": 1482
+    },
+    {
+      "path": "skills/_shared/__tests__/history-check.test.js",
+      "sha256": "a4655d55094362b9fa7d55ac60697072d48efddffdfe225509ab5548c461c99a",
+      "bytes": 961
     },
     {
       "path": "skills/_shared/__tests__/pdf-export.test.js",
@@ -821,6 +841,16 @@
       "path": "skills/_shared/chart-page.js",
       "sha256": "c66c07d6d8eb2bb442693161c263eff9411adfb248cf61e31a31e72610d8752d",
       "bytes": 797
+    },
+    {
+      "path": "skills/_shared/cross-system.js",
+      "sha256": "b356b95e8c7ebf068ea8e9efafe26f66623d95c577c7c1767e48d1edcea28234",
+      "bytes": 2962
+    },
+    {
+      "path": "skills/_shared/history-check.js",
+      "sha256": "b06f2150d5178df74555dbe03f1f97d6ad564dbe6dc4caabff36d6744550facb",
+      "bytes": 2897
     },
     {
       "path": "skills/_shared/json-cli.js",
@@ -914,8 +944,8 @@
     },
     {
       "path": "skills/bazi/lib/analyze.js",
-      "sha256": "ec3582b7758bdc0afc55db9a688cffd18d0b292d8f422da28665b38d1cde0705",
-      "bytes": 10977
+      "sha256": "a779dc74fcdfa1465de0e1083ca765a173e977ba7e31eca9c05d38104827158b",
+      "bytes": 11155
     },
     {
       "path": "skills/bazi/lib/layer-guide.js",
@@ -929,8 +959,8 @@
     },
     {
       "path": "skills/bazi/lib/reading.js",
-      "sha256": "259750a34dcd039b2fa25768e1a052bfd22fe69fbb998b2536c54719730e9695",
-      "bytes": 5058
+      "sha256": "8cb39d6b00cb97d178d64f655718f8a4be349e03e97f192b01a51c6383cef68f",
+      "bytes": 5432
     },
     {
       "path": "skills/bazi/lib/report.js",
@@ -1224,8 +1254,8 @@
     },
     {
       "path": "skills/ziwei/lib/analyze.js",
-      "sha256": "7bb21ee4e62fe8479c179aef3c6f2372cd72ff99a9ac3302634f34763d303e7a",
-      "bytes": 6723
+      "sha256": "52b9565c090f514b559c06bc803b6713d7cdd83336778d29e4703fd5d67322bb",
+      "bytes": 6982
     },
     {
       "path": "skills/ziwei/lib/annual.js",
@@ -1239,8 +1269,8 @@
     },
     {
       "path": "skills/ziwei/lib/reading.js",
-      "sha256": "17d90ee58e0cfa9fc77cd6b6fc852ecc45cd20713cab115141a996fcd4dee200",
-      "bytes": 7793
+      "sha256": "4d55303184bc42d173669c76bbbdb6d79e6af968abd0ea92cab15d1efe5a36a1",
+      "bytes": 8231
     },
     {
       "path": "skills/ziwei/lib/visuals/index.js",
@@ -1309,8 +1339,8 @@
     },
     {
       "path": "tests/chart-delivery.test.js",
-      "sha256": "a2998a46540486fec79573ef0ce54947d3e17fcbca6733c84fe58eef66dffc08",
-      "bytes": 3070
+      "sha256": "d7c1cd970c073b47595dd71acf37e3d135e6afe39bbcf1d12010fbc8f9f4b11d",
+      "bytes": 3605
     },
     {
       "path": "tests/chart-files.test.js",
@@ -1341,6 +1371,16 @@
       "path": "tests/contracts/ziwei.test.js",
       "sha256": "5049c32dfbccfaa20fe53bad418b2d5f342c5393259cae561f833c1d02f383da",
       "bytes": 2049
+    },
+    {
+      "path": "tests/cross-check-cli.test.js",
+      "sha256": "e55bc245e3f9644c3ebcd6d904420c820fe8c1e57ac421c56f2a98378e2e0238",
+      "bytes": 1322
+    },
+    {
+      "path": "tests/cross-system.test.js",
+      "sha256": "24c1014e080c9dbe934f7a1cf34b7324602832c1bddfc33da263cb32e57131ab",
+      "bytes": 6758
     },
     {
       "path": "tests/e2e-smoke.test.js",

@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.6.0" src="https://img.shields.io/badge/version-v0.6.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.7.0" src="https://img.shields.io/badge/version-v0.7.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -99,7 +99,7 @@ Ask the agent for a Bazi chart with a decade timeline and individual years. When
 printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js chart --out ./chart-output/demo
 ```
 
-Open `chart-output/demo/report.html` for a self-contained illustrated report, `report.md` for plain Markdown or `index.html` for the interactive chart. Reports include a year summary, calculation policy, version, glossary and an opt-in feedback template. Append `--pdf` to `deliver` for a local PDF. Check `pdf.status` and `visuals.pdf`; browser failures leave the other files intact. Use `xuanxue-skills pdf --input report.html --out report.pdf` to create a local PDF with Chrome or Chromium, or print from the browser. Use `deliver` instead of `chart` for a receipt with paths but no raw input. See [blind collection](docs/BENCH-COLLECT.md) for the first external run. Use a fresh output directory. The files omit raw birth details but retain pillars, age and years. Treat the chart and especially the full JSON response as private.
+Open `chart-output/demo/report.html` for a self-contained illustrated report, `report.md` for plain Markdown or `index.html` for the interactive chart. Reports include a year summary, calculation policy, version, glossary and an opt-in feedback template. Append `--pdf` to `deliver` for a local PDF. Check `pdf.status` and `visuals.pdf`; browser failures leave the other files intact. Use `xuanxue-skills cross-check < birth.json` to compare Bazi and Ziwei policies while keeping annual evidence independent. Optional history checks accept only structured user markings. Use `xuanxue-skills pdf --input report.html --out report.pdf` to create a local PDF with Chrome or Chromium, or print from the browser. Use `deliver` instead of `chart` for a receipt with paths but no raw input. See [blind collection](docs/BENCH-COLLECT.md) for the first external run. Use a fresh output directory. The files omit raw birth details but retain pillars, age and years. Treat the chart and especially the full JSON response as private.
 
 ## More than prompts
 
