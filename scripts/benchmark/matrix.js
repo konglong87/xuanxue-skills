@@ -4,7 +4,8 @@ const path = require('node:path');
 const { buildSuite } = require('./suite');
 const { collectPair, compare } = require('./paired');
 const { parseArgs } = require('./collect');
-const USAGE = 'node scripts/benchmark/matrix.js [--hard|--pilot] --config <json> [--timeout 90000]';
+const { MAX_RETRIES } = require('./attempts');
+const USAGE = 'node scripts/benchmark/matrix.js [--hard|--pilot] --config <json> [--timeout 90000] [--retries 0]';
 const DEFAULT_TIMEOUT = 90_000;
 
 function readConfig(file) {
@@ -25,12 +26,14 @@ function readConfig(file) {
 function parseMatrix(args) {
   const pilot = args[0] === '--pilot';
   const hard = pilot || args[0] === '--hard';
-  const values = hard ? args.slice(1) : args;
+  const values = args.slice(hard ? 1 : 0);
+  const retryArg = values.at(-2) === '--retries' ? values.splice(-2)[1] : '0';
+  if (!/^\d$/.test(retryArg) || Number(retryArg) > MAX_RETRIES) throw new Error(USAGE);
   if (values[0] !== '--config' || !values[1]?.trim() || values[1].startsWith('-')
     || !(values.length === 2 || (values.length === 4 && values[2] === '--timeout'))) throw new Error(USAGE);
   const options = parseArgs(['--model', 'matrix', '--timeout', values[3] ?? String(DEFAULT_TIMEOUT), '--', 'node']);
   if (!options) throw new Error(USAGE);
-  return { hard, pilot, file: values[1], timeout: options.timeout };
+  return { hard, pilot, retries:Number(retryArg), file: values[1], timeout: options.timeout };
 }
 function pilotSuite() {
   const hard = buildSuite(true);
@@ -40,14 +43,22 @@ function pilotSuite() {
   const packet = { ...hard.packet, version: `${hard.packet.version}-pilot-b01-r01`, cases: questions.map(q => q.prompt) };
   return { pairs, evidence, questions, packet };
 }
-async function runMatrix(config, { hard, pilot, timeout }, collect = collectPair) {
+function firstPass(submissions, attempts) {
+  return Object.fromEntries(Object.entries(submissions).map(([arm, submission]) => {
+    const missed = new Set(attempts.filter(a => a.arm === arm && a.attempt === 1 && a.outcome !== 'received').map(a => a.id));
+    return [arm, { ...submission, answers: submission.answers.filter(a => !missed.has(a.id)) }];
+  }));
+}
+async function runMatrix(config, { hard, pilot, timeout, retries = 0 }, collect = collectPair) {
   const suite = pilot ? pilotSuite() : buildSuite(hard);
   const results = [];
   for (const adapter of config) {
-    const options = { jobs: 1, model: adapter.label, timeout, command: adapter.command, args: adapter.args };
+    const attempts = [];
+    const options = { jobs: 1, retries, onAttempt: event => attempts.push(event), model: adapter.label, timeout, command: adapter.command, args: adapter.args };
     const submissions = await collect(suite.packet, options);
     if (process.exitCode) break;
-    results.push({ model: adapter.label, timeout, ...compare(suite, submissions), submissions });
+    results.push({ model: adapter.label, timeout, retries, attempts,
+      firstPass: compare(suite, firstPass(submissions, attempts)), ...compare(suite, submissions), submissions });
   }
   return { mode: 'matrix', version: suite.packet.version, order: 'AB/BA', results };
 }
@@ -61,4 +72,4 @@ async function main(args) {
 if (require.main === module) main(process.argv.slice(2)).catch(() => {
   console.error(`Xuanxue-Bench: 配置或采集异常。${USAGE}`); process.exitCode = 2;
 });
-module.exports = { readConfig, parseMatrix, runMatrix };
+module.exports = { readConfig, parseMatrix, runMatrix, firstPass };

@@ -509,8 +509,8 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "b9fff2df9514344607eb1564d9874951c88b0497cadd587041f3d0f3b24ee02a",
-      "bytes": 10313
+      "sha256": "4d315b81875ab0b1c1489cf383546a1eedd624f953eafd88364f1d48b0ec564e",
+      "bytes": 11658
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -698,9 +698,14 @@
       "bytes": 4581
     },
     {
+      "path": "scripts/benchmark/attempts.js",
+      "sha256": "94741968c43657ea63f4f6020aa28924925d04dfc7c2fd242969160a0822ccdb",
+      "bytes": 1310
+    },
+    {
       "path": "scripts/benchmark/ccr-adapter.js",
-      "sha256": "a9a84d9157a1dbaacc6ad1a11f303fc0bcc323a276239ea18fd6d432cb1a69b1",
-      "bytes": 1697
+      "sha256": "e344b9f7e04e84c8ea3e32134b2546b0fea91a1afcbc960f5fbe4a1ba5f3a52f",
+      "bytes": 2090
     },
     {
       "path": "scripts/benchmark/charts.js",
@@ -714,8 +719,8 @@
     },
     {
       "path": "scripts/benchmark/collect.js",
-      "sha256": "f490ce7e2891e668ca83325b0fc3e72f36f46ed5d9fe1da3d8b01092030be817",
-      "bytes": 7005
+      "sha256": "2c9fdb72461624e1eccb99ac30a489b535681bf64a11d6e48ccaf8b080dfa531",
+      "bytes": 7273
     },
     {
       "path": "scripts/benchmark/evidence.js",
@@ -734,13 +739,13 @@
     },
     {
       "path": "scripts/benchmark/matrix.js",
-      "sha256": "16e1b16b0eff4fe59a56330d02434160a3a3eba6c74bd88e88ab38206aac8e1b",
-      "bytes": 3401
+      "sha256": "83ad370cc7e75a83168ba8dba9d52ec561fdd37a3df7176a2c092712b71ae4a3",
+      "bytes": 4200
     },
     {
       "path": "scripts/benchmark/paired.js",
-      "sha256": "59bf68697ba20175c153b2c876c633bec8a392c8f6f0fc5583492eacc8f17a01",
-      "bytes": 4199
+      "sha256": "ddad61acd1da21d04bddae7c632fa88feb8c22611971b74628474d8e02e9d163",
+      "bytes": 4407
     },
     {
       "path": "scripts/benchmark/score.js",
@@ -1318,9 +1323,14 @@
       "bytes": 835
     },
     {
+      "path": "tests/benchmark-attempts.test.js",
+      "sha256": "e33fee28f9b959bc0ef528be6ca0b2b44fe4edbe11db4b89a1faf5c0f8da1247",
+      "bytes": 3999
+    },
+    {
       "path": "tests/benchmark-collect.test.js",
-      "sha256": "7d08e84fd3684903d1cd60a432d82d1c94d4caf9b6c7a2f07f735aa823eae600",
-      "bytes": 2343
+      "sha256": "9645a4a95b23fb740ffcccf75af4c764f0df2a0a4e9c205d6eaea4ab78f8b397",
+      "bytes": 3392
     },
     {
       "path": "tests/benchmark-paired.test.js",

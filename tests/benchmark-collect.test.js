@@ -44,3 +44,24 @@ test.each([
   expect((await run(code, opts)).answers).toEqual([]);
   expect(error.mock.calls).toEqual([[`${q.id}: ${reason}`]]);
 });
+
+test('retry uses another empty directory and preserves strict answer shape', async () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'xs-attempt-'));
+  const mark = path.join(dir,'cwd');
+  const events = [];
+  try {
+    const data = await run(`
+      const fs = require('node:fs'), file = ${JSON.stringify(mark)};
+      if (!fs.existsSync(file)) {
+        fs.writeFileSync(file, process.cwd());
+        process.exit(${require('../scripts/benchmark/attempts').EXIT.TRANSIENT});
+      }
+      const previous = fs.readFileSync(file, 'utf8');
+      if (previous === process.cwd() || fs.existsSync(previous)) process.exit(2);
+      console.log(JSON.stringify(${JSON.stringify(suite.questions[0].answer)}));`,
+    { retries:1, onAttempt:e => events.push(e) });
+    expect(events.map(e=>e.outcome)).toEqual(['route-transient','received']);
+    expect(data.answers).toEqual([suite.questions[0].answer]);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+});

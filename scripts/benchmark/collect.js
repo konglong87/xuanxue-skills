@@ -7,6 +7,7 @@ const path = require('node:path');
 const { isPlainObject } = require('../../core/_shared/objects');
 const { buildSuite } = require('./suite');
 
+const { FAILURE, retryQuestion } = require('./attempts');
 const USAGE = 'node scripts/benchmark/collect.js [--hard] --model <label> [--jobs 1] [--timeout 60000] -- <executable> [args...]';
 const DEFAULTS = Object.freeze({ jobs: 1, timeout: 60_000 });
 const MAX_JOBS = 2;
@@ -117,7 +118,7 @@ function invoke(options, cwd, prompt, question, active) {
     child.once('close', code => {
       clearTimeout(timer);
       active.delete(child);
-      if (code !== 0) error ||= 'exit';
+      if (code !== 0) error ||= FAILURE[code] || 'exit';
       resolve(error ? { error } : decode(chunks, question));
     });
     child.stdin.end(prompt);
@@ -138,17 +139,20 @@ async function collect(packet, options) {
       const next = queue.next();
       if (next.done) return;
       const [index, q] = next.value;
-      let cwd;
-      try {
-        cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'xuanxue-bench-'));
-        const result = await invoke(options, cwd, buildPrompt(packet, q, options.context), q, active);
-        if (result.row) rows[index] = result.row;
-        else console.error(`${q.id}: ${result.error}`);
-      } catch {
-        console.error(`${q.id}: setup`);
-      } finally {
-        if (cwd) fs.rmSync(cwd, { recursive: true, force: true, maxRetries: 2 });
-      }
+      const prompt = buildPrompt(packet, q, options.context);
+      const result = await retryQuestion(async () => {
+        let cwd;
+        try {
+          cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'xuanxue-bench-'));
+          return await invoke(options, cwd, prompt, q, active);
+        } catch {
+          return { error: 'setup' };
+        } finally {
+          if (cwd) fs.rmSync(cwd, { recursive: true, force: true, maxRetries: 2 });
+        }
+      }, { retries: options.retries, onAttempt: options.onAttempt, cancelled: () => Boolean(interrupted) });
+      if (result.row) rows[index] = result.row;
+      else console.error(`${q.id}: ${result.error}`);
     }
   }
   for (const signal of Object.keys(SIGNALS)) process.on(signal, cancel);
