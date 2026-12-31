@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.7.0",
+  "version": "0.7.1",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "96f6c5a1dd13154b12940fb035b31e4cacf471799f32d2dad5e92fab742c5cbd",
+      "sha256": "2fa34eb642d8784a075937e580b3f87ceaf060d70642ee6623d8080f489a7707",
       "bytes": 777
     },
     {
@@ -24,17 +24,17 @@
     },
     {
       "path": "README.md",
-      "sha256": "deb1293e18a0a0fc4815cbfd6e9f3db6afd32b2f20d934d2ddf23e0f3cd5bc75",
+      "sha256": "a3c381a26838c1dd268468022480cef888b0e445d68529aa1782df8314921ca1",
       "bytes": 12993
     },
     {
       "path": "README_EN.md",
-      "sha256": "ed38bfd5b1d9bcbd7663e46364573e218b0e7523e9d34f87bc365230e8123540",
+      "sha256": "9af63ee0d40d8485556d6af7ecdd0835b31ab933cfe6bf224d862c3877419522",
       "bytes": 12589
     },
     {
       "path": "VERSION",
-      "sha256": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32",
+      "sha256": "902311c7bb38fa1658ff403def6158ee7378fe9d6e2e284fa1c38735c31bd30b",
       "bytes": 6
     },
     {
@@ -509,8 +509,8 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "4d315b81875ab0b1c1489cf383546a1eedd624f953eafd88364f1d48b0ec564e",
-      "bytes": 11658
+      "sha256": "226f87982f8d999a62bc44d8b7b425fd9d0cb4c0cb2f64cf66b15f02ef033f3b",
+      "bytes": 13305
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
@@ -544,8 +544,8 @@
     },
     {
       "path": "docs/ROADMAP.md",
-      "sha256": "ff5fbd96cecdafd75876815a5b6cc172c1e5cfd9ad2cf878ec17449c632a724b",
-      "bytes": 34121
+      "sha256": "29e9dc06a641044cd3a69644092bff4037b9575c561c021829f33c84dfed37be",
+      "bytes": 34322
     },
     {
       "path": "docs/SKILL-CONTRACTS.md",
@@ -554,7 +554,7 @@
     },
     {
       "path": "docs/SKILL-TAXONOMY.md",
-      "sha256": "7c16645b83132010d3da48105a2a0e3662708495c41b8f9ca044b4a5ee35245a",
+      "sha256": "60a87a9c3d4edaf61c64931fec31dabe779642f2a90af813f0f871df9f16b4bc",
       "bytes": 10611
     },
     {
@@ -584,7 +584,7 @@
     },
     {
       "path": "docs/agent-compatibility.json",
-      "sha256": "d2211955ea8ff29873e3127859915d3f821816325fed7004dc45bb64afda56dd",
+      "sha256": "1f8f6e476fc72e2d21fa3ed2a3c6b42ef9fbdb8b5b6c16b6d4482a7345bb5210",
       "bytes": 8198
     },
     {
@@ -599,17 +599,17 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "d97481f7ca26a4572909a33b349f6731ace0a623de6cf74aa855817142a8b753",
+      "sha256": "7511d436644e8df98127429cc08c3a1432a1b073e83174aa283d93fd4f2ee1e6",
       "bytes": 161627
     },
     {
       "path": "package.json",
-      "sha256": "f829c10be437e412f79552e5c6bdf98e543f660ced69d231ddea61bc012599b3",
+      "sha256": "a48a988318344a8e59cc747d96123d47e1fb4b872f666335ead9b2e5bf817111",
       "bytes": 1508
     },
     {
       "path": "plugin.json",
-      "sha256": "82ddd68ed88dacfe4d5528667fd8a5be846859800988d36dd5ecdc14ec9e188a",
+      "sha256": "7fe4a923fc18020438d51dc5501da34970c2791c5a82fda82d66580c3223c73c",
       "bytes": 1171
     },
     {
@@ -634,8 +634,8 @@
     },
     {
       "path": "scripts/agent-install/__tests__/manifest.test.js",
-      "sha256": "a8accd61177a99e316f55b8ba74f6fbb7a94059598c9cf1d7c6ef18030170232",
-      "bytes": 3720
+      "sha256": "cb64df51764260f8753258acadc3c91fde9b009bb63a9653282416eab19425cc",
+      "bytes": 3729
     },
     {
       "path": "scripts/agent-install/__tests__/paths.test.js",
@@ -659,8 +659,8 @@
     },
     {
       "path": "scripts/agent-install/constants.js",
-      "sha256": "e8d6884c7f51a803a4d4e26a0bcacf14f6db3e3b7e4521591575fbb39905f6a7",
-      "bytes": 3127
+      "sha256": "fe7387f6401f57952a1e97443967a6b4e03969bc35484a1e592dbb9326f45997",
+      "bytes": 3160
     },
     {
       "path": "scripts/agent-install/cross-check.js",
@@ -699,8 +699,8 @@
     },
     {
       "path": "scripts/benchmark/attempts.js",
-      "sha256": "94741968c43657ea63f4f6020aa28924925d04dfc7c2fd242969160a0822ccdb",
-      "bytes": 1310
+      "sha256": "087fc5fb605cc1ccff0455535bc8d352e031b3f96a5021f188eb3b55d8d65af0",
+      "bytes": 1376
     },
     {
       "path": "scripts/benchmark/ccr-adapter.js",
@@ -719,8 +719,8 @@
     },
     {
       "path": "scripts/benchmark/collect.js",
-      "sha256": "2c9fdb72461624e1eccb99ac30a489b535681bf64a11d6e48ccaf8b080dfa531",
-      "bytes": 7273
+      "sha256": "c4cf0359ee005b610714d3e062afe8f7751cd61a1575f753b9f2446c32bf0dba",
+      "bytes": 7286
     },
     {
       "path": "scripts/benchmark/evidence.js",
@@ -736,6 +736,21 @@
       "path": "scripts/benchmark/index.js",
       "sha256": "1123f8e713685c1710741a6b890a7a2ddc616a13991397e7b981dff24c7de8ea",
       "bytes": 2708
+    },
+    {
+      "path": "scripts/benchmark/matrix-report.css",
+      "sha256": "2d7cb1527bcb1a44ee5989fee0d0fabbce8daf3f6bec83b0e3cfbc5c85a2a34d",
+      "bytes": 1914
+    },
+    {
+      "path": "scripts/benchmark/matrix-report.js",
+      "sha256": "1088aa54596729c3165e6eb49de06d9010f80ae68cea62b983e0a8c3309b2111",
+      "bytes": 4801
+    },
+    {
+      "path": "scripts/benchmark/matrix-review.js",
+      "sha256": "30f8462142097f7532011b2dcd53fece8ba7f08d165f1999f08c3e5b6b9255d0",
+      "bytes": 3704
     },
     {
       "path": "scripts/benchmark/matrix.js",
@@ -1336,6 +1351,11 @@
       "path": "tests/benchmark-paired.test.js",
       "sha256": "1f907ac837927caaaf6f0e303f9a7ecd83d2f8427db8e9ab14155fe92143ff98",
       "bytes": 6396
+    },
+    {
+      "path": "tests/benchmark-review.test.js",
+      "sha256": "59266d9aa2b4f8c68e67686e5fc970b439353746ddb4007150378d74eb35ba19",
+      "bytes": 1319
     },
     {
       "path": "tests/benchmark.test.js",

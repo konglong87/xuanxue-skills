@@ -4,6 +4,7 @@ const EXIT = Object.freeze({ ROUTE: 71, TRANSIENT: 72, MODEL: 73, CONFIG: 74 });
 const FAILURE = Object.freeze({ [EXIT.ROUTE]: 'route', [EXIT.TRANSIENT]: 'route-transient',
   [EXIT.MODEL]: 'model-response', [EXIT.CONFIG]: 'adapter-config' });
 const RETRYABLE = new Set(['timeout', 'route-transient', 'invalid-answer']);
+const isRetryable = outcome => RETRYABLE.has(outcome);
 const MAX_RETRIES = 2;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -17,8 +18,8 @@ async function retryQuestion(invoke, { retries = 0, onAttempt, cancelled, sleep 
     const outcome = result.row ? 'received' : result.error;
     onAttempt?.({ attempt, outcome, ms: Date.now() - start });
     // Never inspect correctness here: the first structurally valid answer is final.
-    if (attempt > retries || !RETRYABLE.has(outcome)) return result;
+    if (attempt > retries || !isRetryable(outcome)) return result;
     await sleep(1000 * attempt);
   }
 }
-module.exports = { EXIT, FAILURE, MAX_RETRIES, retryQuestion };
+module.exports = { EXIT, FAILURE, MAX_RETRIES, isRetryable, retryQuestion };

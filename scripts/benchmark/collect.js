@@ -185,4 +185,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildPrompt, collect, parseArgs };
+module.exports = { buildPrompt, collect, parseArgs, validAnswer };
