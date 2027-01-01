@@ -24,13 +24,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "2edda38085d0e6a726ce908af59dc6b0d0d8010aab2b39b73faaa511d0bb1ed8",
-      "bytes": 16163
+      "sha256": "4caf058f564ac4f332a4152f83d7e7c1ea99fe2f461a60c7dae66154c867530d",
+      "bytes": 16202
     },
     {
       "path": "README_EN.md",
-      "sha256": "478beea5de384518df2c25781e353f4400d8b687df39e078b9356c7dca4d3733",
-      "bytes": 17058
+      "sha256": "c5b091c52130a28d94603b25fc5c14ca4ad602966e544468ce73476bf63accc9",
+      "bytes": 17105
     },
     {
       "path": "VERSION",
@@ -544,8 +544,8 @@
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
-      "sha256": "61baa7fdb2486e3b5e749ff4622cf2aa4def0a69455c0632965d9491705c8764",
-      "bytes": 11236
+      "sha256": "42d486e8a2ad426d49cf7b8b9bb819dd00ba1d07bdf540a99f0e49dd647a54c2",
+      "bytes": 13213
     },
     {
       "path": "docs/CHARTS.md",
@@ -861,6 +861,11 @@
       "path": "scripts/build-public-tree.js",
       "sha256": "ed8f8f7090d7f5b7a1f62333514aa8f7a939d8f8ace352894ef9a45398647c81",
       "bytes": 4757
+    },
+    {
+      "path": "scripts/check-hko.js",
+      "sha256": "d5d2daad81d3381063543c8df42266ef6ae2cd249f673c9f59cfdc2094b244a6",
+      "bytes": 3776
     },
     {
       "path": "scripts/compare-calendar.js",

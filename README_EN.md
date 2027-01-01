@@ -274,7 +274,7 @@ host vision -> skills/palm contract
 
 `core/` never depends on skills. All five hosts share one calculation engine and runtime. Runtime dependencies are vendored; `lunar-javascript` retains its MIT license and provenance.
 
-- Chart checks: [356 sourced cases](docs/GOLDEN-CASES.md) · [calendar comparisons](docs/CALENDAR-COMPARISON.md) · [Bazi rules](docs/BAZI-RULES.md) · [Zi Wei annual layers](docs/ZIWEI-ADVANCED.md).
+- Chart checks: [356 sourced cases](docs/GOLDEN-CASES.md) · [calendar comparisons including three full independent annual tables](docs/CALENDAR-COMPARISON.md) · [Bazi rules](docs/BAZI-RULES.md) · [Zi Wei annual layers](docs/ZIWEI-ADVANCED.md).
 - Model evaluation: [structured readings and citations](docs/XUANXUE-BENCH.md) · [paired model runs](docs/BENCH-COLLECT.md). `npm run bench` tests the scorer, not a model or real-world predictions.
 
 Zi Wei flags a known lunar conversion disagreement for effective dates from 2057-09-28 through 2057-10-27 without silently shifting the chart. The evidence contrast suite tests both required changes and stability of unrelated judgments.

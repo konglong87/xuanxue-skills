@@ -273,7 +273,7 @@ host vision -> skills/palm contract
 
 `core/` 不依赖 skills。五个宿主共享同一份计算内核和运行时，运行时零外部依赖；内联的 `lunar-javascript` 保留 MIT 许可证与来源。
 
-- 排盘核验：[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md) · [历法交叉验证](docs/CALENDAR-COMPARISON.md) · [八字规则与反证](docs/BAZI-RULES.md) · [紫微限年对照](docs/ZIWEI-ADVANCED.md)
+- 排盘核验：[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md) · [历法交叉验证（含三份独立年表逐日核验）](docs/CALENDAR-COMPARISON.md) · [八字规则与反证](docs/BAZI-RULES.md) · [紫微限年对照](docs/ZIWEI-ADVANCED.md)
 - 模型评测：[结构化判读与引用](docs/XUANXUE-BENCH.md) · [裸答与排盘辅助配对实测](docs/BENCH-COLLECT.md)。`npm run bench` 仅自测评分器，不是模型成绩或现实预测准确率。
 
 紫微在换算日落入 2057-09-28 至 2057-10-27 的已知公农历分歧区间时提示复核，不擅自改盘。单证据对照评测同时检查「该变的判断是否改变」和「无关判断是否保持」。
