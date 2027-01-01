@@ -74,4 +74,4 @@ function nextJie(date) {
   return { ...hit, 相差天数: +((hit.时刻 - date) / DAY_MS).toFixed(4) };
 }
 
-module.exports = { civilJieList, jieqiTable, jieList, prevJie, nextJie, JIE12 };
+module.exports = { termsOfYear, civilJieList, jieqiTable, jieList, prevJie, nextJie, JIE12 };

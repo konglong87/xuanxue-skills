@@ -53,6 +53,7 @@ function projectPerson(chart, gender, source) {
   const { dayBoundary, useTrueSolar } = raw.采用规则;
   return {
     source, dayBoundary, useTrueSolar, pillars,
+    ...(raw.termRisk && { termRisk: raw.termRisk }),
     warnings: raw.真太阳时信息?.临界提示 || [],
     annual: { 年份: year.年份, 干支: year.干支, 天干十神: year.天干十神 },
     marriageSignals: marriageSignals(pillars, { gender, targetGanzhi: year.干支 }),

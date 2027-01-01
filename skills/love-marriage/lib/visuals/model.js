@@ -29,6 +29,7 @@ function side(person, label, master, direction, cross, elements) {
   const annual = marriageSignals.夫妻宫关系.目标流年;
   return {
     label, boundary: dayBoundary, solar: useTrueSolar ? '真太阳时' : '民用时',
+    ...(person.termRisk && { termNotice: person.termRisk.message }),
     warning: person.warnings.length > 0,
     pillars: PILLARS.map(name => ({ name, gz: pillars[name], colors: [...pillars[name]].map(s => COLORS[wuxingOf(s)]) })),
     master: `${master.天干}${master.五行}`, palace: pillars.日[1], god: direction.十神,

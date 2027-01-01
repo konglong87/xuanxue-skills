@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.9.0",
+  "projectVersion": "0.10.0",
   "currentSkills": [
     "bazi",
     "palm",
@@ -26,6 +26,24 @@
         "https://docs.anthropic.com/en/docs/claude-code/slash-commands"
       ],
       "evidence": [
+        {
+          "type": "runtime",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.10.0 经本机路由，在隔离项目中仅授权两个固定出图命令，提示不指定技能标识。模型实际调用八字、紫微 Skill，并产生交互页、图片和含白话摘要的两种报告。首轮两例均出文件但超出 4 轮限制，放宽到 7 轮后两例回执成功。限受控场景，不代表其余技能或自由命令环境。"
+        },
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "本机 CLI 通过项目级发现检查，列出六个技能。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.10.0 隔离用户级和项目级安装、双探针、从已安装入口直接出图、卸载通过。"
+        },
         {
           "type": "install",
           "status": "passed",
@@ -94,6 +112,18 @@
       ],
       "evidence": [
         {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "本机 CLI 通过项目级发现检查，列出六个技能。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.10.0 隔离用户级和项目级安装、双探针、从已安装入口直接出图、卸载通过。"
+        },
+        {
           "type": "install",
           "status": "passed",
           "checkedAt": "2027-01-01",
@@ -157,6 +187,12 @@
         {
           "type": "install",
           "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.10.0 隔离用户级和项目级安装、双探针、从已安装入口直接出图、卸载通过。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
           "checkedAt": "2027-01-01",
           "detail": "v0.9.0 隔离 user/project 均通过安装、六个链接、八字和紫微双探针、从已安装入口直接出图及卸载。未验证本版宿主模型调用。"
         },
@@ -191,6 +227,12 @@
         "https://docs.trae.ai/ide/skills"
       ],
       "evidence": [
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.10.0 隔离用户级和项目级安装、双探针、从已安装入口直接出图、卸载通过。"
+        },
         {
           "type": "install",
           "status": "passed",
@@ -229,6 +271,12 @@
         "WorkBuddy.app v5.3.8 应用包内置路径与本地技能导入逻辑"
       ],
       "evidence": [
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.10.0 隔离用户级和项目级安装、双探针、从已安装入口直接出图、卸载通过。"
+        },
         {
           "type": "install",
           "status": "passed",

@@ -82,6 +82,7 @@ function sheet(model, view, index, svg) {
     [matrix, rules.夫妻宫关系], [crossGods, rules.互看十神], [elements, rules.五行对照],
     [stars, '神煞只作传统查表参考。']];
   return `<article data-a="${e(a.boundary)}" data-b="${e(b.boundary)}" ${index ? 'hidden' : ''}>
+    ${view.sides.filter(s => s.termNotice).map(s => `<p class="warning">${e(s.label)}：${e(s.termNotice)}</p>`).join('')}
     ${warnings.length ? `<p class="warning">${warnings.join('、')}真太阳时接近边界，请核对时间、经度和时区。</p>` : ''}
     <div class="duo">${view.sides.map(profile).join('')}</div>
     <div class="summary"><div><small>日干 · ${e(a.master)}与${e(b.master)}</small><strong>${e(view.stems)}</strong></div>

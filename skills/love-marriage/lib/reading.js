@@ -1,7 +1,8 @@
 'use strict';
 
 const { chartModel } = require('./visuals/model');
-const { themeParagraphs } = require('./interaction');
+const { themeParagraphs, TEN_GOD_GUIDES } = require('./interaction');
+const { readingSummary } = require('../../_shared/reading-summary');
 
 // 以观察者的口吻发问，不替另一方描述感受或动机。
 const QUESTIONS = Object.freeze({
@@ -20,12 +21,26 @@ const ELEMENTS = Object.freeze(['木', '火', '土', '金', '水']);
 const links = (same, relations) => [...(same ? ['同支'] : []), ...relations];
 const asList = items => items.join('、') || '未见所列关系';
 
+function summaryFor({ sides }) {
+  const [a, b] = sides.map(side => TEN_GOD_GUIDES[side.god].title);
+  const focus = a === b ? `双方都可以从「${a}」谈起。同一个话题，两个人的需要也可能不同。` :
+    `甲方可以从「${a}」谈起，乙方可以从「${b}」谈起。两种视角不代表谁对谁错。`;
+  return readingSummary({
+    nearBoundary: sides.some(side => side.warning),
+    takeaway: focus,
+    how: '这里只看第一组换日结果。读“十神互看”时，各自回答自己的问题，不替对方下结论。',
+    check: '如果双方都愿意，选同一次共同决定，各自说说当时最希望对方做什么。听完先复述，请对方确认。',
+  });
+}
+
 function guide(model) {
   const count = model.views.length;
   const source = model.injected ? '未指定目标年，系统按当前年份选取' : '双方共同对照的年份为';
   const choice = count > 1 ? `图页有${count}组换日组合，静态图只画第一组。请分别切换甲乙两方的换日时刻，每次只读对应的一组，不跨组借用日柱或累计关系。` :
     '这次只有一组换日结果。图页中，甲方在行，乙方在列，点开交叉格可以核对两根柱子。';
   return { title: '先分清两个人的视角', paragraphs: [
+    ...model.views[0].sides.filter(s => s.termNotice).map(s => `${s.label}：${s.termNotice}`),
+    ...summaryFor(model.views[0]),
     `甲乙只表示资料顺序，不代表性别。${choice}`,
     `${source}${model.year}年，流年以立春为界。先在“婚恋信号”看各自原局，再对照“十神互看”和“四柱交互”。前者是各自盘内的记录，跨盘的十神不能替换原局配偶星。`,
   ] };

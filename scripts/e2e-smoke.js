@@ -140,6 +140,10 @@ function verifyPackageCharts() {
       check(category, () => assert.doesNotMatch(fs.readFileSync(text, 'utf8'), /1991-02-18|1993-07-22|undefined/));
       const html = fs.readFileSync(page, 'utf8'), svg = fs.readFileSync(image, 'utf8');
       check(category, () => assert.match(html, /Content-Security-Policy/));
+      check(category, () => assert.equal(html.includes('id="historyCompare"'), skill !== 'love-marriage'));
+      for (const file of [reading, text]) {
+        check(category, () => assert.equal(fs.readFileSync(file, 'utf8').match(/白话摘要：/g)?.length, 1));
+      }
       check(category, () => assert.equal(html.includes('id="historyImport"'), skill !== 'love-marriage'));
       check(category, () => assert.equal(html.includes('id="lifeTrend"'), skill === 'wealth-career'));
       check(category, () => assert.match(svg, /^<svg/));

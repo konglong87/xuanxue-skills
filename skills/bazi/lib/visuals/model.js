@@ -99,7 +99,7 @@ function projectPlan(chart, history, structure = structureFor(chart)) {
   return {
     boundary: pillars.采用规则.dayBoundary,
     solar: pillars.采用规则.useTrueSolar,
-    warnings: pillars.真太阳时信息?.临界提示 || [],
+    warnings: [pillars.termRisk?.message, ...(pillars.真太阳时信息?.临界提示 || [])].filter(Boolean),
     master: stem + wuxingOf(stem),
     flowFacts: flowFacts(pillars.日),
     ...natalFacts(chart.命盘详情),

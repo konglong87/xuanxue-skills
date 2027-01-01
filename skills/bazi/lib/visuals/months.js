@@ -12,8 +12,8 @@ function calendarIndex(plans) {
   const byYear = {};
   for (const year of [...years].sort((a, b) => a - b)) {
     if (!supportsFlowYear(year)) continue;
-    byYear[year] = flowCalendar(year).months.map(({ start, end, gz, firstDay }) =>
-      ({ start: clock(start), end: clock(end), gz, firstDay }));
+    byYear[year] = flowCalendar(year).months.map(({ start, end, gz, firstDay, termRisk }) =>
+      ({ start: clock(start), end: clock(end), gz, firstDay, ...(termRisk && { notice: termRisk.message }) }));
   }
   debug('bazi: term calendars years=%d plans=%d', years.size, plans.length);
   return { terms: [...JIE12], cycle: [...JIAZI], byYear };
@@ -50,7 +50,8 @@ function monthView(calendar, view, monthIndex = 0, dayIndex = 0) {
   }
   // Changing schools preserves the inspected instant, not the ordinal of a partial day.
   const day = typeof dayIndex === 'string' ? days.find(d => d.start <= dayIndex && dayIndex < d.end) : days[dayIndex];
-  return { months, month, days, day: day || days[0] };
+  const notice = rows[monthIndex].notice || rows[monthIndex + 1]?.notice;
+  return { months, month, days, day: day || days[0], ...(notice && { notice }) };
 }
 
 function renderMonths(selection, view, el, node, onSelect) {
@@ -73,7 +74,7 @@ function renderMonths(selection, view, el, node, onSelect) {
   const explain = (row, unit) => `${unit}干${row.gz[0]}对日主${plan.master[0]}为${row.god}，${unit}支${row.gz[1]}与本命日支${plan.pillars[2].gz[1]}：${row.links}。`;
   el('monthName').textContent = `${month.term} · ${month.gz}月`;
   interval('monthSpan', month);
-  el('monthFacts').textContent = explain(month, '月');
+  el('monthFacts').textContent = [explain(month, '月'), selection.notice].filter(Boolean).join(' ');
   const picker = el('dayPick');
   picker.replaceChildren(...days.map((d, i) => new Option(`${d.start.slice(5)} 起 · ${d.gz}日`, i)));
   picker.value = String(days.indexOf(day));

@@ -142,6 +142,7 @@ function buildAnalysisContext(chart, alternateChart, targetYearInjected) {
   const targetYear = chart.目标流年.年份;
   return {
     输入说明: {
+      ...(chart.四柱结果.termRisk && { 交节分歧: chart.四柱结果.termRisk.message }),
       目标年: targetYearInjected
         ? `目标年由技能层按调用时的当前干支年 ${targetYear} 注入（干支年以立春为界，非公历 1 月 1 日）；core 仍收到显式 targetYear。`
         : `目标年由用户显式提供：${targetYear}。`,

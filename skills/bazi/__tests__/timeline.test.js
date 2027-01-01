@@ -58,7 +58,12 @@ test('career reports keep both day conventions and exclude raw optional chart fi
   const output = sections(result);
   [result.bazi.calculation, result.bazi.alternateCalculation].forEach((chart, i) => {
     expect(output[i].title).toContain(chart.四柱结果.采用规则.dayBoundary);
-    expect(output[i].paragraphs[0]).toContain(`日主${chart.四柱结果.日[0]}为${chart.目标流年.天干十神}`);
+    const { paragraphs } = output[i];
+    const summaries = paragraphs.filter(p => p.startsWith('白话摘要：'));
+    expect(summaries).toHaveLength(i === 0 ? 1 : 0);
+    const facts = paragraphs.filter(p => p.startsWith(`${chart.目标流年.干支}年，岁干`));
+    expect(facts).toHaveLength(1);
+    expect(facts[0]).toContain(`日主${chart.四柱结果.日[0]}为${chart.目标流年.天干十神}`);
   });
   expect(JSON.stringify(output)).not.toContain('PRIVATE');
 });

@@ -1,6 +1,7 @@
 const lunar = require('../../vendor/lunar-javascript');
 const { TIANGAN, DIZHI } = require('../ganzhi/constants');
 const { addDateTimeDays, wallClockKey } = require('./civil-time');
+const { monthRisk } = require('./term-risk');
 const { civilJieList } = require('./jieqi');
 const { birthTimeContext } = require('./time-context');
 const { DAY_BOUNDARIES, PILLAR_OPTIONS, validateOptions } = require('./bazi-input');
@@ -99,6 +100,7 @@ function pillarsForTime({ termClock, referenceTime, solar }, dayBoundary = DAY_B
   return {
     ...selected,
     真太阳时信息: solar,
+    ...monthRisk(termClock.toString().slice(0, 10)),
     采用规则: {
       dayBoundary,
       useTrueSolar: solar !== null,

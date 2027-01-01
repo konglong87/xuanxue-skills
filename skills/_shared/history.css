@@ -28,15 +28,26 @@
 #historyEditor :is(select,input,textarea,button) { font: inherit; color: var(--ink); background: #fffefa; border: 1px solid #c8d4ca; border-radius: 8px; padding: 8px 12px; min-height: 42px; }
 #historyEditor :is(select,input,textarea) { width: 100%; min-width: 0; font-size: 16px; }
 #historyEditor textarea { resize: vertical; min-height: 96px; margin-bottom: 8px; }
-#historyEditor #historySave { background: var(--pine); color: white; }
+#historyEditor :is(#historySave, #historyCompare) { background: var(--pine); color: white; }
 #historyEditor button { cursor: pointer; font-size: 14px; }
 #historyEditor button:disabled { opacity: .48; cursor: default; }
 #historyEditor .journalActions { justify-content: end; gap: 10px; }
-#historyEditor #historyStatus { color: #924225; }
+#historyEditor .journalVersions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+#historyEditor #historyImport, #historyEditor #historyStatus { color: #924225; }
+#historyEditor details, #historyStatus { overflow-wrap: anywhere; }
 #historyEditor #historyStatus:empty { display: none; }
+#historyComparison { font-size: 14px; line-height: 1.65; color: var(--ink); }
+#historyComparison > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 12px; color: var(--pine); font-weight: 600; }
+#historyComparison ul { list-style: none; padding: 0; margin: 8px 0 0; }
+#historyComparison li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 7px 0; border-top: 1px solid var(--rule); }
 @media (max-width: 720px) {
   #historyEditor .journalFields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
   #historyEditor .journalActions button { flex: 1; }
   #historyEditor :is(input,select) { padding: 6px; }
+}
+@media (max-width: 420px) {
+  #historyEditor .journalVersions button { width: 100%; }
+  #historyComparison > div { grid-template-columns: repeat(2, 1fr); }
+  #historyComparison li { flex-direction: column; }
 }
 @media print { #historyEditor { display: none; } }

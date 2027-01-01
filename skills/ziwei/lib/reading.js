@@ -2,11 +2,25 @@
 
 const { verifiedReport } = require('./analyze');
 const { historySection } = require('../../_shared/history-check');
+const { readingSummary } = require('../../_shared/reading-summary');
 const { annualFor, projectFrame, selectView } = require('./annual');
 const { explain, combination, topics: TOPICS, cues: CUES } = require('./insight');
 
 const policy = p => `${p.yearBoundary === 'lichun' ? '立春' : '春节'}年界、${p.dayBoundary}换日`;
 const place = p => `${p.宫名}（${p.天干}${p.地支}）`;
+
+function summaryFor(dto, nearBoundary) {
+  const { 宫名, 地支, 四化 } = dto.流年;
+  const layers = dto.当前大限 ? '把平时、这十年和这一年分开看' : '图上没有这一年的十年阶段记录，只比较平时和当年';
+  const example = 四化.find(item => item.宫名 === 宫名);
+  const question = example ? `例如，图中「化${example.四化}」提示你问：${CUES[example.四化]}？` : '哪一步跟平时不同？换个场合还会这样吗？';
+  return readingSummary({
+    nearBoundary,
+    takeaway: `${dto.目标年}年可以从「${TOPICS[宫名]}」入手。这个话题来自流年命宫所在的格子，不表示会发生某件事。`,
+    how: `在图上找地支「${地支}」的${宫名}，${layers}。`,
+    check: `挑一件和「${TOPICS[宫名]}」有关的小事，写下原计划和实际做法。${question}`,
+  });
+}
 
 function lifeReading(dto, note) {
   const body = dto.宫位.find(p => p.身宫);
@@ -105,11 +119,12 @@ function reading(report) {
   const result = verifiedReport(report);
   const { calculation: chart, advanced: dto, alternatives, lunarNotice } = result.supplement;
   const rules = chart.采用规则;
-  const warning = result.输入口径.calendar.trueSolar?.warnings?.length ? '时间校正有临界提示，请先核实原始记录的精度。' : '';
+  const nearBoundary = Boolean(result.输入口径.calendar.trueSolar?.warnings?.length);
   const frame = projectFrame(dto);
   const note = explain(selectView(frame));
   const life = lifeReading(dto, note);
-  life.paragraphs.unshift(`${warning}主盘用${rules.useTrueSolar ? '真太阳时' : '民用时'}，按${policy(rules)}，定为${chart.五行局.name}。图中的宫位以地支定位，切换年份时先认准同一格。`);
+  life.paragraphs.unshift(...summaryFor(dto, nearBoundary),
+    `主盘用${rules.useTrueSolar ? '真太阳时' : '民用时'}，按${policy(rules)}，定为${chart.五行局.name}。图中的宫位以地支定位，切换年份时先认准同一格。`);
   const comparisonSection = boundaries(alternatives, dto.目标年);
   if (lunarNotice) {
     const affected = result.输入口径.calendar.lunarRisk ? life : comparisonSection;

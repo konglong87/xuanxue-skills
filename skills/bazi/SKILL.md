@@ -9,6 +9,8 @@ description: Use when the user supplies or wants to supply a 出生日期 and �
 
 默认进入唯一的 `research` 研究流程。模型可以参与识别歧义、选择排盘口径、提出计算计划和比较流派，但确定性结果必须由仓库计算内核执行并校验。**必须调用** `scripts/calculate.js`，禁止心算或改写四柱、十神、大运、流年，也禁止用常识补造缺失的出生资料。模型提出的 `researchPlan` 只能使用脚本声明的白名单参数；报告中的四柱、真太阳时、十神、大运和流年只能逐字段引用脚本 JSON 的 `calculation` / `alternateCalculation`。脚本失败、返回非 `ready`、研究模式一致性校验失败或缺少所需字段时必须停止判读并报告错误。
 
+若四柱或流月含 `termRisk`，先列明交节日期分歧，沿用内联结果，提醒复核月柱和起运。判读前逐条核对人物、领域、年份、日界；同口径证据冲突须并列。节月结束时刻不属于本段，缺少下一段时不能仅凭上段结束推断下月干支。
+
 ## 执行流程
 
 1. 把用户资料整理为 JSON：`birthDate`、`birthTime`、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`。`targetYear`（目标年份）可选，未提供时脚本按调用时当前干支年（立春为界）注入并在结果中披露。出生时间必须保留出生地当时的民用墙钟语义。只传已声明字段；可选 `latitude`、`options`（只接受 `dayBoundary`、`useTrueSolar`）和 `timeZone`（IANA 名称，如 `Asia/Shanghai`）。时区名仅校验当日偏移或标准经线，不能替代它们；夏令时回拨时须明确实际偏移。交节与起运差统一按 UTC+8 比较，真太阳时只影响日、时。

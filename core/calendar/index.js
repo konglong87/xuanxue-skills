@@ -17,6 +17,7 @@ function format(result) {
     `换日点：${result.采用规则.说明}`,
     `真太阳时校正：${result.采用规则.useTrueSolar ? '已启用' : '未启用'}`,
   ];
+  if (result.termRisk) lines.push(result.termRisk.message);
   if (result.真太阳时信息) {
     const info = result.真太阳时信息;
     lines.push(`经度时差 ${info.经度时差} 分，均时差 ${info.均时差} 分，合计 ${info.总偏移分钟} 分`);

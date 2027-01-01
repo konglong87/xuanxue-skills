@@ -39,7 +39,7 @@ function writeChart(result, directory, { careerSections } = {}) {
   const selection = monthView(model.calendar, view);
   if (selection) images['long.svg'] = longPoster(careerSections ? career : cycles, selection, view, model.version);
   debug('bazi: visual exports images=%d history=%d', Object.keys(images).length, model.history.length);
-  const sections = reading(result);
+  const sections = reading(result, { includeSummary: !careerSections });
   if (careerSections) {
     figures.reverse();
     sections.unshift(...careerSections);

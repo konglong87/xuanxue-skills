@@ -1,5 +1,6 @@
 'use strict';
 
+const { monthRisk } = require('./term-risk');
 const { JIAZI } = require('../ganzhi/constants');
 const { DEFAULT_OPTIONS, validateOptions } = require('./bazi-input');
 const { dateTimeValueOf, parseCivilDateTime } = require('./civil-time');
@@ -50,6 +51,7 @@ function flowCalendar(year) {
   const stamps = terms.map(item => item.时刻.toString().replace('T', ' '));
   const months = terms.slice(0, -1).map(({ 名: term, 时刻 }, index) => ({
     term,
+    ...monthRisk(stamps[index].slice(0, 10)),
     start: stamps[index],
     end: stamps[index + 1],
     gz: pillarsForTerm(year, term).月,
@@ -66,7 +68,7 @@ function flowAt({ date, time, dayBoundary = DEFAULT_OPTIONS.dayBoundary } = {}) 
   if (clock.getFullYear() < MIN_FLOW_YEAR) throw new RangeError(`date 不能早于 ${MIN_FLOW_YEAR} 年立春`);
   const { year, term, 年: yearGz, 月: monthGz } = yearMonthPillars(clock);
   assertFlowYear(year);
-  return { year, yearGz, monthGz, dayGz: dayPillar(clock, dayBoundary), term, dayBoundary };
+  return { ...monthRisk(date), year, yearGz, monthGz, dayGz: dayPillar(clock, dayBoundary), term, dayBoundary };
 }
 
 module.exports = { flowCalendar, flowAt, supportsFlowYear };

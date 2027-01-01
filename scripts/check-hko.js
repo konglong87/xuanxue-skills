@@ -1,73 +1,107 @@
 'use strict';
-// Optional independent check. Inputs are local HKO English text tables, not shipped data.
+// Offline: no HKO tables are fetched or redistributed by this script.
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { solarToLunar, lunarToSolar } = require('../core/calendar/lunar');
-const { scanCalendar } = require('./compare-calendar');
-const vendor = require('../vendor/lunar-javascript');
+const { DIFFERENCES } = require('../core/calendar/term-risk');
+const { termsOfYear } = require('../core/calendar/jieqi');
+const TABLES = require('./oracles/hko-digests.json');
+const SENSITIVE = [2057, 2089, 2097];
+const TERMS = ['moderate cold', 'severe cold', 'spring commences', 'spring showers', 'insects waken', 'vernal equinox',
+  'bright & clear', 'corn rain', 'summer commences', 'corn forms', 'corn on ear', 'summer solstice', 'moderate heat',
+  'great heat', 'autumn commences', 'end of heat', 'white dew', 'autumnal equinox', 'cold dew', 'frost',
+  'winter commences', 'light snow', 'heavy snow', 'winter solstice'];
+const ROW = /^(\d+)\/(\d+)\/(\d+)\s+(\d+)((?:st|nd|rd|th)\s+Lunar\s+month)?\s+\w+day\s*(.*)$/i;
+const iso = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).toISOString().slice(0, 10);
 
-// The three near-midnight new moon years listed by HKO. None contains a leap month.
-const TABLES = Object.freeze({
-  2057: 'a8a6582d79f2214f68c5e1f7429cf267a50541f5546e494b1a88639fe28ce23d',
-  2089: '032b86ae289624f927dd6fa64c99148ce7adffb9cea6481ca83617db132fdf69',
-  2097: 'd174c54cffa8c1268adc408e21038e597f89e425572249dbc7f6dba315fb6919',
-});
+// A month's first day has a label instead of a number. The repeated month is leap,
+// including 2033-12 → 2034-01. Never ask the implementation under test for this bit.
+function nextLunar(previous, number, isStart) {
+  const { year, month, day, isLeap } = previous;
+  if (!isStart) {
+    assert(number === day + 1 && number <= 30, `农历日序异常: ${day} → ${number}`);
+    return { ...previous, day: number };
+  }
+  assert([29, 30].includes(day), `农历月长异常: ${day}`);
+  const leap = number === month;
+  assert(leap ? !isLeap : number === month % 12 + 1, `农历月序异常: ${month} → ${number}`);
+  return { year: year + Number(number === 1 && !leap), month: number, day: 1, isLeap: leap };
+}
 
-function checkYear(year, bytes) {
+function parseTable(year, bytes, previous) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), TABLES[year], `${year}: 未识别的年表，请先复核来源与格式`);
-  const rows = bytes.toString('utf8').trimEnd().split(/\r?\n/).slice(2);
-  const scan = scanCalendar(vendor, year, year);
-  assert.equal(rows.length, scan.solar.size);
-  const expectedTerms = [], differences = [], reverse = [], missed = [], extra = [];
-  // In these pinned tables January 1 falls in the 11th month, followed by month 12.
-  let lunarYear = year - 1, month = 11, previous;
-  rows.forEach((line, i) => {
-    const [key, label, , term] = line.trim().split(/\s{2,}/);
-    const date = new Date(Date.UTC(year, 0, i + 1));
-    const iso = date.toISOString().slice(0, 10);
-    const parts = { year, month: date.getUTCMonth() + 1, day: date.getUTCDate() };
-    assert.equal(key, `${year}/${parts.month}/${parts.day}`);
-    if (term) expectedTerms.push(iso);
-    const start = /^(\d+)(?:st|nd|rd|th) Lunar Month$/.exec(label);
-    if (start) {
-      assert([29, 30].includes(previous));
-      assert.equal(Number(start[1]), month % 12 + 1);
-      month = Number(start[1]);
-      if (month === 1) lunarYear++;
+  const rows = bytes.toString('latin1').split(/\r?\n/).map(line => line.trim()).filter(line => /^\d{4}\//.test(line));
+  const terms = [], days = [];
+  let lunar = previous;
+  for (const [index, line] of rows.entries()) {
+    const date = iso(year, 1, index + 1);
+    const match = ROW.exec(line);
+    assert(match, `${date} 无法解析`);
+    const [, y, m, d, n, start, term] = match;
+    assert.deepEqual([+y, +m, +d], date.split('-').map(Number), `${date} 日期不连续`);
+    if (term) {
+      assert.equal(term.toLowerCase(), TERMS[terms.length], `${date} 节气次序异常`);
+      terms.push(date);
     }
-    const day = start ? 1 : Number(label);
-    if (i && !start) assert.equal(day, previous + 1);
-    previous = day;
-    const actual = solarToLunar(parts);
-    const differs = actual.year !== lunarYear || actual.month !== month || actual.day !== day || actual.isLeap;
-    if (differs) differences.push(iso);
-    if (differs && !actual.lunarRisk) missed.push(iso);
-    if (!differs && actual.lunarRisk) extra.push(iso);
-    // Use the independent lunar input, not a round trip of the vendor's output.
-    if (lunarYear === year && !scan.lunar.has(`${lunarYear}/${month}/${day}`)) {
-      assert.throws(() => lunarToSolar({ year: lunarYear, month, day }));
-      reverse.push(iso);
-    } else {
-      const back = lunarToSolar({ year: lunarYear, month, day });
-      if (back.year !== year || back.month !== parts.month || back.day !== parts.day) reverse.push(iso);
+    try { lunar = nextLunar(lunar, +n, Boolean(start)); }
+    catch (error) { throw new Error(`${date} ${error.message}`); }
+    days.push({ date, solar: { year, month: +m, day: +d }, lunar });
+  }
+  assert.equal(days.at(-1)?.date, `${year}-12-31`);
+  assert.equal(terms.length, TERMS.length);
+  return { year, days, terms };
+}
+
+function checkYear({ year, days, terms }) {
+  const differences = [], reverse = [], missed = [], extra = [], invalid = [];
+  for (const { date, solar, lunar } of days) {
+    const actual = solarToLunar(solar);
+    const differs = Object.keys(lunar).some(k => actual[k] !== lunar[k]);
+    if (differs) differences.push(date);
+    if (differs && !actual.lunarRisk) missed.push(date);
+    if (!differs && actual.lunarRisk) extra.push(date);
+    try {
+      const back = lunarToSolar(lunar);
+      if (Object.keys(solar).some(k => back[k] !== solar[k])) reverse.push(date);
+    } catch (error) {
+      if (!/^only 29 days in lunar year |^wrong lunar year /i.test(error.message)) throw error;
+      invalid.push(date);
+      reverse.push(date);
     }
-  });
-  const terms = [...scan.terms.values()].map(text => text.slice(0, 10)).sort();
-  assert.equal(expectedTerms.length, terms.length);
-  const termDifferences = expectedTerms.filter((date, i) => terms[i] !== date);
-  return { year, days: rows.length, differences, reverse, missed, extra, terms: terms.length, termDifferences };
+  }
+  const dates = termsOfYear(year);
+  assert.equal(dates.length, terms.length);
+  const termDifferences = dates.map(({ 名: term, solar }, i) => ({ term, hko: terms[i], local: solar.toYmd() }))
+    .filter(row => row.hko !== row.local);
+  return { year, days: days.length, differences, reverse, invalid, missed, extra, terms: terms.length, termDifferences };
+}
+
+function run(dir, full) {
+  const years = full ? Array.from({ length: 200 }, (_, i) => 1901 + i) : SENSITIVE;
+  // 1901-01-01 is lunar 1900-11-11. The original three single-year samples
+  // each start in the regular eleventh month; only those may run independently.
+  let previous = { year: 1900, month: 11, day: 10, isLeap: false };
+  const results = [];
+  for (const year of years) {
+    const bytes = fs.readFileSync(path.join(dir, `T${year}e.txt`));
+    if (!full) previous = { year: year - 1, month: 11, day: { 2057: 25, 2089: 19, 2097: 17 }[year], isLeap: false };
+    if (!full || year % 10 === 1) console.error(`[HKO] ${year}: 逐日核验双向转换、分歧提示与节气日期`);
+    const table = parseTable(year, bytes, previous);
+    previous = table.days.at(-1).lunar;
+    results.push(checkYear(table));
+  }
+  return results;
 }
 
 if (require.main === module) {
-  const dir = process.argv[2];
-  assert(dir, '用法：node scripts/check-hko.js <年表目录>');
-  const results = Object.keys(TABLES).map(year => {
-    console.error(`[HKO] ${year}: 逐日核验双向转换、分歧提示与节气日期`);
-    return checkYear(Number(year), fs.readFileSync(path.join(dir, `T${year}e.txt`)));
-  });
+  const [, , dir, flag] = process.argv;
+  assert(dir && (!flag || flag === '--full') && process.argv.length <= 4, '用法：node scripts/check-hko.js <年表目录> [--full]');
+  const results = run(dir, Boolean(flag));
   console.log(JSON.stringify(results, null, 2));
-  if (results.some(r => r.missed.length || r.extra.length || r.termDifferences.length ||
+  assert.deepEqual(results.flatMap(r => r.termDifferences), flag ? DIFFERENCES : [], '交节分歧已改变，请复核');
+  if (results.some(r => r.missed.length || r.extra.length ||
     r.reverse.join() !== r.differences.join())) process.exitCode = 1;
 }
+module.exports = { nextLunar, parseTable, checkYear };

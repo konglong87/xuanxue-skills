@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.9.0" src="https://img.shields.io/badge/version-v0.9.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.10.0" src="https://img.shields.io/badge/version-v0.10.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -108,6 +108,14 @@
 
 以下是用虚构资料生成的结果，点击图片可放大。
 
+### 第一次看盘？先读这三句话
+
+打开 `report.html`，先读「白话摘要、怎么读、下一步核对」。八字、事业、紫微和双人合盘都从本次计算中选出一个具体问题，方便你对照实际经历。再点右上角「打开交互盘」查看细节。
+
+<p align="center">
+  <a href="docs/images/summary.jpg"><img src="docs/images/summary.jpg" alt="八字报告首屏：白话摘要、阅读方法和核对问题，右侧是四柱详盘" width="100%"></a>
+</p>
+
 ### 选一个年份，看看和上一年有什么不同
 
 打开八字或事业页的「人生阶段」，点下方任一年，上方就会显示对应的十年。示例中，**2026 年有 4 组关联，2027 年有 3 组**。少的是日柱与流年的六合，另外三组的关系也有变化。柱高和颜色只表示关联的柱对数，不是吉凶分数或事件概率。
@@ -119,10 +127,16 @@
 <details>
 <summary>怎样留下自己的判断？展开看回溯标记</summary>
 
-八字、事业和紫微页均可按年份、领域标记「支持、反例、混合、未知」。这些是个人判断，和命盘计算分栏显示。**刷新前点「导出标记」**，下次在「导入已有标记」中粘贴 `history.json` 的内容。页面编辑不会改写原始报告。[查看导入规则](docs/CROSS-SYSTEM.md)
+八字、事业和紫微页均可按年份、领域标记「支持、反例、混合、未知」。这些是个人判断，和命盘计算分栏显示。**刷新前点「导出标记」**，下次在「导入已有标记或对比版本」中粘贴 `history.json`，点「对比当前标记」。对比不覆盖现有记录。页面编辑不会改写原始报告。[查看导入规则](docs/CROSS-SYSTEM.md)
 
 <p align="center">
   <a href="docs/images/history.jpg"><img src="docs/images/history.jpg" alt="离线回溯：按年份、领域添加标记，分别查看用户判断与命盘计算" width="100%"></a>
+</p>
+
+示例中，2022 年的事业标记从「支持」改为「混合」。这里比较的是个人判断的变化，不是预测命中率。
+
+<p align="center">
+  <a href="docs/images/history-compare.jpg"><img src="docs/images/history-compare.jpg" alt="从旧版到当前：记录新增、变更、移除和不变的明细" width="100%"></a>
 </p>
 
 </details>
@@ -250,7 +264,7 @@ claude --plugin-dir /absolute/path/to/xuanxue-skills
 
 | Agent | 状态 | 当前证据 |
 |---|---|---|
-| `claude-code` | `experimental` | 本机 CLI 在隔离项目中列出六个技能；本版未验证模型自主调用 |
+| `claude-code` | `experimental` | 已列出六个技能；受限环境下，模型选中八字和紫微并调用出图，未覆盖全部技能 |
 | `codex` | `experimental` | 本机 CLI 发现六个已启用的项目技能；本版未验证模型自主调用 |
 | `cursor` | `experimental` | 安装生命周期和运行探针通过；真实发现受测试机登录状态阻塞 |
 | `trae` | `experimental` | 路径映射和安装生命周期通过；当前没有可用的 Trae 真机 |
@@ -273,10 +287,10 @@ host vision -> skills/palm contract
 
 `core/` 不依赖 skills。五个宿主共享同一份计算内核和运行时，运行时零外部依赖；内联的 `lunar-javascript` 保留 MIT 许可证与来源。
 
-- 排盘核验：[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md) · [历法交叉验证（含三份独立年表逐日核验）](docs/CALENDAR-COMPARISON.md) · [八字规则与反证](docs/BAZI-RULES.md) · [紫微限年对照](docs/ZIWEI-ADVANCED.md)
+- 排盘核验：[383 条黄金案例及来源分级](docs/GOLDEN-CASES.md) · [200 年逐日历法核验](docs/CALENDAR-COMPARISON.md) · [各 2,400 例第三方排盘对照](docs/ORACLE-CHECKS.md) · [八字规则与反证](docs/BAZI-RULES.md) · [紫微限年对照](docs/ZIWEI-ADVANCED.md)
 - 模型评测：[结构化判读与引用](docs/XUANXUE-BENCH.md) · [裸答与排盘辅助配对实测](docs/BENCH-COLLECT.md)。`npm run bench` 仅自测评分器，不是模型成绩或现实预测准确率。
 
-紫微在换算日落入 2057-09-28 至 2057-10-27 的已知公农历分歧区间时提示复核，不擅自改盘。单证据对照评测同时检查「该变的判断是否改变」和「无关判断是否保持」。
+紫微在换算日落入 2057-09-28 至 2057-10-27 的已知公农历分歧区间时提示复核，不擅自改盘。1917 年大雪、1927 年白露附近的八字也会提示核对交节。单证据对照评测同时检查「该变的判断是否改变」和「无关判断是否保持」。
 
 开发验证：
 

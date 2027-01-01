@@ -11,20 +11,13 @@ const pkg = require(path.join(oraclePath, 'package.json'));
 if (pkg.name !== 'iztro' || pkg.version !== '2.6.1') throw new Error('Oracle must be iztro@2.6.1');
 const { astro } = require(oraclePath);
 astro.config({ yearDivide: 'normal', dayDivide: 'current' });
-const STARS = ['紫微','天机','太阳','武曲','天同','廉贞','天府','太阴','贪狼','巨门','天相','天梁','七杀','破军','文昌','文曲','左辅','右弼','禄存','擎羊','陀罗','天马'];
+const { expectedChart } = require('./oracles/ziwei');
 const cases = [];
 function add(date, hour, gender, expectedDate = date, boundary = '00:00', time) {
   const input = { birthDate: date, birthTime: time || `${String(hour * 2).padStart(2, '0')}:30`,
     longitude: 120, utcOffsetMinutes: 480, gender,
     options: { useTrueSolar: false, dayBoundary: boundary, yearBoundary: 'lunar-new-year', leapMonthPolicy: 'same-month' } };
-  const chart = astro.bySolar(expectedDate, hour, gender === 'male' ? '男' : '女', false, 'zh-CN');
-  cases.push({ input, oracleDate: expectedDate, expected: {
-    life: chart.earthlyBranchOfSoulPalace, body: chart.earthlyBranchOfBodyPalace, bureau: chart.fiveElementsClass,
-    palaces: chart.palaces.map(p => ({ branch: p.earthlyBranch, stem: p.heavenlyStem,
-      name: p.name === '命宫' ? p.name : `${p.name}宫`, body: p.isBodyPalace,
-      stars: [...p.majorStars, ...p.minorStars].filter(s => STARS.includes(s.name))
-        .map(s => s.name + (s.mutagen || '')).sort(), decade: p.decadal.range })),
-  } });
+  cases.push({ input, oracleDate: expectedDate, expected: expectedChart(astro, expectedDate, hour, gender) });
 }
 for (let year = 1984; year < 1994; year++) {
   for (const hour of [0, 5, 10]) add(`${year}-${String(year % 9 + 3).padStart(2, '0')}-18`, hour, year % 2 ? 'female' : 'male');

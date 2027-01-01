@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.9.0" src="https://img.shields.io/badge/version-v0.9.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.10.0" src="https://img.shields.io/badge/version-v0.10.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -109,6 +109,14 @@ If required information is missing, the skill asks for it together instead of gu
 
 These are actual outputs for fictional profiles. Click any image for a larger view.
 
+### Read the summary first
+
+Open `report.html` for a plain-language summary, a guide to the chart and one question to check against your experience. All four report types include these prompts. Use the top-right link to explore the interactive chart.
+
+<p align="center">
+  <a href="docs/images/summary.jpg"><img src="docs/images/summary.jpg" alt="Bazi report with a plain-language summary, reading guide and a question next to the chart" width="100%"></a>
+</p>
+
 ### What changed from one year to the next?
 
 Open **人生阶段** in the Bazi or career viewer and select any year in the grid. The bars show its decade. In this example, **four pillar pairs in 2026 become three in 2027**. The Day Pillar pairing drops out and the three remaining relationships change. Height and color count pairs, not luck or event probability.
@@ -120,10 +128,16 @@ Open **人生阶段** in the Bazi or career viewer and select any year in the gr
 <details>
 <summary>How to keep your own notes: see the history editor</summary>
 
-In Bazi, career and Zi Wei, mark a year and topic as supporting, counterexample, mixed or unknown. Your assessment appears separately from the calculation. **Export before refreshing** (导出标记). To restore, paste the contents of `history.json` under 导入已有标记. Edits do not rewrite the original report. [Import rules](docs/CROSS-SYSTEM.md)
+In Bazi, career and Zi Wei, mark a year and topic as supporting, counterexample, mixed or unknown. Your assessment appears separately from the calculation. **Export before refreshing** (导出标记). Paste an older `history.json` under 导入已有标记或对比版本 and click 对比当前标记 for a read-only comparison. Only confirm replacement if you want to restore the older records. Edits do not rewrite the original report. [Import rules](docs/CROSS-SYSTEM.md)
 
 <p align="center">
   <a href="docs/images/history.jpg"><img src="docs/images/history.jpg" alt="Offline history editor with separate columns for personal assessments and calculated evidence" width="100%"></a>
+</p>
+
+The 2022 career assessment changed from supporting to mixed. This tracks personal judgments, not predictive accuracy.
+
+<p align="center">
+  <a href="docs/images/history-compare.jpg"><img src="docs/images/history-compare.jpg" alt="Read-only comparison showing added, changed, removed and unchanged assessments" width="100%"></a>
 </p>
 
 </details>
@@ -251,7 +265,7 @@ claude --plugin-dir /absolute/path/to/xuanxue-skills
 
 | Agent | Status | Current evidence |
 |---|---|---|
-| `claude-code` | `experimental` | The local CLI listed all six project skills. Autonomous invocation was not tested for this release |
+| `claude-code` | `experimental` | All six project skills listed. The model selected Bazi and Zi Wei and exported charts via a restricted command; other skills remain untested |
 | `codex` | `experimental` | The local CLI found all six project skills enabled. Autonomous invocation was not tested for this release |
 | `cursor` | `experimental` | Installer lifecycle and runtime probe pass; real discovery was blocked by the test machine's authentication state |
 | `trae` | `experimental` | Path mapping and installer lifecycle pass; no Trae host was available on the test machine |
@@ -274,10 +288,10 @@ host vision -> skills/palm contract
 
 `core/` never depends on skills. All five hosts share one calculation engine and runtime. Runtime dependencies are vendored; `lunar-javascript` retains its MIT license and provenance.
 
-- Chart checks: [356 sourced cases](docs/GOLDEN-CASES.md) · [calendar comparisons including three full independent annual tables](docs/CALENDAR-COMPARISON.md) · [Bazi rules](docs/BAZI-RULES.md) · [Zi Wei annual layers](docs/ZIWEI-ADVANCED.md).
+- Chart checks: [383 cases by source](docs/GOLDEN-CASES.md) · [200 years of daily calendar checks](docs/CALENDAR-COMPARISON.md) · [2,400 samples per external chart engine](docs/ORACLE-CHECKS.md) · [Bazi rules](docs/BAZI-RULES.md) · [Zi Wei annual layers](docs/ZIWEI-ADVANCED.md).
 - Model evaluation: [structured readings and citations](docs/XUANXUE-BENCH.md) · [paired model runs](docs/BENCH-COLLECT.md). `npm run bench` tests the scorer, not a model or real-world predictions.
 
-Zi Wei flags a known lunar conversion disagreement for effective dates from 2057-09-28 through 2057-10-27 without silently shifting the chart. The evidence contrast suite tests both required changes and stability of unrelated judgments.
+Zi Wei flags a known lunar conversion disagreement for effective dates from 2057-09-28 through 2057-10-27 without silently shifting the chart. Bazi flags the disputed month boundaries near Major Snow in 1917 and White Dew in 1927. The evidence contrast suite tests both required changes and stability of unrelated judgments.
 
 Development verification:
 
