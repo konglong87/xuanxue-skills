@@ -2,11 +2,12 @@
 // This function is bundled as plain JS into each offline document. No birth data or network calls.
 function mount(helpers, model, initial) {
   const { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas,
-    monthView, renderMonths, renderHistory, baziHistory, longPoster } = helpers;
+    monthView, renderMonths, bindHistory, baziHistory, longPoster } = helpers;
   const el = (id) => document.getElementById(id);
   const state = { plan: 0, method: 0, year: model.target, mode: initial };
   const dialog = el('options');
   let view, selection;
+  const refreshHistory = bindHistory(model.history, reviewYear);
   function showMonth(month = 0, day = 0, focus) {
     selection = monthView(model.calendar, view, month, day);
     el('jumpMonths').hidden = !selection;
@@ -143,7 +144,7 @@ function mount(helpers, model, initial) {
     showLayers();
     showMonth(month, day);
     el('parameters').textContent = `岁序 v${model.version} · 本命按${plan.solar ? '真太阳时' : '民用时间'}排日时 · ${plan.boundary} 换日 · ${method.direction} · ${method.label}。`;
-    renderHistory(el('historyReview'), model.history, baziHistory(view), reviewYear);
+    refreshHistory(baziHistory(view));
     if (state.mode === 'natal') renderNatal(view, el, node);
     else renderTimeline(view, state.mode, el, node, choose);
     if (focus) el(focus).querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -190,8 +191,7 @@ function mount(helpers, model, initial) {
     state.plan = view.hasAlternate ? model.boundaries.indexOf(state.boundary) : 0;
     state.method = Number(el('method').value);
     dialog.close();
-    const method = model.plans[state.plan].methods[state.method];
-    const keep = method.periods.some(p => p.years.includes(state.year)) || model.history.some(h => h.year === state.year);
+    const keep = Object.hasOwn(model.plans[state.plan].years, state.year);
     choose(keep ? state.year : model.target);
   };
   const snapshot = () => ({

@@ -13,14 +13,12 @@ function projectHistory(result) {
 }
 
 // Embedded via toString(): all display rules are local, all calculations come from the active plan.
-function renderHistory(root, rows, view, onYear) {
+function renderHistory(root, rows, view, onYear, { domains, marks }) {
   root.hidden = !rows?.length;
   if (root.hidden) {
     root.replaceChildren();
     return;
   }
-  const domains = { career: '事业', relationship: '关系', study: '学习', resource: '资源', health: '健康', other: '其他' };
-  const marks = { support: '支持', counter: '反例', mixed: '混合', unknown: '未知' };
   const doc = root.ownerDocument;
   function node(tag, text, className) {
     const item = doc.createElement(tag);

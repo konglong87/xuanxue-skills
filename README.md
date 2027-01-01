@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.8.0" src="https://img.shields.io/badge/version-v0.8.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.9.0" src="https://img.shields.io/badge/version-v0.9.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -107,6 +107,25 @@
 ## 图表示例
 
 以下是用虚构资料生成的结果，点击图片可放大。
+
+### 选一个年份，看看和上一年有什么不同
+
+打开八字或事业页的「人生阶段」，点下方任一年，上方就会显示对应的十年。示例中，**2026 年有 4 组关联，2027 年有 3 组**。少的是日柱与流年的六合，另外三组的关系也有变化。柱高和颜色只表示关联的柱对数，不是吉凶分数或事件概率。
+
+<p align="center">
+  <a href="docs/images/trend.jpg"><img src="docs/images/trend.jpg" alt="人生阶段：丙午大运的十年趋势、2027 年与上年的关系变化及八十年分布" width="100%"></a>
+</p>
+
+<details>
+<summary>怎样留下自己的判断？展开看回溯标记</summary>
+
+八字、事业和紫微页均可按年份、领域标记「支持、反例、混合、未知」。这些是个人判断，和命盘计算分栏显示。**刷新前点「导出标记」**，下次在「导入已有标记」中粘贴 `history.json` 的内容。页面编辑不会改写原始报告。[查看导入规则](docs/CROSS-SYSTEM.md)
+
+<p align="center">
+  <a href="docs/images/history.jpg"><img src="docs/images/history.jpg" alt="离线回溯：按年份、领域添加标记，分别查看用户判断与命盘计算" width="100%"></a>
+</p>
+
+</details>
 
 ### 手机上查流月、流日与历史记录
 
@@ -231,11 +250,13 @@ claude --plugin-dir /absolute/path/to/xuanxue-skills
 
 | Agent | 状态 | 当前证据 |
 |---|---|---|
-| `claude-code` | `experimental` | 原五技能有历史宿主证据；新增紫微尚未完成宿主发现与真实调用 |
-| `codex` | `experimental` | 官方路径和安装器探针通过；当前测试机的 CLI 异常退出，未完成宿主发现 |
+| `claude-code` | `experimental` | 本机 CLI 在隔离项目中列出六个技能；本版未验证模型自主调用 |
+| `codex` | `experimental` | 本机 CLI 发现六个已启用的项目技能；本版未验证模型自主调用 |
 | `cursor` | `experimental` | 安装生命周期和运行探针通过；真实发现受测试机登录状态阻塞 |
 | `trae` | `experimental` | 路径映射和安装生命周期通过；当前没有可用的 Trae 真机 |
 | `workbuddy` | `experimental` | 已确认技能目录和导入逻辑；宿主内真实发现与调用仍待完成 |
+
+在源码根目录运行 `node scripts/verify-hosts.js`，依次验证五种宿主的用户级和项目级安装、八字与紫微出图、卸载。加 `--discover claude-code codex` 可调用已安装的本机 CLI 检查项目技能列表。两项均使用临时目录，不发起模型对话。
 
 ### 架构与验证
 
@@ -255,12 +276,15 @@ host vision -> skills/palm contract
 - 排盘核验：[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md) · [历法交叉验证](docs/CALENDAR-COMPARISON.md) · [八字规则与反证](docs/BAZI-RULES.md) · [紫微限年对照](docs/ZIWEI-ADVANCED.md)
 - 模型评测：[结构化判读与引用](docs/XUANXUE-BENCH.md) · [裸答与排盘辅助配对实测](docs/BENCH-COLLECT.md)。`npm run bench` 仅自测评分器，不是模型成绩或现实预测准确率。
 
+紫微在换算日落入 2057-09-28 至 2057-10-27 的已知公农历分歧区间时提示复核，不擅自改盘。单证据对照评测同时检查「该变的判断是否改变」和「无关判断是否保持」。
+
 开发验证：
 
 ```bash
 npm install
 npm test -- --runInBand
 node scripts/e2e-smoke.js
+node scripts/benchmark/reading.js --contrast --self-test
 ```
 
 可复算案例、历史时区和对照口径见 [测试案例](docs/TEST-CASES.md)；后续能力见 [路线图](docs/ROADMAP.md)；架构约束见本节上方说明。规则来源为第三方师承资料，不随本仓库分发；每条判据的适用范围写在对应技能的 `methodology.md` 内。

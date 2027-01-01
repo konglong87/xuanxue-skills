@@ -74,6 +74,12 @@ function projectPlan(chart, history, structure = structureFor(chart)) {
     });
     return { label: school.折算法, direction: school.顺排 ? '顺排' : '逆排', periods };
   });
+  // A new journal mark may select an edge year present in just one school.
+  for (const flow of Object.values(years)) {
+    if (methods.some(m => !m.periods.some(p => p.years.includes(flow.year)))) {
+      record(null, { 干支: flow.gz });
+    }
+  }
   const born = cycles.起运流派[0].出生年份;
   for (const { year } of history) {
     // A history year can fall inside only one school. Keep a no-decade projection for the other.

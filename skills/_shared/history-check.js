@@ -2,38 +2,43 @@
 
 const { deepFreeze, isPlainObject } = require('./lib/objects');
 
-const DOMAINS = Object.freeze(['career', 'relationship', 'study', 'resource', 'health', 'other']);
-const ASSESSMENTS = Object.freeze(['support', 'counter', 'mixed', 'unknown']);
-const MAX_CHECKS = 24;
-const YEAR_RANGE = Object.freeze([1900, 2100]);
+const RULES = deepFreeze({
+  version: 1, max: 24, years: [1900, 2100],
+  domains: { career: '事业', relationship: '关系', study: '学习', resource: '资源', health: '健康', other: '其他' },
+  marks: { support: '支持', counter: '反例', mixed: '混合', unknown: '未知' },
+});
+const DOMAINS = Object.freeze(Object.keys(RULES.domains));
+const ASSESSMENTS = Object.freeze(Object.keys(RULES.marks));
+const { max: MAX_CHECKS, years: YEAR_RANGE } = RULES;
 
-function assertInteger(value, label, min, max) {
-  if (!Number.isInteger(value) || value < min || value > max) throw new Error(`${label} 必须是 ${min}~${max} 的整数`);
+// Compiled into both offline viewers. The CLI and JSON importer share one allowlist.
+function validateHistory(value, rules, plain) {
+  const { max, years: [min, end], marks, domains, version } = rules;
+  if (!plain(value) || !Array.isArray(value.checks) || value.checks.length > max) {
+    throw new Error(`history 必须是包含最多 ${max} 条 checks 的普通对象`);
+  }
+  if (Object.keys(value).some(k => k !== 'version' && k !== 'checks') ||
+      (Object.hasOwn(value, 'version') && value.version !== version)) throw new Error('history 版本或字段不受支持');
+  const identities = new Set();
+  const checks = value.checks.map((check, index) => {
+    if (!plain(check)) throw new Error(`history.checks[${index}] 必须是普通对象`);
+    if (Object.keys(check).some(key => !['year', 'domain', 'assessment'].includes(key))) {
+      throw new Error(`history.checks[${index}] 含未声明字段`);
+    }
+    const { year, domain, assessment } = check;
+    if (!Number.isInteger(year) || year < min || year > end) throw new Error(`history.checks[${index}].year 必须是 ${min}~${end} 的整数`);
+    if (typeof domain !== 'string' || !Object.hasOwn(domains, domain)) throw new Error(`history.checks[${index}].domain 无效`);
+    if (typeof assessment !== 'string' || !Object.hasOwn(marks, assessment)) throw new Error(`history.checks[${index}].assessment 无效`);
+    const identity = `${year}:${domain}`;
+    if (identities.has(identity)) throw new Error(`history 不得重复 ${identity}`);
+    identities.add(identity);
+    return { year, domain, assessment };
+  });
+  return { version, checks };
 }
 
 function normalizeHistory(value) {
-  if (value === undefined) return null;
-  if (!isPlainObject(value) || !Array.isArray(value.checks) || value.checks.length > MAX_CHECKS) {
-    throw new Error(`history 必须是包含最多 ${MAX_CHECKS} 条 checks 的普通对象`);
-  }
-  const checks = value.checks.map((check, index) => {
-    if (!isPlainObject(check)) throw new Error(`history.checks[${index}] 必须是普通对象`);
-    const keys = Object.keys(check);
-    if (keys.some(key => !['year', 'domain', 'assessment'].includes(key))) {
-      throw new Error(`history.checks[${index}] 含未声明字段`);
-    }
-    assertInteger(check.year, `history.checks[${index}].year`, ...YEAR_RANGE);
-    if (!DOMAINS.includes(check.domain)) throw new Error(`history.checks[${index}].domain 无效`);
-    if (!ASSESSMENTS.includes(check.assessment)) throw new Error(`history.checks[${index}].assessment 无效`);
-    return { year: check.year, domain: check.domain, assessment: check.assessment };
-  });
-  const identities = new Set();
-  for (const check of checks) {
-    const identity = `${check.year}:${check.domain}`;
-    if (identities.has(identity)) throw new Error(`history 不得重复 ${identity}`);
-    identities.add(identity);
-  }
-  return deepFreeze({ version: 1, checks });
+  return value === undefined ? null : deepFreeze(validateHistory(value, RULES, isPlainObject));
 }
 
 function assessmentText(assessment) {
@@ -60,4 +65,4 @@ function historySection(history, prompts = []) {
   };
 }
 
-module.exports = { ASSESSMENTS, DOMAINS, MAX_CHECKS, YEAR_RANGE, historySection, normalizeHistory };
+module.exports = { RULES, validateHistory, ASSESSMENTS, DOMAINS, MAX_CHECKS, YEAR_RANGE, historySection, normalizeHistory };

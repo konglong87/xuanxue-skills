@@ -1,13 +1,13 @@
 'use strict';
 const { runInNewContext } = require('node:vm');
-const { normalizeHistory } = require('../../_shared/history-check');
+const { normalizeHistory, RULES } = require('../../_shared/history-check');
 const { projectHistory, renderHistory } = require('../../_shared/history-view');
 const { baziHistory } = require('../lib/visuals/history');
 const { selectView } = require('../lib/visuals/model');
 
 // Exercise the same detached function as the offline page, without a browser dependency.
 const draw = runInNewContext(`(${renderHistory.toString()})`);
-const render = (root, rows, view, onYear) => draw(root, rows, view && baziHistory(view), onYear);
+const render = (root, rows, view, onYear) => draw(root, rows, view && baziHistory(view), onYear, RULES);
 function container() {
   const doc = {
     createElement(tag) {

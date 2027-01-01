@@ -15,7 +15,7 @@ description: Use when the user supplies 出生日期 and 出生时间 and explic
 
 需要专题图片时，从本技能真实目录运行 `node scripts/calculate.js --deliver "<新目录>"`，通过 stdin 传同一份 JSON；要保留完整判读数据改用 `--chart`，无参数仅计算。`visuals.image` 是当前十年事业财运图，`visuals.life` 是八步大运关系分布，`visuals.page` 可切换年份、换日与折算，`visuals.report`、`visuals.text` 为固定口径的报告。专题图仅使用通过校验的八字，按岁干十神提供核验问题，不含外部奇门盘；用户要求奇门增强时仍须另按下述流程核对完整 JSON。不要把柱对数量或颜色解释成吉凶、收益率或职业等级。
 
-流月见 `bazi.flowCalendar.months`，按固定 UTC+8 交节。需要长图时交付实际存在的 `visuals.long`，交互页可另选节月、流日后保存长图。可选 `history.checks` 仅作用户自标记，不能把命盘关系当作已验证的职业事件。
+流月见 `bazi.flowCalendar.months`，按固定 UTC+8 交节。需要长图时交付实际存在的 `visuals.long`，交互页可另选节月、流日后保存长图。「人生阶段」十年趋势只统计流年关联柱对数，不代表吉凶或概率，每运首年不跨运比较。页面标记仅暂存，刷新前请导出 `history.json`；导入会替换全部标记，不改写静态报告。可选 `history.checks` 仅作用户自标记，不能把命盘关系当作已验证的职业事件。
 
 用户需要 PDF 时，在上述出图命令末尾加 `--pdf`。仅当 `pdf.status` 为 `ready` 才交付 `visuals.pdf`；否则说明未生成 PDF，仍交付已生成的离线报告和图片。不要上传命盘到第三方转换服务。
 

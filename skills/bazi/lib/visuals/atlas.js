@@ -15,26 +15,63 @@ function atlas(view, landscape, mode) {
   function rect(x, y, w, h, color, r = 0, outline = false) {
     parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}" rx="${r}"${outline ? ` stroke="${accent}" stroke-width="5"` : ''}/>`);
   }
-  function map() {
-    text(54, 298, '八步大运 · 流年关系分布', 36, ink, 'start', true);
-    heat.forEach((fill, i) => {
-      rect(710 + i * 53, 264, 46, 43, fill, 7);
-      text(733 + i * 53, 294, i, 23, i >= 3 ? paper : ink, 'middle');
+  function trend() {
+    text(54, 270, '十年趋势 · 流年关系柱对数', 34, ink, 'start', true);
+    text(1024, 269, `${period.gz}大运 · ${period.from}–${period.to}`, 26, muted, 'end');
+    const baseline = 396, step = 970 / period.years.length;
+    rect(54, baseline, 970, 2, '#bccdc0');
+    period.years.forEach((year, i) => {
+      const x = 54 + step * (i + 0.5), n = period.counts[i];
+      const selected = year === flow.year, height = n * 15;
+      if (selected) rect(x - 43, 285, 86, 153, '#f8ecdd', 9);
+      rect(x - 23, baseline - height, 46, height, selected ? accent : '#467a6d', 4);
+      text(x, baseline - height - 9, n, 26, selected ? accent : ink, 'middle', true);
+      text(x, 426, year, 24, selected ? accent : ink, 'middle', selected);
     });
-    text(54, 351, '每格一年，数字为流年与原局四柱、大运之间有关系的柱对数。', 25, muted);
+
+    // Keep both sets of partners visible even when the total is unchanged.
+    function partners(y, annual, record) {
+      const names = record.links.filter(([, right]) => right === `流年${annual.gz}`).map(([left]) => left);
+      text(70, y, `${annual.year} ${annual.gz}年 · ${record.annualCount} 组`, 24, muted);
+      text(350, y, names.join('、') || '未见流年柱对关系', 24);
+    }
+    rect(54, 450, 972, 122, '#eef3ea', 10);
+    const index = period.years.indexOf(flow.year);
+    let change = '本运首年，不跨运比较';
+    if (index > 0) {
+      const previous = plan.years[period.years[index - 1]];
+      const delta = period.counts[index] - period.counts[index - 1];
+      change = `较 ${previous.year} 年` + (delta === 0 ? '持平' : `${delta > 0 ? '增加' : '减少'} ${Math.abs(delta)} 组`);
+      partners(524, previous, plan.overlays[`${period.gz}:${previous.gz}`]);
+    }
+    text(70, 486, `${flow.year} ${flow.gz}年 · ${overlay.annualCount} / 5 组 · ${change}`, 28, accent, 'start', true);
+    partners(index > 0 ? 558 : 539, flow, overlay);
+  }
+  function map() {
+    // Keep the 1440px export boundary used by longPoster, including all 80 cells.
+    if (period) trend();
+    const heading = period ? 619 : 298;
+    const rowHeight = period ? 74 : 96;
+    text(54, heading, '八步大运 · 流年关系分布', 34, ink, 'start', true);
+    heat.forEach((fill, i) => {
+      rect(710 + i * 53, heading - 34, 46, 43, fill, 7);
+      text(733 + i * 53, heading - 4, i, 23, i >= 3 ? paper : ink, 'middle');
+    });
+    if (!period) text(54, 351, '每格一年，数字为流年与原局四柱、大运之间有关系的柱对数。', 25, muted);
     method.periods.forEach((p, i) => {
-      const top = 388 + i * 96;
-      text(54, top + 33, `${p.gz} · ${p.god}`, 25, p === period ? accent : ink, 'start', true);
-      text(54, top + 68, `${p.age}–${p.endAge} 虚岁`, 22, muted);
+      const top = (period ? 642 : 388) + i * rowHeight;
+      const center = top + (rowHeight - 8) / 2;
+      text(54, center - 6, `${p.gz} · ${p.god}`, 25, p === period ? accent : ink, 'start', true);
+      text(54, center + 23, `${p.age}–${p.endAge} 虚岁`, 22, muted);
       p.years.forEach((year, j) => {
         const x = 225 + 80 * j, n = p.counts[j], color = n >= 3 ? paper : ink;
-        rect(x, top, 72, 83, heat[n], 10, year === flow.year);
-        text(x + 36, top + 29, year, 22, color, 'middle');
-        text(x + 36, top + 66, n, 32, color, 'middle', true);
+        rect(x, top, 72, rowHeight - 8, heat[n], 9, year === flow.year);
+        text(x + 36, center - 8, year, 22, color, 'middle');
+        text(x + 36, center + 23, n, 29, color, 'middle', true);
       });
     });
-    text(55, 1213, period ? `${flow.year} ${flow.gz}年 · ${period.gz}大运 · ${overlay.annualCount} / 5 组` : `${flow.year} 年${note}，未列入图中`, 33, accent, 'start', true);
-    text(55, 1264, '每对最多记一次。深浅只区分数量，不表示运势好坏或事件概率。', 25, muted);
+    if (!period) text(55, 1213, `${flow.year} 年${note}，未列入图中`, 33, accent, 'start', true);
+    text(55, 1275, '流年与原局四柱、大运逐对比较。每对只计一次，数量不表示吉凶或事件概率。', 24, muted);
   }
   function ledger() {
     text(54, 297, period ? `${period.from}–${period.to} · ${period.gz}大运` : `${flow.year} 年 · ${note}`, 36, ink, 'start', true);

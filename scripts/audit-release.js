@@ -11,6 +11,7 @@ const REQUIRED_PACKAGE_FILES = Object.freeze([
   'vendor/lunar-javascript/package.json', 'vendor/lunar-javascript/lunar.js',
   'core/index.js', 'core/calendar/index.js', 'core/ziwei/index.js',
   'scripts/agent-install/cli.js', 'scripts/agent-install/cross-check.js', 'skills/bazi/scripts/calculate.js', 'skills/ziwei/scripts/calculate.js',
+  'skills/bazi/lib/visuals/trend.css', 'skills/_shared/history-editor.js',
   'core/calendar/flow-calendar.js', 'skills/_shared/history-view.js', 'skills/_shared/history.css',
   'skills/bazi/lib/visuals/months.js', 'skills/bazi/lib/visuals/long-poster.js', 'skills/bazi/lib/visuals/history.js',
   'core/calendar/solar-equation.js', 'skills/_shared/json-cli.js', 'skills/_shared/qimen-report.js',

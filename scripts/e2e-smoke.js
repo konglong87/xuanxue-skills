@@ -82,6 +82,9 @@ function verifyChartExport() {
     check('baziCli', () => assert.equal(flowCalendar.months.length, 12));
     check('baziCli', () => assert.ok(flowCalendar.months.every(m => long.includes(m.start))));
     check('baziCli', () => assert.ok(page.includes('保存长图') && page.includes('历史回溯') && page.includes('dayPick')));
+    check('baziCli', () => assert.ok(page.includes('id="lifeTrend"') && page.includes('id="historyExport"')));
+    check('baziCli', () => assert.match(fs.readFileSync(visuals.life, 'utf8'), /十年趋势/));
+
     check('baziCli', () => assert.doesNotMatch(long, /1991-02-18|history|counter|<script|undefined/));
     check('baziCli', () => assert.match(fs.readFileSync(visuals.text, 'utf8'), /十二节月/));
     const [rule, witness] = layers[0].facts.signals[0];
@@ -137,6 +140,8 @@ function verifyPackageCharts() {
       check(category, () => assert.doesNotMatch(fs.readFileSync(text, 'utf8'), /1991-02-18|1993-07-22|undefined/));
       const html = fs.readFileSync(page, 'utf8'), svg = fs.readFileSync(image, 'utf8');
       check(category, () => assert.match(html, /Content-Security-Policy/));
+      check(category, () => assert.equal(html.includes('id="historyImport"'), skill !== 'love-marriage'));
+      check(category, () => assert.equal(html.includes('id="lifeTrend"'), skill === 'wealth-career'));
       check(category, () => assert.match(svg, /^<svg/));
       check(category, () => assert.doesNotMatch(svg, /<script/i));
       check(category, () => assert.doesNotMatch(html + svg, /1991-02-18|1993-07-22|utcOffsetMinutes/));

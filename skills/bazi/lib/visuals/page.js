@@ -8,7 +8,7 @@ const { bindChartExport } = require('../../../_shared/chart-export');
 const { renderTimeline } = require('./timeline');
 const { atlas } = require('./atlas');
 const { monthView, renderMonths } = require('./months');
-const { renderHistory } = require('../../../_shared/history-view');
+const { editorHTML, editorSource } = require('../../../_shared/history-editor');
 const { baziHistory } = require('./history');
 const { longPoster } = require('./long-poster');
 const { mount } = require('./viewer');
@@ -27,14 +27,14 @@ function icon(name) {
 
 function page(model, landscape, initial = 'cycles') {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const helpers = { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas, monthView, renderMonths, renderHistory, baziHistory, longPoster };
+  const helpers = { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas, monthView, renderMonths, baziHistory, longPoster };
   const bundle = Object.entries(helpers).map(([name, fn]) => `${name}:${fn.toString()}`).join(',\n');
-  const code = `(${mount.toString()})({${bundle}}, ${data}, ${JSON.stringify(initial)});`.replace(
+  const code = `(${mount.toString()})({${bundle},bindHistory:${editorSource()}}, ${data}, ${JSON.stringify(initial)});`.replace(
     /\r\n?/g,
     '\n',
   );
   const digest = createHash('sha256').update(code).digest('base64');
-  const css = viewerStyles(__dirname, { history: true });
+  const css = viewerStyles(__dirname, { history: true, extra: ['trend.css'] });
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; base-uri 'none'; form-action 'none'">
@@ -63,12 +63,12 @@ ${readingLink(model.target)}
 <div id="years" class="grid" role="group" aria-label="选择流年"></div></section>
 <section id="life" hidden><div class="heading"><h2>八步大运</h2><span class="hint">从浅到深 · 0–5 组</span><button id="lifeTarget">定位 ${model.target}</button></div>
 <p class="hint">每格一年，数字是流年与原局四柱、大运之间有关系的柱对数。同一对只计一次，深浅不表示吉凶。</p>
-<div class="heatSelection"><span id="heatNote" aria-live="polite"></span><a href="#layers">看依据 ↓</a></div><div id="heatmap" role="group" aria-label="八十年流年关系分布"></div></section>
+<div class="heatSelection"><span id="heatNote" aria-live="polite"></span><a href="#layers">看依据 ↓</a></div><div id="lifeTrend"></div><div id="heatmap" role="group" aria-label="八十年流年关系分布"></div></section>
 <section id="career" hidden><div class="heading"><h2>事业财运</h2><span id="careerRange" class="hint"></span></div>
 <p id="careerFocus" aria-live="polite"></p><div class="ledgerHead"><b>流年</b><b>岁干与主题</b><b>可尝试</b><b>留意代价</b></div>
 <div id="ledger" role="group" aria-label="选择事业财运年份"></div><p id="careerNotice" class="hint"></p></section>
 <div id="focus" aria-live="polite"></div>
-<div class="quick"><a id="jumpMonths" href="#monthSection">流月与流日 ↓</a>${model.history.length ? '<a href="#historyReview">历史回溯 ↓</a>' : ''}<a href="#layers">岁运对照 ↓</a></div>
+<div class="quick"><a id="jumpMonths" href="#monthSection">流月与流日 ↓</a><a href="#historyEditor">历史回溯 ↓</a><a href="#layers">岁运对照 ↓</a></div>
 <section id="monthSection" hidden>
 <div class="heading"><h2>流月</h2><span class="hint" id="monthYear"></span><button id="saveLong">${icon('save')}保存长图</button></div>
 <div id="months" role="group" aria-label="按交节选择流月"></div>
@@ -79,7 +79,7 @@ ${readingLink(model.target)}
 <p class="hint" id="dayRule"></p>
 <details><summary>查看计算参数与依据</summary><p id="parameters"></p><p>以立春换年，十二个节依次换月，不以农历初一为界。流日按交节所在公历日的日柱顺推，不对流日另作出生地真太阳时校正。十神按所选盘日干计算，地支关系来自规则表。</p><p>长图包含当前视图、十二节月与选中流日，不含回溯标记。</p></details>
 </section>
-<section id="historyReview" hidden></section>
+${editorHTML()}
 <section id="layers"><div class="heading"><h2>岁运对照</h2><span class="hint" id="layerYear"></span></div>
 <div id="interpret" aria-live="polite"></div>
 <details id="evidence"><summary>柱位依据与成局条件</summary><div id="layerLinks"></div><div id="formations"></div><p id="layerNote" class="hint"></p></details></section>

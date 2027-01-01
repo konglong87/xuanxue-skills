@@ -1,12 +1,17 @@
 'use strict';
 
 // This function is embedded in the CSP-hashed script. Keep browser code independent of Node APIs.
-function mount(bindChartExport, model, selectView, poster, explain, renderHistory, historyFor) {
+function mount(bindChartExport, model, selectView, poster, explain, bindHistory, historyFor) {
   const el = id => document.getElementById(id);
   const board = el('board');
   const picker = el('period');
   const state = {};
   let view;
+  const refreshHistory = bindHistory(model.history, year => {
+    const index = model.periods.findIndex(p => p.years.some(y => y.year === year));
+    choosePeriod(index, year);
+    el('insight').focus();
+  });
 
   function node(tag, label, className) {
     const item = document.createElement(tag);
@@ -103,11 +108,7 @@ function mount(bindChartExport, model, selectView, poster, explain, renderHistor
     summary.append(node('strong', `${flow.year} ${flow.gz}　${flow.age} 虚岁`));
     if (decadePalace) summary.append(summaryLink('限', decadePalace));
     summary.append(summaryLink('年', annualPalace));
-    renderHistory(el('historyReview'), model.history, historyFor(model, flow.year), year => {
-      const index = model.periods.findIndex(p => p.years.some(y => y.year === year));
-      choosePeriod(index, year);
-      el('insight').focus();
-    });
+    refreshHistory(historyFor(model, flow.year));
   }
 
   function choosePeriod(index, year) {

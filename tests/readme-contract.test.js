@@ -112,7 +112,7 @@ describe('bilingual open-source onboarding', () => {
   });
 
   test('bilingual previews link to the same local, nonempty JPEGs with descriptions', () => {
-    const names = ['bazi', 'flow-mobile', 'ziwei', 'pair', 'bazi-long', 'career-long'];
+    const names = ['bazi', 'trend', 'history', 'flow-mobile', 'ziwei', 'pair', 'bazi-long', 'career-long'];
     const expected = names.map(name => `docs/images/${name}.jpg`).sort();
     for (const file of ['README.md', 'README_EN.md']) {
       const links = [...readText(file).matchAll(/<a href="(docs\/images\/[^"]+)"><img src="([^"]+)" alt="([^"]+)"/g)];

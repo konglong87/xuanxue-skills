@@ -7,9 +7,9 @@ const linkStyles = `
 .reading-link a:hover { color: #ae412e; }
 @media print { .reading-link { display: none; } }`;
 
-function viewerStyles(directory, { history = false } = {}) {
+function viewerStyles(directory, { history = false, extra = [] } = {}) {
   const historyStyles = history ? fs.readFileSync(path.join(__dirname, 'history.css'), 'utf8') : '';
-  return (fs.readFileSync(path.join(directory, 'viewer.css'), 'utf8') + linkStyles + historyStyles).replace(/\r\n?/g, '\n');
+  return (['viewer.css', ...extra].map(name => fs.readFileSync(path.join(directory, name), 'utf8')).join('\n') + linkStyles + historyStyles).replace(/\r\n?/g, '\n');
 }
 function readingLink(year) {
   if (!Number.isInteger(year)) throw new Error('图文报告年份无效');

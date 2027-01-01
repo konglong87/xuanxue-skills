@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.8.0",
+  "projectVersion": "0.9.0",
   "currentSkills": [
     "bazi",
     "palm",
@@ -26,6 +26,18 @@
         "https://docs.anthropic.com/en/docs/claude-code/slash-commands"
       ],
       "evidence": [
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "v0.9.0 隔离 user/project 均通过安装、六个链接、八字和紫微双探针、从已安装入口直接出图及卸载。未验证本版宿主模型调用。"
+        },
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "Claude Code 2.1.358 使用隔离项目配置，stream-json 初始化响应的 commands 列出全部六个技能。未发送模型请求，不代表自主调用。"
+        },
         {
           "type": "runtime",
           "status": "passed",
@@ -84,6 +96,18 @@
         {
           "type": "install",
           "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "v0.9.0 隔离 user/project 均通过安装、六个链接、八字和紫微双探针、从已安装入口直接出图及卸载。未验证本版宿主模型调用。"
+        },
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "Codex CLI 0.180.0-alpha.5.1 app-server skills/list 强制刷新，隔离项目列出六个已启用的 repo 技能，无项目错误。未发送模型请求，不代表自主调用。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
           "checkedAt": "2026-12-30",
           "detail": "隔离项目实测从 bd32850（0.3.3）升级至 0.4.0，verify 六个链接和双探针通过，直接执行安装后的八字、紫微、双人合盘脚本得到图页，卸载清除六个链接。未验证宿主自主调用。"
         },
@@ -133,6 +157,12 @@
         {
           "type": "install",
           "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "v0.9.0 隔离 user/project 均通过安装、六个链接、八字和紫微双探针、从已安装入口直接出图及卸载。未验证本版宿主模型调用。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
           "checkedAt": "2026-08-12",
           "detail": "npx 安装器在隔离 HOME 与项目目录中完成完整生命周期。"
         },
@@ -161,6 +191,12 @@
         "https://docs.trae.ai/ide/skills"
       ],
       "evidence": [
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "v0.9.0 隔离 user/project 均通过安装、六个链接、八字和紫微双探针、从已安装入口直接出图及卸载。未验证本版宿主模型调用。"
+        },
         {
           "type": "install",
           "status": "passed",
@@ -193,6 +229,12 @@
         "WorkBuddy.app v5.3.8 应用包内置路径与本地技能导入逻辑"
       ],
       "evidence": [
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-01",
+          "detail": "v0.9.0 隔离 user/project 均通过安装、六个链接、八字和紫微双探针、从已安装入口直接出图及卸载。未验证本版宿主模型调用。"
+        },
         {
           "type": "install",
           "status": "passed",

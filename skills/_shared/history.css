@@ -18,3 +18,25 @@
   #historyReview .historyMarks { display: flex; flex-wrap: wrap; gap: 0 12px; }
   #historyReview .historyMarks small { width: 100%; }
 }
+#historyEditor { margin-top: 16px; border-top: 1px solid var(--rule); }
+#historyEditor .journalHead, #historyEditor .journalActions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+#historyEditor .journalHead { justify-content: space-between; }
+#historyEditor p, #historyCount { color: #53665e; font-size: 14px; line-height: 1.7; }
+#historyEditor p { margin: 8px 0; }
+#historyEditor .journalFields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; align-items: end; gap: 14px; margin: 16px 0 10px; }
+#historyEditor label { display: grid; gap: 6px; font-size: 14px; }
+#historyEditor :is(select,input,textarea,button) { font: inherit; color: var(--ink); background: #fffefa; border: 1px solid #c8d4ca; border-radius: 8px; padding: 8px 12px; min-height: 42px; }
+#historyEditor :is(select,input,textarea) { width: 100%; min-width: 0; font-size: 16px; }
+#historyEditor textarea { resize: vertical; min-height: 96px; margin-bottom: 8px; }
+#historyEditor #historySave { background: var(--pine); color: white; }
+#historyEditor button { cursor: pointer; font-size: 14px; }
+#historyEditor button:disabled { opacity: .48; cursor: default; }
+#historyEditor .journalActions { justify-content: end; gap: 10px; }
+#historyEditor #historyStatus { color: #924225; }
+#historyEditor #historyStatus:empty { display: none; }
+@media (max-width: 720px) {
+  #historyEditor .journalFields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #historyEditor .journalActions button { flex: 1; }
+  #historyEditor :is(input,select) { padding: 6px; }
+}
+@media print { #historyEditor { display: none; } }

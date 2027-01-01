@@ -1,0 +1,25 @@
+#lifeTrend { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+#lifeTrend .trendHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 5px 14px; }
+#lifeTrend h3 { margin: 0; font: bold 20px/1.4 var(--serif); }
+#lifeTrend .trendBars { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+#lifeTrend button {
+  flex-direction: column; gap: 5px; padding: 32px 0 6px; border-color: transparent;
+  scroll-margin-top: 100px; font-weight: 600;
+}
+#lifeTrend .trendPlot {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  width: 100%; height: 80px; border-bottom: 1px solid #b6c8ba;
+}
+#lifeTrend .trendPlot b { flex: none; font-size: 17px; line-height: 26px; }
+#lifeTrend .trendBar { flex: none; width: min(54%, 42px); border-radius: 4px 4px 0 0; background: #467a6d; }
+#lifeTrend button[aria-pressed=true] { background: #fcf0e6; border-color: var(--cinnabar); color: #913923; }
+#lifeTrend button[aria-pressed=true] .trendBar { background: var(--cinnabar); }
+#lifeTrend .trendDetail { padding: 12px 16px; background: #eff4ed; border-radius: 9px; line-height: 1.65; }
+#lifeTrend .trendDetail p { display: flex; gap: 12px; margin-top: 4px; font-size: 14px; }
+#lifeTrend .trendDetail b { flex: 0 0 4.5em; white-space: nowrap; color: var(--pine); }
+@media (max-width: 750px) {
+  #lifeTrend .trendBars { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+  #lifeTrend .trendPlot { height: 55px; }
+  #lifeTrend .trendDetail { padding: 10px 12px; font-size: 14px; }
+  #lifeTrend .trendDetail p { gap: 8px; }
+}

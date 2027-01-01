@@ -25,6 +25,7 @@ function chartModel(result) {
   return deepFreeze({
     ...frame,
     history: projectHistory(supplement),
+    ...(supplement.lunarNotice && { lunarNotice: supplement.lunarNotice }),
     policy: policyNote.join(' · '),
     body: chart.命身.身宫,
     bureau: chart.五行局.name,

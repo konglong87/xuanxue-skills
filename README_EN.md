@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.8.0" src="https://img.shields.io/badge/version-v0.8.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.9.0" src="https://img.shields.io/badge/version-v0.9.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -108,6 +108,25 @@ If required information is missing, the skill asks for it together instead of gu
 ## Chart gallery
 
 These are actual outputs for fictional profiles. Click any image for a larger view.
+
+### What changed from one year to the next?
+
+Open **人生阶段** in the Bazi or career viewer and select any year in the grid. The bars show its decade. In this example, **four pillar pairs in 2026 become three in 2027**. The Day Pillar pairing drops out and the three remaining relationships change. Height and color count pairs, not luck or event probability.
+
+<p align="center">
+  <a href="docs/images/trend.jpg"><img src="docs/images/trend.jpg" alt="Ten-year trend, changes from 2026 to 2027 and the full 80-year grid" width="100%"></a>
+</p>
+
+<details>
+<summary>How to keep your own notes: see the history editor</summary>
+
+In Bazi, career and Zi Wei, mark a year and topic as supporting, counterexample, mixed or unknown. Your assessment appears separately from the calculation. **Export before refreshing** (导出标记). To restore, paste the contents of `history.json` under 导入已有标记. Edits do not rewrite the original report. [Import rules](docs/CROSS-SYSTEM.md)
+
+<p align="center">
+  <a href="docs/images/history.jpg"><img src="docs/images/history.jpg" alt="Offline history editor with separate columns for personal assessments and calculated evidence" width="100%"></a>
+</p>
+
+</details>
 
 ### Solar months, daily intervals and history on mobile
 
@@ -232,11 +251,13 @@ claude --plugin-dir /absolute/path/to/xuanxue-skills
 
 | Agent | Status | Current evidence |
 |---|---|---|
-| `claude-code` | `experimental` | Historical host evidence covers the original five skills; Zi Wei host discovery and invocation are not yet verified |
-| `codex` | `experimental` | Official paths and installer probes pass; the test machine's CLI exited abnormally before host discovery |
+| `claude-code` | `experimental` | The local CLI listed all six project skills. Autonomous invocation was not tested for this release |
+| `codex` | `experimental` | The local CLI found all six project skills enabled. Autonomous invocation was not tested for this release |
 | `cursor` | `experimental` | Installer lifecycle and runtime probe pass; real discovery was blocked by the test machine's authentication state |
 | `trae` | `experimental` | Path mapping and installer lifecycle pass; no Trae host was available on the test machine |
 | `workbuddy` | `experimental` | Skill directory and import logic were confirmed; real host discovery and invocation remain pending |
+
+Run `node scripts/verify-hosts.js` from source to test both install scopes, direct Bazi and Zi Wei exports and cleanup for all five hosts. Append `--discover claude-code codex` to query the installed CLIs for project skills. Both checks use disposable directories and send no model prompts.
 
 ### Architecture and verification
 
@@ -256,12 +277,15 @@ host vision -> skills/palm contract
 - Chart checks: [356 sourced cases](docs/GOLDEN-CASES.md) · [calendar comparisons](docs/CALENDAR-COMPARISON.md) · [Bazi rules](docs/BAZI-RULES.md) · [Zi Wei annual layers](docs/ZIWEI-ADVANCED.md).
 - Model evaluation: [structured readings and citations](docs/XUANXUE-BENCH.md) · [paired model runs](docs/BENCH-COLLECT.md). `npm run bench` tests the scorer, not a model or real-world predictions.
 
+Zi Wei flags a known lunar conversion disagreement for effective dates from 2057-09-28 through 2057-10-27 without silently shifting the chart. The evidence contrast suite tests both required changes and stability of unrelated judgments.
+
 Development verification:
 
 ```bash
 npm install
 npm test -- --runInBand
 node scripts/e2e-smoke.js
+node scripts/benchmark/reading.js --contrast --self-test
 ```
 
 See [test cases](docs/TEST-CASES.md) for reproducible fixtures and historical time-zone rules, the [roadmap](docs/ROADMAP.md) for future work, and the architecture notes above for dependency constraints. Source material is third-party lineage teaching and is not distributed with this repository; the scope of each rule is stated in the owning skill's `methodology.md`.
