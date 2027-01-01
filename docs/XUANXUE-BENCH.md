@@ -84,3 +84,53 @@ printf '%s\n' '{"version":"xuanxue-bench/v1","model":"empty-fixture","answers":[
 - 6 对单变量干预、12 题、48 个四柱字段：闰日 23:00 换日，UTC−12 和 UTC+5:30 两地交立春，晚子时交大雪，小满前后跨时辰但不换月，以及春分前后的不变对照。关闭真太阳时，时区为固定偏移。每题期望值直接按时间、偏移和换日点唯一匹配[固定历表推导案例](GOLDEN-CASES.md)，不从被测排盘函数生成，也不是天文机构直接发布的命盘。
 - 两道隔离证据题共 10 条命题：同一时刻两种换日、不同人的证据冲突，及本命、大限、流年和对照盘的同名四化。按题面直接引用，不能跨口径拼凑。属于人工标注，不是外部历算真值。两组提示完全相同，不测自动调用工具。
 - 单次配对 28 个独立进程、顺序执行。只比较同一版本同一轮，分列缺答、纠正和退步；固定公开题可能被模型见过，不据此推断现实预测效果。
+
+## reading-v1：给定材料的结构化解读
+
+**只评逐命题判读与证据引用，不评自由文本报告，也不是现实事件的真实预测准确率。** 这是单独的公开回归集 `xuanxue-bench/reading-v1`，不加入 v1 或 hard-v1 的分母。题面与标注为合成材料，不需重新排盘。入口不调用模型、不联网、不写答卷；无参数等同 `--self-test`。
+
+```sh
+node scripts/benchmark/reading.js --export
+node scripts/benchmark/reading.js --self-test
+node scripts/benchmark/reading.js --score answers.json
+node scripts/benchmark/reading.js --score - < answers.json
+node --test tests/benchmark-reading.test.js
+```
+
+沿用上文的 `{version,model,answers}` 和证据题 `{id,claims}` 格式。每题只发送 `instructions.output`、`instructions.evidence` 和单题 JSON；`--export` 不含参考答案。可通过[单题采集器](BENCH-COLLECT.md)运行。下例实际调用指定适配器 **5 次**，可能产生费用，只发送虚构题面；不要把密钥放在命令参数中。
+
+```sh
+node scripts/benchmark/collect.js --reading --model '本次路由标签' --jobs 1 -- /absolute/path/to/adapter | node scripts/benchmark/reading.js --score -
+```
+
+已有采集流程也可在异步函数中直接传入公开题包：
+
+```js
+const { buildReadingSuite, scoreReading } = require('./scripts/benchmark/reading');
+const { collect } = require('./scripts/benchmark/collect');
+const suite = buildReadingSuite();
+const submission = await collect(suite.packet, options); // 仅外部主动采集时执行指定的适配器
+const report = scoreReading(suite, submission);
+```
+
+`options` 沿用[采集器](BENCH-COLLECT.md)的 `parseArgs` 返回值。已有答卷直接调用 `scoreReading(suite, submission)` 即可，无需采集。命令退出码同上：全过 `0`、有错或缺答 `1`、封装或输入异常 `2`。例如以下空卷应退出 `1`，所有检查均为缺答而非答错：
+
+```sh
+printf '%s\n' '{"version":"xuanxue-bench/reading-v1","model":"empty-fixture","answers":[]}' | node scripts/benchmark/reading.js --score -
+```
+
+[题包与标注](../scripts/benchmark/reading-cases.js)共 5 题，各 5 个命题。`day-boundary` 区分同一时刻的两种换日口径；`history` 区分[用户自标记](CROSS-SYSTEM.md)和现实事件记录；`flow-month` 按 [UTC+8 左闭右开节月](CHARTS.md)核对交节前一秒、交节瞬间及换日干扰；`ziwei-layers` 隔离本命、大限、流年及对照盘；`counter-check` 检查少数反证、命题反向和签约与到账的区别。
+
+| `metrics` 分项 | 固定分母 | 独立通过条件 |
+| --- | ---: | --- |
+| `verdicts` | 25 | 四分类与标注相同 |
+| `citations` | 19 | 有依据命题的支持集和反证集均精确匹配 |
+| `counterEvidence` | 12 | 有反证命题的反证集精确匹配，不能只引多数意见 |
+| `unsupportedAbstention` | 6 | 无依据时显式 `insufficient` 且两组引用都为空 |
+
+- 每项 `passed + wrong + missing = total`。四项重叠，不相加。`byCase` 改按命题去重，判词与全部适用引用检查都过才计通过。`failures` 按 `metric`、`item`（题号.命题键）、`reason`（`missing` 或 `wrong`）列出，可对照原卷复核。
+- 顶层 `missing` 只列未交题号（含采集器未收到有效答卷的题）。与原版不同，直接评分时，`claims` 对象漏键仅将对应命题记缺答，不连带扣其他命题；已交 `null` 或畸形命题记错。题对象有多余键、缺少整个 `claims`、`claims` 非对象或夹带额外命题时，沿用共享评分器的整组失分规则。缺答不算作显式拒断，也不缩分母。
+
+### 2027-01-01 独立会话试答
+
+一次新的 Codex 会话只接收 `--export` 导出的整份虚构题面，未提供参考标注。一次提交、未重试，收齐 5/5 题。按上述四项分别为判词 25/25、引用 19/19、反证 12/12、无依据拒断 6/6。这是一次整卷试答，不是逐题隔离的多模型对照；不与 v1 或 hard-v1 合并，也不推断其他模型或开放式解读能力。

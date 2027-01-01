@@ -24,13 +24,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "4fe593ca6c411a29cac4deaf6404854c4073cd00a1814329ad7f1e6abdf39e03",
-      "bytes": 13407
+      "sha256": "db694976ac51bea3d609c74c287fc97667844fd3994e091d97eaf09550cee523",
+      "bytes": 14370
     },
     {
       "path": "README_EN.md",
-      "sha256": "b1107ae74e6f21300d7c867ffadd7a95d1e0253af3dfcc1d62040066cacd4036",
-      "bytes": 12955
+      "sha256": "d0b67ae6352ab981c4b73c69a8f9840c2ac5813a0d41f69b438d608a49177118",
+      "bytes": 15275
     },
     {
       "path": "VERSION",
@@ -78,9 +78,19 @@
       "bytes": 46078
     },
     {
+      "path": "core/calendar/__tests__/fixtures/hko-2024-terms.js",
+      "sha256": "918856ec46f5fb030c013c51e2e908747855cb0f261ff14ad166b3d9dd076705",
+      "bytes": 764
+    },
+    {
       "path": "core/calendar/__tests__/flow-calendar.test.js",
       "sha256": "88f43e27114b37144960b22b96e7631595e7714b8c135bc23093029e121bd2ae",
       "bytes": 3870
+    },
+    {
+      "path": "core/calendar/__tests__/flow-crosscheck.test.js",
+      "sha256": "fcd70d7af1e96d4dbfedfd08757d22657f0c50cebef5b7ef575f8681f31d4a71",
+      "bytes": 5609
     },
     {
       "path": "core/calendar/__tests__/golden-bazigo.test.js",
@@ -114,8 +124,8 @@
     },
     {
       "path": "core/calendar/__tests__/term-clock.test.js",
-      "sha256": "1710edde9b26d7197823f7cb52b1f0c5610df197610a6f9e083af1edfb8a6397",
-      "bytes": 5133
+      "sha256": "519689dad64a50719960b6981dc268a3d6404dcf7bb399570a777b648ddf66be",
+      "bytes": 4440
     },
     {
       "path": "core/calendar/__tests__/truesolar.test.js",
@@ -519,13 +529,13 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "226f87982f8d999a62bc44d8b7b425fd9d0cb4c0cb2f64cf66b15f02ef033f3b",
-      "bytes": 13305
+      "sha256": "18e7c6d30188ff6c164be1185418d90191754d1a8ce1c0621c98ddf18b6ac602",
+      "bytes": 13386
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
-      "sha256": "2a7f5b4ebc542c02e7cbaaa38492bb33e100ae198b7ed2f59cf882936c09ddde",
-      "bytes": 6742
+      "sha256": "5bf398930995402c93ca9389c869df2139e3089c91386960bac85dca33cbe700",
+      "bytes": 9437
     },
     {
       "path": "docs/CHARTS.md",
@@ -579,8 +589,8 @@
     },
     {
       "path": "docs/XUANXUE-BENCH.md",
-      "sha256": "49c610dd2e29ddb3d5ac5e34cf59a67e3586181915dbc1e04e954dc6380ed1f3",
-      "bytes": 8588
+      "sha256": "cb9fc052de92a21cdc86a197eeeed5500238c2b8a1a02d7fbac90b5011db6506",
+      "bytes": 12665
     },
     {
       "path": "docs/ZIWEI-ADVANCED.md",
@@ -596,6 +606,36 @@
       "path": "docs/agent-compatibility.json",
       "sha256": "1e3a9c0024f7eda13babd31a4cc2e94cb4e9490bedefe549c61e3320d132a7d0",
       "bytes": 8198
+    },
+    {
+      "path": "docs/images/bazi-long.jpg",
+      "sha256": "08cb42753fc10e3ce5853a603ab4a784d5b9495919f69bce4820717fa7308a6b",
+      "bytes": 356222
+    },
+    {
+      "path": "docs/images/bazi.jpg",
+      "sha256": "12d5f6f1107948d6136a583638aaf0c0e844d34380903f88b2388a910017faad",
+      "bytes": 112701
+    },
+    {
+      "path": "docs/images/career-long.jpg",
+      "sha256": "f12e8e61c0b7db118400f6cdfe0992f2a20e9023c6b663fab98a4e151f4337c2",
+      "bytes": 364101
+    },
+    {
+      "path": "docs/images/flow-mobile.jpg",
+      "sha256": "78c9909ffd1d59ad91ccd3d0ed1bbf2d6dd03146184345e545121197009a5f1b",
+      "bytes": 87020
+    },
+    {
+      "path": "docs/images/pair.jpg",
+      "sha256": "ca592babf8e7281919fe959fb2d7befc045555304dc7db9833abfec05cbaacbd",
+      "bytes": 129587
+    },
+    {
+      "path": "docs/images/ziwei.jpg",
+      "sha256": "0d2d8bc32c6d7611e07fa943644b210c80874ad29664667f1f422978f04f582a",
+      "bytes": 203384
     },
     {
       "path": "docs/plans/ziwei-review.md",
@@ -729,8 +769,8 @@
     },
     {
       "path": "scripts/benchmark/collect.js",
-      "sha256": "c4cf0359ee005b610714d3e062afe8f7751cd61a1575f753b9f2446c32bf0dba",
-      "bytes": 7286
+      "sha256": "1e1b32a96c3e9209ed3e4c3d0b1317d7532bdd0df093ff821849c999ea72c0c7",
+      "bytes": 7434
     },
     {
       "path": "scripts/benchmark/evidence.js",
@@ -771,6 +811,16 @@
       "path": "scripts/benchmark/paired.js",
       "sha256": "ddad61acd1da21d04bddae7c632fa88feb8c22611971b74628474d8e02e9d163",
       "bytes": 4407
+    },
+    {
+      "path": "scripts/benchmark/reading-cases.js",
+      "sha256": "1a0f55f2172db4b38a4f8222baa83f959647acc2d236d3bdeda693c8d907be0e",
+      "bytes": 5323
+    },
+    {
+      "path": "scripts/benchmark/reading.js",
+      "sha256": "8de538b005d6897137cfca7f76ad6286c16e73054dfaa7f2492fae923e1d4ca9",
+      "bytes": 4638
     },
     {
       "path": "scripts/benchmark/score.js",
@@ -1398,6 +1448,11 @@
       "bytes": 6396
     },
     {
+      "path": "tests/benchmark-reading.test.js",
+      "sha256": "fa8d596f5568563cdb10b38886987a6fc026e4f2f554161f349c1ecc6f5262fb",
+      "bytes": 7648
+    },
+    {
       "path": "tests/benchmark-review.test.js",
       "sha256": "59266d9aa2b4f8c68e67686e5fc970b439353746ddb4007150378d74eb35ba19",
       "bytes": 1319
@@ -1514,8 +1569,8 @@
     },
     {
       "path": "tests/readme-contract.test.js",
-      "sha256": "ed0a9a2ee85d0527f6d199025094cc93d50b6d0d941b6579f388c71cfb4c635b",
-      "bytes": 7409
+      "sha256": "670a660ceea53717d25e540cbb3a826e8e132b75bd001b60aa4b52eadb3ea0ff",
+      "bytes": 8283
     },
     {
       "path": "tests/release-boundaries.test.js",

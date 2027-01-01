@@ -111,6 +111,24 @@ describe('bilingual open-source onboarding', () => {
     });
   });
 
+  test('bilingual previews link to the same local, nonempty JPEGs with descriptions', () => {
+    const names = ['bazi', 'flow-mobile', 'ziwei', 'pair', 'bazi-long', 'career-long'];
+    const expected = names.map(name => `docs/images/${name}.jpg`).sort();
+    for (const file of ['README.md', 'README_EN.md']) {
+      const links = [...readText(file).matchAll(/<a href="(docs\/images\/[^"]+)"><img src="([^"]+)" alt="([^"]+)"/g)];
+      expect(links.map(([, href]) => href).sort()).toEqual(expected);
+      for (const [, href, src, alt] of links) {
+        expect(src).toBe(href);
+        expect(alt.trim()).not.toBe('');
+      }
+    }
+    for (const name of expected) {
+      const bytes = fs.readFileSync(path.join(ROOT, name));
+      expect(bytes.subarray(0, 3).toString('hex')).toBe('ffd8ff');
+      expect(bytes.subarray(-2).toString('hex')).toBe('ffd9');
+    }
+  });
+
   test('both READMEs state four differentiators and capability rows', () => {
     const chinese = readText('README.md');
     const english = readText('README_EN.md');

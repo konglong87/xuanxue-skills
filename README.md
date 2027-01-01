@@ -7,6 +7,7 @@
 <p>
   简体中文 · <a href="README_EN.md">English</a> ·
   <a href="#30-秒开始">快速开始</a> ·
+  <a href="#效果预览">效果预览</a> · <a href="#图表示例">更多图例</a> ·
   <a href="#当前能力">能力清单</a>
 </p>
 
@@ -37,7 +38,19 @@
 请验证 xuanxue-skills 是否安装成功，并告诉我现在可以使用哪些能力。
 ```
 
-只要当前 Agent 能执行终端命令，它就可以读取本仓库说明并完成安装。如果它不能执行终端命令，请使用后面的[手动安装](#手动安装)。
+如果 Agent 不能执行终端命令，请按[手动安装](#手动安装)操作。
+
+## 效果预览
+
+> 排完八字后，请给我 2027 年的大运流年图和可以切换年份的页面。
+
+下图来自虚构示例。深绿色选中 **2019–2028 丙午大运**，红框选中 **2027 丁未年**。点图可放大，实际切换年份请打开生成的 `index.html`。
+
+<p align="center">
+  <a href="docs/images/bazi.jpg"><img src="docs/images/bazi.jpg" alt="八字交互盘：四柱、八步大运及十年流年，选中 2027 丁未年" width="100%"></a>
+</p>
+
+[看手机、紫微和合盘示例](#图表示例) · [生成同款图表](#本地出图)
 
 ## 你可以问什么
 
@@ -51,28 +64,6 @@
 | 手相 | `请根据这两张手掌照片分析手型、掌丘、主线和特殊纹路。` | 清晰的双手掌心照片 |
 | 紫微斗数 | `请根据我的出生资料排一张紫微斗数命盘，并说明命宫、身宫、十四主星和四化。` | 出生日期、时间、地点、性别 |
 | 奇门局盘 | `请判读这张奇门局盘，并逐宫说明判断依据。` | 外部奇门 APP 已排好的完整局盘 |
-
-八字提问示例：
-
-```text
-请根据我的出生资料，做一次完整的八字综合分析。
-出生日期：1990-01-01
-出生时间：12:00
-出生地点：上海
-性别：男
-重点想看：性格、婚恋、事业财运，以及 2026 年趋势
-请列出换日、起运、旺衰和格局的不同流派结论，不要替我偷偷选择流派。
-```
-
-资料不完整时，技能会一次问清缺少的信息，不会自行猜测出生时间或地点。
-
-## 使用前准备
-
-| 场景 | 最好提供什么 |
-|---|---|
-| 八字、紫微斗数、婚恋、事业财运 | 公历出生日期、尽量准确的出生时间、出生城市、性别；海外或历史出生记录最好补充当时的时区 |
-| 手相 | 左右手分别拍摄，掌心朝上，自然光，画面清晰，不开美颜，不遮挡掌纹 |
-| 奇门 | 可信 APP 已生成的完整局盘截图，或逐宫文字转录；本项目当前不自行起局 |
 
 ## 当前能力
 
@@ -88,32 +79,100 @@
 | `fengshui-naqi` 风水纳气 | future | 计算内核已有部分能力，完整用户技能尚未开放 |
 | `divination` 占卜 | future | 尚未实现，不在当前安装清单中 |
 
-## 大运流年图、紫微星盘与婚恋合盘
+## 使用前准备
 
-对 Agent 说：**「排完八字后，把目标年的大运和十年流年画出来，给我图片和可切换年份的页面。」**
+| 场景 | 最好提供什么 |
+|---|---|
+| 八字、紫微斗数、婚恋、事业财运 | 公历出生日期、尽量准确的出生时间、出生城市、性别；海外或历史出生记录最好补充当时的时区 |
+| 手相 | 左右手分别拍摄，掌心朝上，自然光，画面清晰，不开美颜，不遮挡掌纹 |
+| 奇门 | 可信 APP 已生成的完整局盘截图，或逐宫文字转录；本项目当前不自行起局 |
 
-完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、人生阶段、事业财运、四柱详盘四张 SVG 结果图、交互页面、图文报告和 Markdown 正文。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「岁运对照」会说明哪些组合原局已有、哪些需要大运和流年共同补齐，并给出柱位、复核条件和反例问题。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
+<details>
+<summary>复制完整八字提问示例</summary>
 
-**想看某个月或某一天？** 在八字或事业页选择年份，点「流月与流日」，再点一个节令、选择流日。点「保存长图」可将当前视图、十二节月和选中流日存为一张图；初始长图是 `long.svg`。八字、事业和紫微页可按用户提供的[历史标记](docs/CROSS-SYSTEM.md)跳到对应年份。标记保留在页面和报告中，不写入分享图。
-
-本地运行（以下为虚构示例，输出目录须为新目录）：
-
-```sh
-printf '%s\n' '{"birthDate":"1991-02-18","birthTime":"09:30","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2026}' | node scripts/agent-install/cli.js deliver --out ./chart-output/demo
+```text
+请根据我的出生资料，做一次完整的八字综合分析。
+出生日期：1997-09-13
+出生时间：23:26
+出生地点：杭州（示例采用东经 120°、UTC+8，不校正真太阳时）
+性别：男
+重点想看：性格、婚恋、事业财运，以及 2027 年趋势
+请列出换日、起运、旺衰和格局的不同流派结论，附大运流年图和交互页面。
 ```
 
-在 `deliver` 命令末尾加 `--pdf`，可同时获得带页码的离线 PDF（需要本机 Chrome 或 Chromium）。查看 `pdf.status` 确认成功；不可用时仍保留网页、图片和文字。报告首页列出年度摘要、版本和主盘口径，末尾提供白话术语和自愿反馈模板。需要对照两个体系时运行 `xuanxue-skills cross-check < birth.json`，结果会把相同口径、不同口径和独立证据分开。历史回溯只接受结构化用户标记，见 [跨体系核验](docs/CROSS-SYSTEM.md)。使用 `xuanxue-skills pdf --input report.html --out report.pdf` 可以把已有报告导出为本地 PDF。点「人生阶段」查看八步大运的 80 个年份，深浅只表示流年关联的柱对数，不代表吉凶。点「事业财运」查看所选十年的复盘主题、尝试方向与代价。要直接打开专题，用 `deliver --skill wealth-career --out ./chart-output/career`，沿用同一份出生输入。紫微交互页点选宫位后，可对照星曜组合、三方四正、本命与限年四化。
+资料不完整时，技能会一次问清缺少的信息，不会自行猜测出生时间或地点。
 
-用浏览器打开 `chart-output/demo/report.html` 读图文报告，可打印或另存为 PDF。点击“打开交互盘”进入 `index.html`，切换年份查看[原局、大运和流年关系](docs/BAZI-LAYERS.md)，或者直接看 `dayun.svg`、`natal.svg`。`deliver` 成功时只返回状态与文件路径，`chart` 额外返回完整计算 JSON。所有图表在本机生成，不联网。页面和图片不附原始出生日期、时分或坐标，但仍含四柱、年份与虚岁；不要公开个人命盘或终端返回的完整 JSON。详见[图表使用与验收](docs/CHARTS.md)。
+</details>
 
-还可以说「给我紫微十二宫图，标出今年的四化」或「把双方的四柱放在一起，让我点开看每组关系」。本地入口：
+## 图表示例
+
+以下是用虚构资料生成的结果，点击图片可放大。
+
+### 手机上查流月、流日与历史记录
+
+在八字或事业页选年份，点「流月与流日」，再选节令与流日。左图显示交节起止时间，右图把[用户自标记](docs/CROSS-SYSTEM.md)和命盘计算分开列出。点历史年份可以核对当年的依据。
+
+<p align="center">
+  <a href="docs/images/flow-mobile.jpg"><img src="docs/images/flow-mobile.jpg" alt="手机端：左边选择节令与流日，右边按年份核对用户标记和命盘计算" width="640"></a>
+</p>
+
+### 紫微十二宫与双人合盘
+
+**左图**：点选宫位，核对本命、大限、流年的四化。**右图**：对照两人的四柱和五行，不给关系打分。合盘前请先征得双方同意。
+
+<p align="center">
+  <a href="docs/images/ziwei.jpg"><img src="docs/images/ziwei.jpg" alt="紫微斗数十二宫星盘，标出命宫、三方和对宫" width="54%"></a>
+  <a href="docs/images/pair.jpg"><img src="docs/images/pair.jpg" alt="双人合盘：两人的四柱、日干关系和五行分布" width="41%"></a>
+</p>
+
+<details>
+<summary>展开看长图：大运流年与事业财运</summary>
+
+点「保存长图」把当前视图、十二节月和选中流日存成一张 PNG。下图分别选中立春与次年小寒。
+
+<p align="center">
+  <a href="docs/images/bazi-long.jpg"><img src="docs/images/bazi-long.jpg" alt="大运流年长图：2027 丁未年、十二节月与立春流日" width="46%"></a>
+  <a href="docs/images/career-long.jpg"><img src="docs/images/career-long.jpg" alt="事业财运长图：十年复盘主题与次年小寒节月" width="46%"></a>
+</p>
+
+</details>
+
+### 本地出图
+
+在源码根目录运行，输出目录必须是新目录。下例复现顶部主图，未附回溯标记。
 
 ```sh
+printf '%s\n' '{"birthDate":"1997-09-13","birthTime":"23:26","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2027,"options":{"useTrueSolar":false}}' | node scripts/agent-install/cli.js deliver --out ./chart-output/demo
+```
+
+打开 `chart-output/demo/`，按需要选择文件：
+
+| 想做什么 | 打开哪个文件 |
+|---|---|
+| 切换大运、流年、换日或起运折算，查看[岁运依据](docs/BAZI-LAYERS.md) | `index.html` |
+| 阅读、打印或复制固定口径的报告 | `report.html` 或 `report.md` |
+| 直接看初始结果图 | `dayun.svg`、`natal.svg`、`life.svg`、`career.svg`、`long.svg` |
+
+「人生阶段」展示八步大运的 80 个年份，颜色深浅表示有关联的柱对数量，不代表吉凶。点「事业财运」查看各年的复盘问题与代价。更多用法见[图表指南](docs/CHARTS.md)。
+
+**隐私提醒**：图表在本地生成。图片不含回溯标记，但仍有四柱和虚岁；页面和报告会保留你提供的标记。`deliver` 只返回状态和路径，`chart` 还返回含输入的完整 JSON，请勿公开。
+
+<details>
+<summary>更多命令：事业、紫微、双人合盘、PDF 与跨体系核验</summary>
+
+`birth.json` 使用上面的出生对象。`pair.json` 需包含 `personA`、`personB` 两个出生对象和共同的 `targetYear`。见[输入示例](docs/CHARTS.md)。
+
+```sh
+node scripts/agent-install/cli.js deliver --skill wealth-career --out ./chart-output/career < birth.json
 node scripts/agent-install/cli.js deliver --skill ziwei --out ./chart-output/stars < birth.json
 node scripts/agent-install/cli.js deliver --skill love-marriage --out ./chart-output/pair < pair.json
+node scripts/agent-install/cli.js cross-check < birth.json
+node scripts/agent-install/cli.js pdf --input "$PWD/chart-output/demo/report.html" --out "$PWD/chart-output/demo/report.pdf"
 ```
 
-`birth.json` 可用上面的示例；`pair.json` 是 `{ "personA": <甲方出生对象>, "personB": <乙方出生对象>, "targetYear": 2026 }`，双方同意后再使用。详见[数据示例](docs/CHARTS.md)、[八字规则与反证](docs/BAZI-RULES.md)、[紫微限年对照](docs/ZIWEI-ADVANCED.md)。开发者用 `npm run bench` 自测 [Xuanxue-Bench](docs/XUANXUE-BENCH.md) 评分器。另见[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md)、[裸答与排盘辅助配对实测（含 hard-v1）](docs/BENCH-COLLECT.md)。历法核验、规则回归和模型保真分开报告，均不是现实预测率。
+也可在 `deliver` 末尾加 `--pdf`，需要本机 Chrome 或 Chromium。检查 `pdf.status`；导出失败时仍可阅读 HTML、Markdown 和图片。`cross-check` 分别列出八字与紫微的口径和证据，不合并断语。
+
+</details>
 
 ## 为什么不是普通提示词
 
@@ -125,7 +184,7 @@ node scripts/agent-install/cli.js deliver --skill love-marriage --out ./chart-ou
 ## 请先了解这些边界
 
 - 本项目用于中国传统术数文化研究与娱乐，不构成医疗、投资、职业、法律或其他专业建议。
-- 出生资料、手掌照片和局盘由你选择的 Agent 宿主处理。本项目本身不上传或持久化这些资料，宿主平台的数据政策仍然适用。
+- 出生资料、手掌照片和局盘由你选择的 Agent 宿主处理。本地出图会在指定目录保存报告和图片；宿主平台的数据政策仍然适用。
 - 名人案例只用于检查排盘计算是否正确，不用于证明人生经历可以被命理准确预测。
 - 手相中的健康相关观察只可表达体质或精力倾向，不构成医疗诊断。
 
@@ -192,6 +251,9 @@ host vision -> skills/palm contract
 ```
 
 `core/` 不依赖 skills。五个宿主共享同一份计算内核和运行时，运行时零外部依赖；内联的 `lunar-javascript` 保留 MIT 许可证与来源。
+
+- 排盘核验：[356 条黄金案例及来源分级](docs/GOLDEN-CASES.md) · [历法交叉验证](docs/CALENDAR-COMPARISON.md) · [八字规则与反证](docs/BAZI-RULES.md) · [紫微限年对照](docs/ZIWEI-ADVANCED.md)
+- 模型评测：[结构化判读与引用](docs/XUANXUE-BENCH.md) · [裸答与排盘辅助配对实测](docs/BENCH-COLLECT.md)。`npm run bench` 仅自测评分器，不是模型成绩或现实预测准确率。
 
 开发验证：
 
