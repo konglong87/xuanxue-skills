@@ -7,6 +7,10 @@ const { renderNatal } = require('./natal');
 const { bindChartExport } = require('../../../_shared/chart-export');
 const { renderTimeline } = require('./timeline');
 const { atlas } = require('./atlas');
+const { monthView, renderMonths } = require('./months');
+const { renderHistory } = require('../../../_shared/history-view');
+const { baziHistory } = require('./history');
+const { longPoster } = require('./long-poster');
 const { mount } = require('./viewer');
 
 const ICONS = {
@@ -23,12 +27,14 @@ function icon(name) {
 
 function page(model, landscape, initial = 'cycles') {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()}, ${renderNatal.toString()}, ${renderTimeline.toString()}, ${atlas.toString()}, ${JSON.stringify(initial)});`.replace(
+  const helpers = { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas, monthView, renderMonths, renderHistory, baziHistory, longPoster };
+  const bundle = Object.entries(helpers).map(([name, fn]) => `${name}:${fn.toString()}`).join(',\n');
+  const code = `(${mount.toString()})({${bundle}}, ${data}, ${JSON.stringify(initial)});`.replace(
     /\r\n?/g,
     '\n',
   );
   const digest = createHash('sha256').update(code).digest('base64');
-  const css = viewerStyles(__dirname);
+  const css = viewerStyles(__dirname, { history: true });
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-${digest}'; base-uri 'none'; form-action 'none'">
@@ -62,16 +68,28 @@ ${readingLink(model.target)}
 <p id="careerFocus" aria-live="polite"></p><div class="ledgerHead"><b>流年</b><b>岁干与主题</b><b>可尝试</b><b>留意代价</b></div>
 <div id="ledger" role="group" aria-label="选择事业财运年份"></div><p id="careerNotice" class="hint"></p></section>
 <div id="focus" aria-live="polite"></div>
+<div class="quick"><a id="jumpMonths" href="#monthSection">流月与流日 ↓</a>${model.history.length ? '<a href="#historyReview">历史回溯 ↓</a>' : ''}<a href="#layers">岁运对照 ↓</a></div>
+<section id="monthSection" hidden>
+<div class="heading"><h2>流月</h2><span class="hint" id="monthYear"></span><button id="saveLong">${icon('save')}保存长图</button></div>
+<div id="months" role="group" aria-label="按交节选择流月"></div>
+<div class="flowDetail">
+<div aria-live="polite"><b id="monthName"></b><p id="monthSpan"></p><p id="monthFacts"></p></div>
+<div><label for="dayPick">流日</label><select id="dayPick"></select><div aria-live="polite"><p id="daySpan"></p><p id="dayFacts"></p></div></div>
+</div>
+<p class="hint" id="dayRule"></p>
+<details><summary>查看计算参数与依据</summary><p id="parameters"></p><p>以立春换年，十二个节依次换月，不以农历初一为界。流日按交节所在公历日的日柱顺推，不对流日另作出生地真太阳时校正。十神按所选盘日干计算，地支关系来自规则表。</p><p>长图包含当前视图、十二节月与选中流日，不含回溯标记。</p></details>
+</section>
+<section id="historyReview" hidden></section>
 <section id="layers"><div class="heading"><h2>岁运对照</h2><span class="hint" id="layerYear"></span></div>
 <div id="interpret" aria-live="polite"></div>
-<div id="layerLinks"></div><div id="formations"></div><p id="layerNote" class="hint"></p></section>
+<details id="evidence"><summary>柱位依据与成局条件</summary><div id="layerLinks"></div><div id="formations"></div><p id="layerNote" class="hint"></p></details></section>
 </div>
 <div class="notes"><div id="legend"></div><span>流年以立春为界，大运按起运年份分段。</span></div>
 <details><summary>怎么看这张图？</summary><p id="guide"></p>
 <p>四柱详盘从左至右为年、月、日、时。藏干按本气、中气、余气排列。五行条形上方是明八字，下方是藏干。干支关系中，干合指天干五合，其余为地支关系；空线表示本口径未列关系。</p>
 <p>大运把时间按十年分组，流年是其中的单个年份。点大运换十年，点年份看下方详情。虚岁从出生年算 1 岁。</p>
 <p>十神根据天干与日主的生克、阴阳关系取名；纳音是干支组合的传统名称。与日支关系只比较流年地支和日柱地支，不表示事情一定发生。</p></details>
-<footer>${model.disclaimer} 图中含四柱和年龄，分享前请留意隐私。</footer>
+<footer>岁序 v${model.version} · ${model.disclaimer} 图中含四柱和年龄${model.history.length ? '，页面还含回溯标记' : ''}，分享前请留意隐私。</footer>
 <dialog id="options" aria-labelledby="settingsTitle"><div class="heading"><h2 id="settingsTitle">排盘口径</h2><button id="dismiss" aria-label="关闭">${icon('close')}</button></div>
 <label for="method">起运折算</label><select id="method"></select>
 <label for="plan">换日时间</label><select id="plan"></select><p id="policy"></p>

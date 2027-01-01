@@ -1,10 +1,25 @@
 'use strict';
 // This function is bundled as plain JS into each offline document. No birth data or network calls.
-function mount(bindChartExport, model, selectView, poster, renderNatal, renderTimeline, atlas, initial) {
+function mount(helpers, model, initial) {
+  const { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas,
+    monthView, renderMonths, renderHistory, baziHistory, longPoster } = helpers;
   const el = (id) => document.getElementById(id);
   const state = { plan: 0, method: 0, year: model.target, mode: initial };
   const dialog = el('options');
-  let view;
+  let view, selection;
+  function showMonth(month = 0, day = 0, focus) {
+    selection = monthView(model.calendar, view, month, day);
+    el('jumpMonths').hidden = !selection;
+    renderMonths(selection, view, el, node, showMonth);
+    if (focus === 'months') el(focus).querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    if (focus === 'dayPick') el(focus).focus({ preventScroll: true });
+  }
+  function reviewYear(year) {
+    choose(year);
+    el('evidence').open = true;
+    el('layers').scrollIntoView({ block: 'start' });
+    el('evidence').querySelector('summary').focus({ preventScroll: true });
+  }
   function node(tag, label, className) {
     const n = document.createElement(tag);
     if (label != null) n.textContent = label;
@@ -89,6 +104,7 @@ function mount(bindChartExport, model, selectView, poster, renderNatal, renderTi
   function showLayers() {
     const { flow, overlay, period, note } = view;
     showInterpretation(view);
+    el('evidence').hidden = !overlay;
     el('layerYear').textContent = `${period ? period.gz + '大运' : note} · ${flow.year} ${flow.gz}`;
     el('layerLinks').replaceChildren(...(overlay?.links || []).map(([a, b, label]) => {
       const row = node('div');
@@ -101,6 +117,9 @@ function mount(bindChartExport, model, selectView, poster, renderNatal, renderTi
       : '目标年早于出生年，不对照个人岁运。';
   }
   function choose(year, focus) {
+    const sameYear = year === view?.flow.year;
+    const month = sameYear && selection ? selection.months.indexOf(selection.month) : 0;
+    const day = sameYear && selection ? selection.day.start : null;
     state.year = year;
     view = selectView(model, state);
     const { method, plan, period, years, note } = view;
@@ -122,6 +141,9 @@ function mount(bindChartExport, model, selectView, poster, renderNatal, renderTi
     el('next').disabled = index === method.periods.length - 1 || (!period && year > method.periods.at(-1).to);
     summary();
     showLayers();
+    showMonth(month, day);
+    el('parameters').textContent = `岁序 v${model.version} · 本命按${plan.solar ? '真太阳时' : '民用时间'}排日时 · ${plan.boundary} 换日 · ${method.direction} · ${method.label}。`;
+    renderHistory(el('historyReview'), model.history, baziHistory(view), reviewYear);
     if (state.mode === 'natal') renderNatal(view, el, node);
     else renderTimeline(view, state.mode, el, node, choose);
     if (focus) el(focus).querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
@@ -153,29 +175,36 @@ function mount(bindChartExport, model, selectView, poster, renderNatal, renderTi
       ...plan.methods.map((m, i) => new Option(`${m.label} · ${m.periods[0].from} 年起`, i)),
     );
     el('plan').replaceChildren(
-      ...model.plans.map((p, i) => new Option(`${p.boundary} 换日 · 日柱 ${p.pillars[2].gz}`, i)),
+      ...model.boundaries.map((boundary, i) => new Option(`${boundary} 换日 · 日柱 ${(model.plans[i] || plan).pillars[2].gz}`, boundary)),
     );
     el('method').value = String(state.method);
-    el('plan').value = String(state.plan);
-    el('plan').disabled = !hasAlternate;
+    el('plan').value = plan.boundary;
     el('policy').textContent =
       `${plan.solar ? '真太阳时' : '民用时间'}排日时。` +
-      (hasAlternate ? '换日规则会改变此盘的日柱与十神。' : '本例两种换日口径的四柱相同。');
+      (hasAlternate ? '换日规则会改变此盘的日柱与十神。' : '本例两种换日口径的四柱相同，但流日分段不同。');
     dialog.showModal();
   };
   el('dismiss').onclick = () => dialog.close();
   el('apply').onclick = () => {
-    state.plan = Number(el('plan').value);
+    state.boundary = el('plan').value;
+    state.plan = view.hasAlternate ? model.boundaries.indexOf(state.boundary) : 0;
     state.method = Number(el('method').value);
     dialog.close();
     const method = model.plans[state.plan].methods[state.method];
-    choose(method.periods.some((p) => p.years.includes(state.year)) ? state.year : model.target);
+    const keep = method.periods.some(p => p.years.includes(state.year)) || model.history.some(h => h.year === state.year);
+    choose(keep ? state.year : model.target);
   };
-  bindChartExport(el('save'), el('feedback'), () => ({
+  const snapshot = () => ({
     name: `${el('title').textContent}-${state.mode === 'natal' ? view.plan.master : view.flow.year + '-' + view.flow.gz}`,
     svg: ['life', 'career'].includes(state.mode) ? atlas(view, el('art').src, state.mode)
       : poster(view, el('art').src, state.mode === 'natal'),
-  }));
+  });
+  bindChartExport(el('save'), el('feedback'), snapshot);
+  bindChartExport(el('saveLong'), el('feedback'), () => {
+    const { name, svg } = snapshot();
+    return { name: `${name}-${selection.month.term}-${selection.day.gz}日-长图`,
+      svg: longPoster(svg, selection, view, model.version), scale: 1.5 };
+  });
   el('legend').append(
     ...Object.entries(model.colors).map(([element, color]) => {
       const label = node('span', element);

@@ -76,6 +76,13 @@ function reading(result) {
     sections[0].paragraphs.unshift('两种换日口径得出不同日柱。静态图使用主盘，后文另列对照盘，不跨盘合并证据。');
     sections.push(...sectionsFor(result.alternateCalculation, result.alternateStructure, result.alternateLayers, '对照盘'));
   }
+  if (result.flowCalendar && result.layers[0].facts) {
+    const { year, months } = result.flowCalendar;
+    sections.push({ title: `${year} 年 · 十二节月`, paragraphs: [
+      '固定 UTC+8，以交节时刻为起点，不按农历初一换月。流日按所选换日点切分，交节当天可能跨两个节月。',
+      ...months.map(m => `${m.term} · ${m.gz}月：${m.start} 至 ${m.end} 前。`),
+    ] });
+  }
   const history = historySection(result.history, [
     '按事业、关系、学习、资源或其他主题选一个过去年份，先写当时可观察的事实。',
     '若标记为支持或反例，请补一条相反经历，避免只挑符合的记忆。',

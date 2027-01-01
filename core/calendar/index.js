@@ -3,6 +3,7 @@ const lunar = require('./lunar');
 const { parseCivilDateTime, standardMeridianOf } = require('./civil-time');
 const { trueSolarTime, equationOfTime } = require('./truesolar');
 const { fourPillars } = require('./pillars');
+const { flowCalendar, flowAt } = require('./flow-calendar');
 const cycles = require('./cycles');
 const bazi = require('./bazi');
 
@@ -39,6 +40,8 @@ module.exports = {
   trueSolarTime,
   equationOfTime,
   fourPillars,
+  flowCalendar,
+  flowAt,
   ...cycles,
   ...bazi,
   format,

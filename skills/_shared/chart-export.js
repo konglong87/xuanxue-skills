@@ -2,7 +2,7 @@
 
 // Serialized into each offline page. Capture the selected SVG before decoding asynchronously.
 function bindChartExport(button, notice, snapshot) {
-  const scale = 2;
+  const defaultScale = 2;
   let timer;
   function notify(message) {
     clearTimeout(timer);
@@ -18,7 +18,7 @@ function bindChartExport(button, notice, snapshot) {
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   }
   button.onclick = async () => {
-    const { name, svg } = snapshot();
+    const { name, svg, scale = defaultScale } = snapshot();
     const vector = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(vector);
     button.disabled = true;

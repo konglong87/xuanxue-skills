@@ -23,7 +23,8 @@ function ziHourStemIndex(dayStem) {
 function jieBefore(referenceTime) {
   const key = wallClockKey(referenceTime);
   const year = referenceTime.getFullYear();
-  const candidates = [year - 1, year, year + 1]
+  // 只向前查节及立春，不需要次年历表（尤其是四位年份的上界）。
+  const candidates = [year - 1, year]
     .flatMap(civilJieList)
     .map(item => ({ 名: item.名, key: wallClockKey(item.时刻), 年: item.时刻.getFullYear() }))
     .sort((left, right) => left.key - right.key);
@@ -40,18 +41,25 @@ function yearMonthPillars(referenceTime) {
   const lichun = candidates.filter(item => item.名 === '立春' && item.key <= hit.key).at(-1);
   if (!lichun) throw new Error(`找不到 ${referenceTime.toString()} 之前的立春`);
 
-  const yearIndex = ((lichun.年 - 4) % 60 + 60) % 60;
+  return { year: lichun.年, term: hit.名, ...pillarsForTerm(lichun.年, hit.名) };
+}
+
+function pillarsForTerm(year, term) {
+  const yearIndex = ((year - 4) % 60 + 60) % 60;
   const yearStemIndex = yearIndex % TIANGAN.length;
   const 年 = TIANGAN[yearStemIndex] + DIZHI[yearIndex % DIZHI.length];
 
-  const monthBranchIndex = DIZHI.indexOf(JIE_MONTH_BRANCH[hit.名]);
+  const monthBranchIndex = DIZHI.indexOf(JIE_MONTH_BRANCH[term]);
   // 五虎遁：甲己之年丙作首，自寅月起顺推。
   const offsetFromYin = (monthBranchIndex - DIZHI.indexOf('寅') + DIZHI.length) % DIZHI.length;
   const monthStemIndex = (yearStemIndex * 2 + 2 + offsetFromYin) % TIANGAN.length;
   return { 年, 月: TIANGAN[monthStemIndex] + DIZHI[monthBranchIndex] };
 }
 
-function dayPillar(date) {
+// getDayInGanZhi 按公历日期取值，不含晚子时进位；只在这里按所选日界进位一次。
+function dayPillar(referenceTime, dayBoundary = '00:00') {
+  const date = dayBoundary === '23:00' && referenceTime.getHours() >= 23
+    ? addDateTimeDays(referenceTime, 1) : referenceTime;
   return lunar.Solar.fromYmdHms(
     date.getFullYear(),
     date.getMonth() + 1,
@@ -64,11 +72,8 @@ function dayPillar(date) {
 
 function calculateSchool({ referenceTime, dayBoundary, yearMonth }) {
   const hour = referenceTime.getHours();
-  const dayOffset = dayBoundary === '23:00' && hour >= 23 ? 1 : 0;
-  const dayReference = addDateTimeDays(referenceTime, dayOffset);
-
   const { 年, 月 } = yearMonth;
-  const 日 = dayPillar(dayReference);
+  const 日 = dayPillar(referenceTime, dayBoundary);
   const branchIndex = shichenIndex(hour);
   const 时 = TIANGAN[(ziHourStemIndex(日[0]) + branchIndex) % TIANGAN.length] + SHICHEN[branchIndex];
   return { 年, 月, 日, 时 };
@@ -111,4 +116,4 @@ function pillarsForTime({ termClock, referenceTime, solar }, dayBoundary = DAY_B
   };
 }
 
-module.exports = { fourPillars, pillarsForTime };
+module.exports = { fourPillars, pillarsForTime, yearMonthPillars, pillarsForTerm, dayPillar };

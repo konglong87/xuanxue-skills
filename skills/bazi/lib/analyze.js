@@ -1,7 +1,7 @@
 const { targetLayers } = require('./layers');
 const { structureFor } = require('./structure');
 const { validateBaziInput } = require('../../../core/calendar/bazi-input');
-const { baziChart, ganzhiYearOf } = require('../../../core/calendar');
+const { baziChart, ganzhiYearOf, flowCalendar } = require('../../../core/calendar');
 const { DISCLAIMER_BASE, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
 const { deepFreeze, isPlainObject } = require('../../_shared/lib/objects');
 const {
@@ -227,6 +227,7 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
     calculation,
     alternateCalculation,
     research,
+    flowCalendar: flowCalendar(calculation.目标流年.年份),
     layers: targetLayers(calculation),
     alternateLayers: alternateCalculation ? targetLayers(alternateCalculation) : null,
     structure: structureFor(calculation),

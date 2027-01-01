@@ -3,6 +3,7 @@
   --pine: #176258;
   --muted: #596c63;
   --line: #ded8c7;
+  --rule: var(--line);
   --red: #ad412d;
   --serif: 'Songti SC', STSong, SimSun, 'Noto Serif CJK SC', serif;
   font:
@@ -365,7 +366,7 @@ details p { margin-top: 8px; line-height: 1.8; }
   color: var(--pine);
   white-space: nowrap;
 }
-#insight {
+#historyReview, #insight {
   margin-top: 16px;
   scroll-margin-top: 12px;
 }

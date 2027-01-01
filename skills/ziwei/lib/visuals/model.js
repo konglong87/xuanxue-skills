@@ -1,6 +1,7 @@
 'use strict';
 const { deepFreeze } = require('../../../../core/_shared/objects');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
+const { projectHistory } = require('../../../_shared/history-view');
 const { verifiedReport } = require('../analyze');
 const { projectFrame, selectView } = require('../annual');
 
@@ -19,6 +20,7 @@ function chartModel(result) {
   if (supplement.alternatives.some(p => p.differs)) policyNote.push('另有分盘');
   return deepFreeze({
     ...frame,
+    history: projectHistory(supplement),
     policy: policyNote.join(' · '),
     body: chart.命身.身宫,
     bureau: chart.五行局.name,

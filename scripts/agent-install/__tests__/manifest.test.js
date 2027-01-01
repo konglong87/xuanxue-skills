@@ -31,7 +31,7 @@ describe('explicit versioned release contracts', () => {
     expect(() => validateManifest(manifestFor(version, CURRENT_SKILLS))).toThrow(/5 个链接/);
   });
 
-  test.each(['0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.4.0', '0.4.1', '0.4.2', '0.5.0', '0.5.1', '0.6.0', '0.7.0', '0.7.1'])('requires all six skills for %s', version => {
+  test.each(['0.3.0', '0.3.1', '0.3.2', '0.3.3', '0.4.0', '0.4.1', '0.4.2', '0.5.0', '0.5.1', '0.6.0', '0.7.0', '0.7.1', '0.8.0'])('requires all six skills for %s', version => {
     const manifest = manifestFor(version, CURRENT_SKILLS);
     expect(assertManifestInstallation(manifest, OPTIONS)).toBe(manifest);
     expect(publishedSkillsForVersion(version)).toEqual(CURRENT_SKILLS);

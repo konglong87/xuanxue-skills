@@ -5,7 +5,9 @@ const { selectView } = require('./model');
 const { createInterpreter } = require('../insight');
 const { poster } = require('./poster');
 const { bindChartExport } = require('../../../_shared/chart-export');
-const { mount } = require('./viewer');
+const { mount, ziweiHistory } = require('./viewer');
+const { renderHistory } = require('../../../_shared/history-view');
+const { version } = require('../../../../package.json');
 
 function digest(content) {
   return `'sha256-${createHash('sha256').update(content).digest('base64')}'`;
@@ -13,11 +15,11 @@ function digest(content) {
 
 function page(model) {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()}, (${createInterpreter.toString()})().explain);`.replace(
+  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()}, (${createInterpreter.toString()})().explain, ${renderHistory.toString()}, ${ziweiHistory.toString()});`.replace(
     /\r\n?/g,
     '\n',
   );
-  const css = viewerStyles(__dirname);
+  const css = viewerStyles(__dirname, { history: true });
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src ${digest(css)}; script-src ${digest(code)}; base-uri 'none'; form-action 'none'">
@@ -41,8 +43,9 @@ ${readingLink(model.target)}
 <h2 id="insight-title" aria-live="polite">本宫判读</h2>
 <div id="notes"></div>
 </section>
+<section id="historyReview" hidden></section>
 <details><summary>怎么看三层四化？</summary><p>先看选中宫的本命星曜，再对照大限和流年。比如「本禄」「年忌」表示同一颗星在本命化禄、流年化忌，一层不会抵消另一层。换年时本命不动，年运标记会更新。</p><p>三方和对宫提供其他观察角度。结合一件具体经历，分别找一条支持和一条相反的证据。单个记号不能证明某件事一定发生。</p></details>
-<footer>${model.policy}。宫内年龄为虚岁，身、限、年分别标记身宫、大限和流年。四化前缀「本」指本命。星下小字为亮度，未列者无数据。${model.disclaimer} 分享前请留意隐私。</footer>
+<footer>岁序 v${version} · ${model.policy}。宫内年龄为虚岁，身、限、年分别标记身宫、大限和流年。四化前缀「本」指本命。星下小字为亮度，未列者无数据。${model.disclaimer} 分享前请留意隐私。</footer>
 <div id="notice" role="status" hidden></div>
 </main><script>${code}</script></body></html>`;
 }

@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.7.1" src="https://img.shields.io/badge/version-v0.7.1-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.8.0" src="https://img.shields.io/badge/version-v0.8.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -93,6 +93,8 @@
 对 Agent 说：**「排完八字后，把目标年的大运和十年流年画出来，给我图片和可切换年份的页面。」**
 
 完整资料通过校验后，支持交付文件的宿主可同时给出大运流年、人生阶段、事业财运、四柱详盘四张 SVG 结果图、交互页面、图文报告和 Markdown 正文。先点十年大运，再点年份查十神、五行、纳音及与日支的关系。「岁运对照」会说明哪些组合原局已有、哪些需要大运和流年共同补齐，并给出柱位、复核条件和反例问题。「排盘口径」能切换两种起运折算法；换日有分歧时可切换对照盘。「保存图片」按当前选择导出高清 PNG。
+
+**想看某个月或某一天？** 在八字或事业页选择年份，点「流月与流日」，再点一个节令、选择流日。点「保存长图」可将当前视图、十二节月和选中流日存为一张图；初始长图是 `long.svg`。八字、事业和紫微页可按用户提供的[历史标记](docs/CROSS-SYSTEM.md)跳到对应年份。标记保留在页面和报告中，不写入分享图。
 
 本地运行（以下为虚构示例，输出目录须为新目录）：
 

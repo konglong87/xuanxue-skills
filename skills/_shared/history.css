@@ -1,0 +1,20 @@
+#historyReview[hidden] { display: none; }
+#historyReview p { margin: 10px 0 0; color: #50645e; font-size: 14px; line-height: 1.7; }
+#historyReview ol { margin: 14px 0 0; padding: 0; list-style: none; }
+#historyReview li {
+  display: grid; grid-template-columns: 94px minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: 8px 22px; align-items: center; padding: 14px 0;
+  border-bottom: 1px solid var(--rule); line-height: 1.65; overflow-wrap: anywhere;
+}
+#historyReview li:first-child { border-top: 1px solid var(--rule); }
+#historyReview .historyYear { text-align: center; font: bold 18px var(--serif); }
+#historyReview button { min-height: 44px; padding: 0; color: var(--pine); }
+#historyReview button[aria-pressed=true] { background: var(--pine); border-color: var(--pine); color: white; }
+#historyReview small { display: block; color: #52635a; font-size: 13px; }
+#historyReview .historyMarks b { display: block; color: #91422e; font-weight: 550; }
+@media (max-width: 750px) {
+  #historyReview li { grid-template-columns: 84px minmax(0, 1fr); gap: 8px 16px; font-size: 14px; }
+  #historyReview .historyFacts { grid-column: 1 / -1; }
+  #historyReview .historyMarks { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  #historyReview .historyMarks small { width: 100%; }
+}

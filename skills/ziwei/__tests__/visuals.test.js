@@ -208,3 +208,18 @@ test('chart CLI writes both files outside the repo without serializing the year 
   expect(fs.readFileSync(result.visuals.image, 'utf8')).toEqual(poster(selectView(chartModel(result))));
   expect(fs.readFileSync(result.visuals.page, 'utf8')).toContain('三方四正');
 });
+
+test('历史复核只引用紫微本盘年运表，不向截图注入标记或借用目标年', () => {
+  const { ziweiHistory } = require('../lib/visuals/viewer');
+  const checks = [{ year: 2024, domain: 'career', assessment: 'counter' }];
+  const result = analyze({ ...input, targetYear: 2026, history: { checks } });
+  const model = chartModel(JSON.parse(JSON.stringify(result)));
+  expect(model.history).toEqual(checks);
+  const review = ziweiHistory(model, 2026);
+  const view = selectView(model, { year: 2024 });
+  expect(review.source).toContain(model.policy);
+  expect(review.lookup(2024).facts).toContain(`甲辰流年 · 流年命宫在本命${view.annualPalace.name}`);
+  expect(review.lookup(2024).facts).toContain(`大限命宫在本命${view.decadePalace.name}`);
+  expect(review.lookup(1900)).toBeNull();
+  expect(poster(view)).not.toMatch(/counter|career|历史回溯/);
+});

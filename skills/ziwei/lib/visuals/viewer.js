@@ -1,7 +1,7 @@
 'use strict';
 
 // This function is embedded in the CSP-hashed script. Keep browser code independent of Node APIs.
-function mount(bindChartExport, model, selectView, poster, explain) {
+function mount(bindChartExport, model, selectView, poster, explain, renderHistory, historyFor) {
   const el = id => document.getElementById(id);
   const board = el('board');
   const picker = el('period');
@@ -103,6 +103,11 @@ function mount(bindChartExport, model, selectView, poster, explain) {
     summary.append(node('strong', `${flow.year} ${flow.gz}　${flow.age} 虚岁`));
     if (decadePalace) summary.append(summaryLink('限', decadePalace));
     summary.append(summaryLink('年', annualPalace));
+    renderHistory(el('historyReview'), model.history, historyFor(model, flow.year), year => {
+      const index = model.periods.findIndex(p => p.years.some(y => y.year === year));
+      choosePeriod(index, year);
+      el('insight').focus();
+    });
   }
 
   function choosePeriod(index, year) {
@@ -138,4 +143,17 @@ function mount(bindChartExport, model, selectView, poster, explain) {
   }));
   el('reset').onclick();
 }
-module.exports = { mount };
+// Never reuse a Bazi year boundary or derive new Ziwei markings in the viewer.
+function ziweiHistory(model, year) {
+  function lookup(selected) {
+    const period = model.periods.find(p => p.years.some(y => y.year === selected));
+    if (!period) return null;
+    const row = period.years.find(y => y.year === selected);
+    const palace = branch => model.palaces.find(p => p.branch === branch).name;
+    const decade = period.decade ? `大限命宫在本命${palace(period.decade.branch)}` : period.label;
+    const facts = `${row.gz}流年 · 流年命宫在本命${palace(row.branch)} · ${decade}`;
+    return { canJump: true, facts };
+  }
+  return { year, lookup, source: `证据来源：本盘年运表与十二宫。${model.policy}。` };
+}
+module.exports = { mount, ziweiHistory };

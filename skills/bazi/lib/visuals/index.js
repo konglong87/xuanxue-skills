@@ -8,6 +8,8 @@ const { writeChartFiles } = require('../../../_shared/chart-files');
 const { chartModel, selectView } = require('./model');
 const { page } = require('./page');
 const { atlas } = require('./atlas');
+const { monthView, calendarIndex } = require('./months');
+const { longPoster } = require('./long-poster');
 const { poster } = require('./poster');
 
 function overview({ plan, method, period, flow, note }, model, career) {
@@ -23,7 +25,8 @@ function overview({ plan, method, period, flow, note }, model, career) {
 }
 
 function writeChart(result, directory, { careerSections } = {}) {
-  const model = chartModel(result);
+  const projected = chartModel(result);
+  const model = { ...projected, calendar: calendarIndex(projected.plans) };
   const art = `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'mountains.jpg'), 'base64')}`;
   const view = selectView(model);
   const cycles = poster(view, art);
@@ -33,6 +36,9 @@ function writeChart(result, directory, { careerSections } = {}) {
   debug('bazi: atlas plans=%d periods=%d career=%s', model.plans.length, view.method.periods.length, Boolean(careerSections));
   const images = { 'dayun.svg': cycles, 'natal.svg': natal, 'life.svg': life, 'career.svg': career };
   const figures = [{ label: '人生阶段', svg: life }, { label: '事业财运', svg: career }];
+  const selection = monthView(model.calendar, view);
+  if (selection) images['long.svg'] = longPoster(careerSections ? career : cycles, selection, view, model.version);
+  debug('bazi: visual exports images=%d history=%d', Object.keys(images).length, model.history.length);
   const sections = reading(result);
   if (careerSections) {
     figures.reverse();

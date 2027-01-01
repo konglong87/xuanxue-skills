@@ -3,6 +3,10 @@ const { explanation, structureFor } = require('../structure');
 const { GUIDE, QUESTIONS } = require('../layer-guide');
 const { makeProjection } = require('../layers');
 const { PILLARS, shiShen, relation, ganHe, nayin, wuxingOf } = require('../../../../core/ganzhi');
+const { annualCycle } = require('../../../../core/calendar');
+const { flowFacts } = require('./months');
+const { projectHistory } = require('../../../_shared/history-view');
+const { version } = require('../../../../package.json');
 const { CAREER } = require('../../../_shared/career');
 const { DISCLAIMER_BASE } = require('../../../_shared/safety');
 const { deepFreeze } = require('../../../../core/_shared/objects');
@@ -34,7 +38,7 @@ function natalFacts(details) {
 }
 
 // Project only calculated fields. Neither the page nor the poster receives the request or the full analysis.
-function projectPlan(chart, structure = structureFor(chart)) {
+function projectPlan(chart, history, structure = structureFor(chart)) {
   const { 四柱结果: pillars, 起运大运: cycles, 目标流年: target } = chart;
   const [stem, branch] = pillars.日;
   const facts = (gz) => ({
@@ -70,7 +74,14 @@ function projectPlan(chart, structure = structureFor(chart)) {
     });
     return { label: school.折算法, direction: school.顺排 ? '顺排' : '逆排', periods };
   });
-  const age = target.年份 - cycles.起运流派[0].出生年份 + 1;
+  const born = cycles.起运流派[0].出生年份;
+  for (const { year } of history) {
+    // A history year can fall inside only one school. Keep a no-decade projection for the other.
+    const annual = annualCycle(year, stem, branch);
+    years[year] ??= { ...facts(annual.干支), year, age: year < born ? null : year - born + 1 };
+    if (year >= born) record(null, annual);
+  }
+  const age = target.年份 - born + 1;
   if (age > 0) record(null, target);
   years[target.年份] = {
     ...facts(target.干支),
@@ -84,6 +95,7 @@ function projectPlan(chart, structure = structureFor(chart)) {
     solar: pillars.采用规则.useTrueSolar,
     warnings: pillars.真太阳时信息?.临界提示 || [],
     master: stem + wuxingOf(stem),
+    flowFacts: flowFacts(pillars.日),
     ...natalFacts(chart.命盘详情),
     notes: explanation(structure),
     methods,
@@ -101,11 +113,13 @@ function chartModel(result) {
   ) {
     throw new Error('未取得通过校验的完整命盘，不生成图表');
   }
-  const plans = [projectPlan(result.calculation, result.structure)];
-  if (result.alternateCalculation) plans.push(projectPlan(result.alternateCalculation, result.alternateStructure));
+  const history = projectHistory(result);
+  const plans = [projectPlan(result.calculation, history, result.structure)];
+  if (result.alternateCalculation) plans.push(projectPlan(result.alternateCalculation, history, result.alternateStructure));
   return deepFreeze({
     target: result.calculation.目标流年.年份,
-    plans, guide: GUIDE, questions: QUESTIONS,
+    boundaries: [result.calculation.四柱结果.采用规则.dayBoundary, result.calculation.四柱结果.另一派.dayBoundary],
+    plans, history, version, guide: GUIDE, questions: QUESTIONS,
     colors: COLORS, heat: HEAT, career: CAREER, careerNotice: DISCLAIMER_BASE[2],
     disclaimer: DISCLAIMER_BASE[0],
   });
@@ -113,7 +127,10 @@ function chartModel(result) {
 
 // Shared, dependency-free selection logic for the initial SVG and the offline browser.
 function selectView(model, state = {}) {
-  const plan = model.plans[state.plan ?? 0];
+  // If both verified natal charts agree, only the flow-day boundary needs to change.
+  const natal = model.plans[state.plan ?? 0];
+  const plan = model.plans.length === 1 && state.boundary === model.boundaries?.[1] && state.boundary
+    ? { ...natal, boundary: state.boundary } : natal;
   const method = plan.methods[state.method ?? 0];
   const flow = plan.years[state.year] || plan.years[model.target];
   const period = method.periods.find((p) => p.years.includes(flow.year)) || null;

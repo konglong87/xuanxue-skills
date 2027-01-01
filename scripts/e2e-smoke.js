@@ -73,9 +73,17 @@ function verifyChartExport() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bazi-visual-'));
   try {
     const dir = path.join(tmp, 'chart');
-    const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18' }), ['--chart', dir]);
+    const history = { checks: [{ year: 2020, domain: 'career', assessment: 'counter' }] };
+    const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18', history }), ['--chart', dir]);
     check('baziCli', () => assert.equal(chart.status, 0));
-    const { visuals, calculation, layers } = JSON.parse(chart.stdout);
+    const { visuals, calculation, layers, flowCalendar } = JSON.parse(chart.stdout);
+    const long = fs.readFileSync(visuals.long, 'utf8');
+    const page = fs.readFileSync(visuals.page, 'utf8');
+    check('baziCli', () => assert.equal(flowCalendar.months.length, 12));
+    check('baziCli', () => assert.ok(flowCalendar.months.every(m => long.includes(m.start))));
+    check('baziCli', () => assert.ok(page.includes('保存长图') && page.includes('历史回溯') && page.includes('dayPick')));
+    check('baziCli', () => assert.doesNotMatch(long, /1991-02-18|history|counter|<script|undefined/));
+    check('baziCli', () => assert.match(fs.readFileSync(visuals.text, 'utf8'), /十二节月/));
     const [rule, witness] = layers[0].facts.signals[0];
     for (const file of [visuals.page, visuals.report, visuals.text]) {
       const content = fs.readFileSync(file, 'utf8');
@@ -119,6 +127,7 @@ function verifyPackageCharts() {
         check(category, () => assert.equal(report.supplement.advanced.流年.四化.length, 4));
       } else if (skill === 'wealth-career') {
         check(category, () => assert.equal(path.basename(report.visuals.image), 'career.svg'));
+        check(category, () => assert.match(fs.readFileSync(report.visuals.long, 'utf8'), /事业财运[\s\S]*十二节月/));
         check(category, () => assert.match(fs.readFileSync(report.visuals.text, 'utf8'), /不承诺收入/));
       } else {
         check(category, () => assert.equal(report.variants[0].compatibility.跨盘四柱.length, 16));

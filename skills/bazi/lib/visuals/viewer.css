@@ -137,7 +137,7 @@ dialog p { color: var(--muted); font-size: 14px; margin-top: 14px; }
   .sheet { padding-inline: 8px; }
   #profile { font-size: 12px; }
 }
-@media print { header, .tools, .pager, #target, dialog, #feedback { display: none; } main { width: 100%; } body { print-color-adjust: exact; } }
+@media print { header, .tools, .pager, #target, #saveLong, .quick, dialog, #feedback { display: none; } main { width: 100%; } body { print-color-adjust: exact; } }
 nav { display: flex; gap: 24px; border-bottom: 1px solid var(--rule); margin: 8px 0 14px; }
 nav button { min-height: 46px; padding: 0 6px; font-size: 16px; border: 0; border-radius: 0; color: var(--muted); }
 nav [aria-pressed=true] { color: var(--pine); font-weight: bold; box-shadow: 0 3px var(--pine); }
@@ -229,3 +229,33 @@ nav ~ .sheet { margin-top: 0; }
 .heatSelection { margin-top: 12px; position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
 .heatSelection a { color: var(--pine); white-space: nowrap; }
 #heatmap button { scroll-margin-top: 100px; }
+.quick { display: flex; justify-content: flex-end; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+.quick a { text-decoration: none; color: var(--pine); font-size: 14px; }
+.quick a:hover { text-decoration: underline; }
+#saveLong { margin-left: auto; color: var(--pine); min-height: 40px; }
+#months { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 5px; }
+#months button { flex-direction: column; padding: 10px 0; gap: 4px; background: #f3f4ed; border-color: transparent; }
+#months button:hover { border-color: var(--pine); }
+#months button[aria-pressed=true] { background: var(--pine); color: #fffdf6; }
+#months b { font: bold 23px var(--serif); }
+#months small { font-size: 12px; }
+.flowDetail { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 16px 0 12px; }
+.flowDetail > div { border-left: 3px solid #a4bcae; padding: 10px 18px; background: #f5f6ef; line-height: 1.75; }
+.flowDetail b, .flowDetail label { font: bold 19px/40px var(--serif); color: var(--pine); }
+.flowDetail p { margin-top: 4px; }
+#monthSpan, #daySpan { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 14px; color: #87412c; }
+#dayPick { width: min(235px,78%); height: 40px; margin-left: 12px; background: #fffefa; font-size: 14px; }
+#evidence[hidden] { display: none; }
+#monthSection, #historyReview, #layers { scroll-margin-top: 10px; }
+@media(max-width: 950px) { #months { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media(max-width: 750px) {
+  .flowDetail { grid-template-columns: minmax(0,1fr); margin-top: 12px; gap: 8px; font-size: 14px; }
+  .flowDetail > div { padding: 8px 12px; }
+  .quick { gap: 12px; justify-content: space-evenly; }
+  .quick a, #monthSpan, #daySpan { font-size: 13px; }
+  #monthSpan, #daySpan { flex-direction: column; }
+  #months { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #months button { gap: 2px; padding: 8px 0; }
+  #months b { font-size: 21px; }
+  #months small { font-size: 11px; }
+}
