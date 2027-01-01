@@ -103,14 +103,19 @@ function boundaries(alternatives, target) {
 
 function reading(report) {
   const result = verifiedReport(report);
-  const { calculation: chart, advanced: dto, alternatives } = result.supplement;
+  const { calculation: chart, advanced: dto, alternatives, lunarNotice } = result.supplement;
   const rules = chart.采用规则;
   const warning = result.输入口径.calendar.trueSolar?.warnings?.length ? '时间校正有临界提示，请先核实原始记录的精度。' : '';
   const frame = projectFrame(dto);
   const note = explain(selectView(frame));
   const life = lifeReading(dto, note);
   life.paragraphs.unshift(`${warning}主盘用${rules.useTrueSolar ? '真太阳时' : '民用时'}，按${policy(rules)}，定为${chart.五行局.name}。图中的宫位以地支定位，切换年份时先认准同一格。`);
-  const sections = [life, dailyReading(frame), layerReading(chart, dto), overlayReading(dto, note), boundaries(alternatives, dto.目标年)];
+  const comparisonSection = boundaries(alternatives, dto.目标年);
+  if (lunarNotice) {
+    const affected = result.输入口径.calendar.lunarRisk ? life : comparisonSection;
+    affected.paragraphs.unshift(lunarNotice);
+  }
+  const sections = [life, dailyReading(frame), layerReading(chart, dto), overlayReading(dto, note), comparisonSection];
   const history = historySection(result.supplement.history, [
     '先挑一个过去年份，记录当时的选择、关系安排或资源变化，不把星曜直接翻译成事件。',
     '若标记为支持或反例，请同时找一条反方向经历，并核对采用的年界和换日。',

@@ -1,6 +1,22 @@
 const lunar = require('../../vendor/lunar-javascript');
 const { parseCivilDateTime } = require('./civil-time');
 
+// 相邻月首推得的公历闭区间，见 docs/CALENDAR-COMPARISON.md。仅标记，不改映射。
+const LUNAR_RISKS = Object.freeze([
+  Object.freeze({
+    code: 'HKO_2057_LUNAR_MONTH_9',
+    start: '2057-09-28',
+    end: '2057-10-27',
+    message: '内联历法与香港天文台年表存在分歧，农历九月初一的日期相差一天。',
+  }),
+]);
+
+function riskFields(solar) {
+  const date = solar.toYmd();
+  const lunarRisk = LUNAR_RISKS.find(({ start, end }) => date >= start && date <= end);
+  return lunarRisk ? { lunarRisk } : {};
+}
+
 function assertParts({ year, month, day } = {}) {
   if (![year, month, day].every(Number.isInteger)) {
     throw new Error('日期的 year、month、day 必须是整数');
@@ -58,6 +74,7 @@ function solarToLunar(parts) {
     day: value.getDay(),
     isLeap: value.getMonth() < 0,
     中文: value.toString(),
+    ...riskFields(solar),
   };
 }
 
@@ -70,6 +87,7 @@ function lunarToSolar(parts) {
     month: value.getMonth(),
     day: value.getDay(),
     date: civilDateOf(value.getYear(), value.getMonth(), value.getDay()),
+    ...riskFields(value),
   };
 }
 

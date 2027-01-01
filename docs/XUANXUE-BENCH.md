@@ -134,3 +134,19 @@ printf '%s\n' '{"version":"xuanxue-bench/reading-v1","model":"empty-fixture","an
 ### 2027-01-01 独立会话试答
 
 一次新的 Codex 会话只接收 `--export` 导出的整份虚构题面，未提供参考标注。一次提交、未重试，收齐 5/5 题。按上述四项分别为判词 25/25、引用 19/19、反证 12/12、无依据拒断 6/6。这是一次整卷试答，不是逐题隔离的多模型对照；不与 v1 或 hard-v1 合并，也不推断其他模型或开放式解读能力。
+
+## reading-contrast-v1：只换一条材料，判词与引用能否随之变化？
+
+独立题包复用 `reading-v1` 的 5 题，每题配一个只替换一条证据的变体。比如将任命书从乙改为甲，用户自己的回溯标记不变；撤下后一个节月的记录，不等于上一个月继续有效。共 10 题、50 条判词，不算作 50 个独立案例，不并入其他题包。
+
+```sh
+node scripts/benchmark/reading.js --contrast --self-test
+node scripts/benchmark/reading.js --contrast --export
+node scripts/benchmark/reading.js --contrast --score answers.json
+# 可选：以下命令会向自备的可信适配器分别发送 10 个虚构题面，可能产生费用。
+node scripts/benchmark/collect.js --contrast --model '路由标签' --jobs 1 -- /absolute/path/to/adapter | node scripts/benchmark/reading.js --contrast --score -
+```
+
+`contrast.changed` 为应随证据调整的 7 对，`stable` 为不应被干扰的 18 对。每对两端的判词和全部支持、反证都须正确，相同的错误不算稳定；任一端漏交记 `missing`，原分项保留另一端的错误。`discrepancies` 可按题号回查。题面不附参考答案和配对标签。
+
+2027-01-01 单次试答：独立 Codex 会话收到整份 `--export` 题面，一次交卷、无重试。判词 50/50，引用 37/37，反证 20/20，拒断 13/13；改变项 7/7，稳定项 18/18。整卷可见相邻题目，不能当作逐题隔离的独立模型横评。只测试给定材料下的证据使用，不测试自由文本、排盘算法或现实预测。

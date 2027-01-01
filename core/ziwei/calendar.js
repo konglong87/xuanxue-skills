@@ -9,6 +9,7 @@ const { deepFreeze } = require('../_shared/objects');
 
 const { birthTimeContext } = require('../calendar/time-context');
 const GANZHI_EPOCH_YEAR = 4;
+const LUNAR_RISK_ADVICE = '本次仍按内联历法排盘。农历月或日的差异可能影响宫位和星曜落点，请先核验换日口径和农历日期。';
 function atYear(year) {
   const ordinal = ((year - GANZHI_EPOCH_YEAR) % 60 + 60) % 60;
   return { yearStem: TIANGAN[ordinal % TIANGAN.length], yearBranch: DIZHI[ordinal % DIZHI.length] };
@@ -17,7 +18,8 @@ function calculateVariant(input, time, policies) {
   const reference = time.referenceTime;
   const advance = policies.dayBoundary === '23:00' && reference.getHours() >= 23;
   const date = addDateTimeDays(reference, advance ? 1 : 0);
-  const lunar = solarToLunar({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() });
+  // 每盘独立用校时、换日后的日期取提示；风险不是排盘参数，也不是时刻临界误差。
+  const { lunarRisk, ...lunar } = solarToLunar({ year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() });
   const year = policies.yearBoundary === 'lunar-new-year' ? lunar.year : time.lichunYear;
   const timeBranch = DIZHI[Math.floor(((reference.getHours() + 1) % 24) / 2)];
   const chart = ziweiChart({ lunarMonth: lunar.month, lunarDay: lunar.day, timeBranch, ...atYear(year),
@@ -25,6 +27,7 @@ function calculateVariant(input, time, policies) {
   return {
     calendar: { civilTime: time.civil.toString(), referenceTime: reference.toString(),
       lunarDateReference: date.toString().slice(0, 10), lunar, year, timeBranch,
+      ...(lunarRisk && { lunarRisk: { ...lunarRisk, advice: LUNAR_RISK_ADVICE } }),
       trueSolar: policies.useTrueSolar ? { standardMeridian: time.solar.标准经线, offsetMinutes: time.solar.总偏移分钟,
         warnings: time.solar.临界提示 } : null },
     calculation: chart,

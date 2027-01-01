@@ -8,7 +8,7 @@ const { isPlainObject } = require('../../core/_shared/objects');
 const { buildSuite } = require('./suite');
 
 const { FAILURE, retryQuestion } = require('./attempts');
-const USAGE = 'node scripts/benchmark/collect.js [--hard | --reading] --model <label> [--jobs 1] [--timeout 60000] -- <executable> [args...]';
+const USAGE = 'node scripts/benchmark/collect.js [--hard | --reading | --contrast] --model <label> [--jobs 1] [--timeout 60000] -- <executable> [args...]';
 const DEFAULTS = Object.freeze({ jobs: 1, timeout: 60_000 });
 const MAX_JOBS = 2;
 const MAX_TIMER = 2 ** 31 - 1;
@@ -166,16 +166,20 @@ async function collect(packet, options) {
 }
 
 async function main(args) {
-  const hard = args[0] === '--hard';
-  const reading = args[0] === '--reading';
-  if (hard || reading) args = args.slice(1);
+  const suites = new Map([
+    ['--hard', () => buildSuite(true)],
+    ['--reading', () => require('./reading-cases').buildReadingSuite()],
+    ['--contrast', () => require('./reading-contrast').buildContrastSuite()],
+  ]);
+  const build = suites.get(args[0]);
+  if (build) args = args.slice(1);
   const options = parseArgs(args);
   if (!options) {
     console.error(USAGE);
     if (args.length !== 1 || args[0] !== '--help') process.exitCode = 2;
     return;
   }
-  const suite = reading ? require('./reading-cases').buildReadingSuite() : buildSuite(hard);
+  const suite = build ? build() : buildSuite();
   const submission = await collect(suite.packet, options);
   console.log(JSON.stringify(submission));
 }

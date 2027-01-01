@@ -18,6 +18,10 @@ function chartModel(result) {
     policy.dayBoundary === '23:00' ? '23 时换日' : '零时换日', policy.useTrueSolar ? '真太阳时' : '民用时', '虚岁'];
   if (输入口径.calendar.trueSolar?.warnings?.length) policyNote.push('临界时间待核');
   if (supplement.alternatives.some(p => p.differs)) policyNote.push('另有分盘');
+  if (supplement.lunarNotice) {
+    const scope = 输入口径.calendar.lunarRisk ? '主盘' : '仅对照盘';
+    policyNote.push(`${scope}有历法分歧，可能影响宫位，请先核验`);
+  }
   return deepFreeze({
     ...frame,
     history: projectHistory(supplement),

@@ -4,10 +4,11 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const { isPlainObject } = require('../../core/_shared/objects');
 const { buildReadingSuite } = require('./reading-cases');
+const { buildContrastSuite, compareClaims } = require('./reading-contrast');
 const { VERDICT } = require('./evidence');
 const { METRIC, score } = require('./score');
 
-const USAGE = 'node scripts/benchmark/reading.js [--self-test | --export | --score <file|-> | --help]';
+const USAGE = 'node scripts/benchmark/reading.js [--contrast] [--self-test | --export | --score <file|-> | --help]';
 const SCOPE = '仅核验给定材料的结构化判读和引用，不评自由文本或真实预测准确率。';
 
 // 仅为漏交的命题占位：null 必定失分，避免共享评分器因少键而连带扣掉相邻命题。
@@ -54,7 +55,8 @@ function scoreReading(suite, submission) {
     }
     return { metric, item, reason };
   });
-  return { ...report, metrics, byCase, failures, note: SCOPE };
+  const contrast = suite.comparisons ? compareClaims(suite.comparisons, failures) : undefined;
+  return { ...report, metrics, byCase, failures, ...(contrast && { contrast }), note: SCOPE };
 }
 
 function selfTest(suite) {
@@ -77,9 +79,11 @@ function selfTest(suite) {
 }
 
 function main(args) {
+  const contrast = args[0] === '--contrast';
+  if (contrast) args = args.slice(1);
   const [mode = '--self-test', file] = args;
   if (mode === '--help' && args.length === 1) return console.log(USAGE);
-  const suite = buildReadingSuite();
+  const suite = contrast ? buildContrastSuite() : buildReadingSuite();
   let result;
   if (mode === '--self-test' && args.length <= 1) result = selfTest(suite);
   else if (mode === '--export' && args.length === 1) result = suite.packet;

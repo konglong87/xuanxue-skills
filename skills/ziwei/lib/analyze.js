@@ -26,6 +26,19 @@ const LIMITS = Object.freeze([
 function missingFields(input) {
   return normalizeRequest(input).missing;
 }
+
+// 年界不改变换算日。同一日界的两个年界组合只提示一次，不把对照盘风险算到主盘上。
+function lunarNoticeFor(result) {
+  const variants = [result, ...result.alternatives];
+  const affected = variants.filter(v => v.calendar.lunarRisk);
+  if (!affected.length) return;
+  const { calendar: { lunarRisk }, policies } = affected[0];
+  const scope = affected.length === variants.length ? '主盘和全部对照盘'
+    : `${policies.dayBoundary}换日的${result.calendar.lunarRisk ? '主盘和对照盘' : '对照盘（不含主盘）'}`;
+  debug('农历换算提示：%s，涉及 %d 个口径', lunarRisk.code, affected.length);
+  return `${scope}：${lunarRisk.message}${lunarRisk.advice}`;
+}
+
 function signalFor(frame, name, topic) {
   const view = selectView(frame, { branch: frame.palaces.find(p => p.name === name).branch });
   const { focus, allies, opposite } = view;
@@ -47,6 +60,7 @@ function analyze(input = {}, options) {
   }
   const result = birthChart(normalized.input, normalized.policies);
   if (result.verification.status !== 'passed') throw new Error('紫微验证未通过，停止判读');
+  const lunarNotice = lunarNoticeFor(result);
   const chart = result.calculation;
   const advanced = annualFor(result, normalized.targetYear);
   const frame = projectFrame(advanced);
@@ -70,8 +84,9 @@ function analyze(input = {}, options) {
       '对 supplement.alternatives 中 differs 为 true 的完整对照盘分别解读，不得跨盘拼接星曜。',
       '深入婚恋或事业财运可转对应技能；领域技能尚未自动接入紫微增强，不从单一符号替用户决定。',
     ],
-    boundaries: [...(result.calendar.trueSolar?.warnings || []), ...DISCLAIMER, ...LIMITS],
+    boundaries: [...(lunarNotice ? [lunarNotice] : []), ...(result.calendar.trueSolar?.warnings || []), ...DISCLAIMER, ...LIMITS],
     supplement: { skill: 'ziwei', version: 3, advanced, calculation: chart, rules: chart.规则说明, history,
+      ...(lunarNotice && { lunarNotice }),
       alternatives: result.alternatives, verification: result.verification },
   });
   // standardReport deep-freezes this exact object. Never trust a copy just because its flags say passed.

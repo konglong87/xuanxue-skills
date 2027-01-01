@@ -34,6 +34,12 @@
 
 因此，两版把九月初一放迟一天，反查九月三十则没有这个键。由相邻月首推得影响窗口为 **2057-09-28 至 2057-10-27 共 30 日**，不是独立逐日核验了 30 条。天文台提示近午夜的朔或节气可能因预测不确定性落在相邻日；这支持保留分歧记录，不足以断定哪一版或哪张表必然正确。不要硬改一天，否则会破坏连续性和双向映射。
 
+### 生产提示：按实际换算日判断
+
+- [公农历互转](../core/calendar/lunar.js)只在上述闭区间附加 `lunarRisk`（`code: HKO_2057_LUNAR_MONTH_9`、`start`、`end`、`message`）。正向看输入公历日，反向看成功换出的公历日。保留内联结果和非法日期报错，不补造九月三十，也不把天文台预测当成定值。窗口外保留原字段。
+- [紫微排盘](../core/ziwei/calendar.js)先按设置取民用时或校正后的真太阳时，再应用 23:00 或 00:00 换日。主盘和三个对照盘分别以 `calendar.lunarDateReference` 为准，命中时提供 `calendar.lunarRisk`（另含 `advice`），不混入 `calendar.lunar`、`trueSolar.warnings` 或安星输入。例：UTC+8、东经 110° 的 2057-09-28 00:05 校正到前一晚 23 时多；零时换日取 9 月 27 日，子初换日取 9 月 28 日，只有后者命中。反过来，未经校正的 10 月 27 日 23:00 按子初已取 10 月 28 日，只有零时口径命中。
+- [紫微报告](../skills/ziwei/lib/analyze.js)把同一日界的年界组合合并提示，写入 `边界` 和可选的 `supplement.lunarNotice`。主盘命中先在正文开头说明；仅对照盘命中则在年日界对照段说明。图页 `policy` 仅给出简短提示，不投影出生日期或风险区间。结构校验通过不裁决历法分歧；农历月、日差异可能影响宫位和星曜落点，请先核验换日口径及农历日期。导入时按原有复算规则校验，旧的命中报告缺少提示时须用原输入重新生成。
+
 ## 升级判断与局限
 
 全日统计之外，另用两组原始 API 输入确认候选确有行为变化（JSON 的 `probes`）：
@@ -67,6 +73,9 @@
 ```sh
 # 离线：比较器、边界及内联字节指纹
 npm test -- --runInBand --runTestsByPath tests/calendar-comparison.test.js tests/vendor-provenance.test.js
+
+# 离线：2057 分歧标记、校时换日、主盘与对照盘提示
+npm test -- --runInBand --runTestsByPath core/calendar/__tests__/lunar-risk.test.js core/ziwei/__tests__/lunar-risk.test.js skills/ziwei/__tests__/lunar-risk.test.js
 
 # 离线：流历直接对照及共享分钟数据的原交节矩阵
 npm test -- --runTestsByPath core/calendar/__tests__/flow-crosscheck.test.js core/calendar/__tests__/term-clock.test.js

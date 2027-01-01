@@ -108,6 +108,11 @@
       "bytes": 2130
     },
     {
+      "path": "core/calendar/__tests__/lunar-risk.test.js",
+      "sha256": "333f12a6880353f687df6c1846684cfb2f477c0ea9de2c54691b2a0f2e2385c1",
+      "bytes": 1227
+    },
+    {
       "path": "core/calendar/__tests__/lunar.test.js",
       "sha256": "0b6239c01e7972aa1e2b9786fbd34352b34586b65c21b367a41f51b20bb55d03",
       "bytes": 1897
@@ -169,8 +174,8 @@
     },
     {
       "path": "core/calendar/lunar.js",
-      "sha256": "dc09ddcc85ced560d46c678f7e55f6ec74b9178f0201533a968a1e72f3f2fc43",
-      "bytes": 2198
+      "sha256": "619fb35fa1fd2b522a31c41b35d40f25d5592716beb53e61edc89b4758ac687c",
+      "bytes": 2804
     },
     {
       "path": "core/calendar/pillars.js",
@@ -458,6 +463,11 @@
       "bytes": 860
     },
     {
+      "path": "core/ziwei/__tests__/lunar-risk.test.js",
+      "sha256": "07fbac203a26699cd39334596a7dc157c94d49ce3f610625ebf19948a0c9d20c",
+      "bytes": 1545
+    },
+    {
       "path": "core/ziwei/__tests__/regressions.test.js",
       "sha256": "87196a075d27cbaa762982d31b56136248698739643027ebc17f213bcbe0e8f5",
       "bytes": 1796
@@ -479,8 +489,8 @@
     },
     {
       "path": "core/ziwei/calendar.js",
-      "sha256": "90b305e36934102a028f9be9698134bdc19e3ef83a0a9ee248c86064f43181bf",
-      "bytes": 3213
+      "sha256": "3096a3c4b8ad6859a541deb340312924d561f06ccec0c623b1a423fdf52d814c",
+      "bytes": 3597
     },
     {
       "path": "core/ziwei/chart.js",
@@ -529,13 +539,13 @@
     },
     {
       "path": "docs/BENCH-COLLECT.md",
-      "sha256": "18e7c6d30188ff6c164be1185418d90191754d1a8ce1c0621c98ddf18b6ac602",
-      "bytes": 13386
+      "sha256": "f157b24cde029a371e89ddb6359aa70524fade67a40b4afa265b1769ae2382ed",
+      "bytes": 13430
     },
     {
       "path": "docs/CALENDAR-COMPARISON.md",
-      "sha256": "5bf398930995402c93ca9389c869df2139e3089c91386960bac85dca33cbe700",
-      "bytes": 9437
+      "sha256": "61baa7fdb2486e3b5e749ff4622cf2aa4def0a69455c0632965d9491705c8764",
+      "bytes": 11236
     },
     {
       "path": "docs/CHARTS.md",
@@ -589,8 +599,8 @@
     },
     {
       "path": "docs/XUANXUE-BENCH.md",
-      "sha256": "cb9fc052de92a21cdc86a197eeeed5500238c2b8a1a02d7fbac90b5011db6506",
-      "bytes": 12665
+      "sha256": "7b91ff51dd67173bf747ef489f0876256f5e1686f835eb75f7f45cd700f44498",
+      "bytes": 14229
     },
     {
       "path": "docs/ZIWEI-ADVANCED.md",
@@ -769,8 +779,8 @@
     },
     {
       "path": "scripts/benchmark/collect.js",
-      "sha256": "1e1b32a96c3e9209ed3e4c3d0b1317d7532bdd0df093ff821849c999ea72c0c7",
-      "bytes": 7434
+      "sha256": "1b3ab8e78a543cb50246927257a63c77a1375a47f619453898d20e7c89f47adf",
+      "bytes": 7573
     },
     {
       "path": "scripts/benchmark/evidence.js",
@@ -818,9 +828,14 @@
       "bytes": 5323
     },
     {
+      "path": "scripts/benchmark/reading-contrast.js",
+      "sha256": "e97d86a17faf733b19cc7af0db0c0808f28d44ea0b2f41b164d40d5f2cce7020",
+      "bytes": 3158
+    },
+    {
       "path": "scripts/benchmark/reading.js",
-      "sha256": "8de538b005d6897137cfca7f76ad6286c16e73054dfaa7f2492fae923e1d4ca9",
-      "bytes": 4638
+      "sha256": "63dcd313dd9f1e44f0869d8a90cffc70c1cd083456ee2e3dfefa0ecd67172c9e",
+      "bytes": 4971
     },
     {
       "path": "scripts/benchmark/score.js",
@@ -1344,8 +1359,8 @@
     },
     {
       "path": "skills/ziwei/SKILL.md",
-      "sha256": "b7df791de06a744b77ad6c6ab99c80cf372c7a7d803034cbda57ce09f11b05fe",
-      "bytes": 7375
+      "sha256": "cd5e80a1f9244c092011f8943e62aa9633cc67b4049dfed47d7cdc3062421e77",
+      "bytes": 7613
     },
     {
       "path": "skills/ziwei/__tests__/analyze.test.js",
@@ -1356,6 +1371,11 @@
       "path": "skills/ziwei/__tests__/input-cli.test.js",
       "sha256": "b3f54cb773e11a873a0456d04bcd7d6f6c610f9530f3f1e6bb0349ccbf45ac51",
       "bytes": 3279
+    },
+    {
+      "path": "skills/ziwei/__tests__/lunar-risk.test.js",
+      "sha256": "01f63ab20cdbe3c9bba280cd7cf5a6802038b38142b7ba4ba2375b77fae25857",
+      "bytes": 3394
     },
     {
       "path": "skills/ziwei/__tests__/reading.test.js",
@@ -1369,8 +1389,8 @@
     },
     {
       "path": "skills/ziwei/lib/analyze.js",
-      "sha256": "52b9565c090f514b559c06bc803b6713d7cdd83336778d29e4703fd5d67322bb",
-      "bytes": 6982
+      "sha256": "50ba384d4fd86bbb52dfa260f40679a7d9eb6c4c1e1e31809b67e8ff92d18b63",
+      "bytes": 7838
     },
     {
       "path": "skills/ziwei/lib/annual.js",
@@ -1384,8 +1404,8 @@
     },
     {
       "path": "skills/ziwei/lib/reading.js",
-      "sha256": "4d55303184bc42d173669c76bbbdb6d79e6af968abd0ea92cab15d1efe5a36a1",
-      "bytes": 8231
+      "sha256": "1772bebfaac57c4b271c3b76e8f9c13af415dbf738e14649a66f61f1eb7f4646",
+      "bytes": 8450
     },
     {
       "path": "skills/ziwei/lib/visuals/index.js",
@@ -1394,8 +1414,8 @@
     },
     {
       "path": "skills/ziwei/lib/visuals/model.js",
-      "sha256": "4a46c90b93a4dab05b8855b513d3a2fe3fdeefaffb6392f18abdde641a59a8b7",
-      "bytes": 1785
+      "sha256": "265c9d1576b26a2c3e77528e4a80de129fb6c2bb4bfb7536103cc0e5e1573d54",
+      "bytes": 1984
     },
     {
       "path": "skills/ziwei/lib/visuals/page.js",
@@ -1441,6 +1461,11 @@
       "path": "tests/benchmark-collect.test.js",
       "sha256": "9645a4a95b23fb740ffcccf75af4c764f0df2a0a4e9c205d6eaea4ab78f8b397",
       "bytes": 3392
+    },
+    {
+      "path": "tests/benchmark-contrast.test.js",
+      "sha256": "5a713ecbbcd4d75b14356058d330222d795c8f40edc3df5ed0dbe365519fcc57",
+      "bytes": 2314
     },
     {
       "path": "tests/benchmark-paired.test.js",
