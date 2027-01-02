@@ -78,6 +78,11 @@ test('explicit chart output: standalone offline page + vector image, no raw birt
   expect(html).toContain(`'sha256-${require('crypto').createHash('sha256').update(script).digest('base64')}'`);
   expect(html).toContain('保存图片');
   expect(html).toContain('image/png');
+  expect(html).toContain('id="save"');
+  expect(html).toContain('id="share"');
+  expect(html).toContain('不含个人命盘，不上传');
+  expect(html).toContain('顺时而行');
+  expect(html).toContain('积微成著');
   expect(svg).toMatch(/^<svg/);
   expect(svg).not.toContain('<script');
   for (const text of [html, svg]) {

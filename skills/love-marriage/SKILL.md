@@ -13,6 +13,8 @@ description: Use when the user supplies 出生资料 and an explicit 婚恋问�
 
 奇门只接受 `qimen` 提供的外部 APP 或手工转录局盘，并调用 `../qimen/lib/chart.js` 校验。它是可选增强，不是出生资料报告的前置条件，也不自行起局。
 
+交互页「脱敏分享图」只在本机生成固定插画和寄语，不含命盘。原图、长图、报告与对照图含个人信息，不能当作分享卡代发。
+
 ## 双人合盘与图页
 
 仅限双人模式。有私有附件能力且用户未要求纯文字时，默认一次计算同时交付图文报告 `visuals.report`、交互盘 `visuals.page`、结果图 `visuals.image` 和文字版 `visuals.text`，核验后优先展示报告链接和图片。不要把完整 JSON 当作用户报告。若只需交付附件，不需要模型再判读，可用本技能绝对路径 `scripts/calculate.js --deliver "<新目录>"` 从 stdin 读取同一 JSON；成功只返回状态与路径。需要核对结构化证据时用 `--chart`，不重复排盘。静态报告以原始请求为准，避免把切换后的视图当作报告原始口径。

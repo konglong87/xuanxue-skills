@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.10.0" src="https://img.shields.io/badge/version-v0.10.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.11.0" src="https://img.shields.io/badge/version-v0.11.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -108,12 +108,28 @@
 
 以下是用虚构资料生成的结果，点击图片可放大。
 
+### 只记得大概几点出生？
+
+可以问：「我只知道晚上 22:40 到次日 00:30 之间出生，帮我比较可能的盘，不要取中点。」补齐日期、性别、经度和当时的时区偏移后，打开[出生时段对照页](docs/BIRTH-WINDOW.md)。示例分成三段，后两段主盘相同，但只有中间一段会因换日规则不同而改变。**时段长短不是概率。**
+
+<p align="center">
+  <a href="docs/images/birth-window.jpg"><img src="docs/images/birth-window.jpg" alt="跨午夜的三段候选与零点换日差异" width="100%"></a>
+</p>
+
 ### 第一次看盘？先读这三句话
 
 打开 `report.html`，先读「白话摘要、怎么读、下一步核对」。八字、事业、紫微和双人合盘都从本次计算中选出一个具体问题，方便你对照实际经历。再点右上角「打开交互盘」查看细节。
 
 <p align="center">
   <a href="docs/images/summary.jpg"><img src="docs/images/summary.jpg" alt="八字报告首屏：白话摘要、阅读方法和核对问题，右侧是四柱详盘" width="100%"></a>
+</p>
+
+### 这条结论依据什么？
+
+在八字 `report.html` 点「查看依据」，核对换日规则、日柱和十神。主盘和对照盘分开列出。开发者还可以用 [check-claims](docs/CHARTS.md) 重算并校验结构化引用，不能据此证明整段解读或现实预测。
+
+<p align="center">
+  <a href="docs/images/evidence.jpg"><img src="docs/images/evidence.jpg" alt="八字主盘结论展开后逐项核对日柱、时柱与十神" width="100%"></a>
 </p>
 
 ### 选一个年份，看看和上一年有什么不同
@@ -169,6 +185,14 @@
 </p>
 
 </details>
+
+### 想分享图片，但不想公开命盘？
+
+在交互页点「脱敏分享图」，本地保存 1080 × 1440 的 PNG。下图是四种实际导出效果：只保留固定插画、寄语和提问。**普通保存和长图仍含个人命盘。**
+
+<p align="center">
+  <a href="docs/images/share.jpg"><img src="docs/images/share.jpg" alt="八字、事业、紫微、合盘四种固定寄语卡，不含个人命盘" width="100%"></a>
+</p>
 
 ### 本地出图
 
@@ -264,13 +288,13 @@ claude --plugin-dir /absolute/path/to/xuanxue-skills
 
 | Agent | 状态 | 当前证据 |
 |---|---|---|
-| `claude-code` | `experimental` | 已列出六个技能；受限环境下，模型选中八字和紫微并调用出图，未覆盖全部技能 |
+| `claude-code` | `experimental` | 已列出六个技能；本版受限实测八字时段出图，上版实测八字与紫微出图，未覆盖全部技能 |
 | `codex` | `experimental` | 本机 CLI 发现六个已启用的项目技能；本版未验证模型自主调用 |
 | `cursor` | `experimental` | 安装生命周期和运行探针通过；真实发现受测试机登录状态阻塞 |
 | `trae` | `experimental` | 路径映射和安装生命周期通过；当前没有可用的 Trae 真机 |
 | `workbuddy` | `experimental` | 已确认技能目录和导入逻辑；宿主内真实发现与调用仍待完成 |
 
-在源码根目录运行 `node scripts/verify-hosts.js`，依次验证五种宿主的用户级和项目级安装、八字与紫微出图、卸载。加 `--discover claude-code codex` 可调用已安装的本机 CLI 检查项目技能列表。两项均使用临时目录，不发起模型对话。
+在源码根目录运行 `node scripts/verify-hosts.js`，依次验证五种宿主的用户级和项目级安装、八字与紫微出图、时段对照、八字引用正反例、卸载。加 `--discover claude-code codex` 可调用已安装的本机 CLI 检查项目技能列表。两项均使用临时目录，不发起模型对话。
 
 ### 架构与验证
 

@@ -10,6 +10,14 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '
 const count = n => String(n + 1).padStart(2, '0');
 const disclaimer = [...DISCLAIMER_BASE, '图文仍包含推算信息，请妥善保管，分享前征得有关人员同意。'];
 
+function evidenceDetails({ scope, conclusion, rows }) {
+  const facts = rows.map(({ id, label, source, field, value }) => {
+    const display = typeof value === 'boolean' ? (value ? '是' : '否') : value;
+    return `<div data-evidence-id="${escape(id)}"><dt>${escape(label)}</dt><dd>${escape(display)}</dd><dd class="fact-path">${escape(source)}.${escape(field)}</dd></div>`;
+  }).join('');
+  return `<details class="reading-evidence"><summary>${escape(conclusion)} <span>查看依据</span></summary><small>${escape(scope)}</small><dl>${facts}</dl></details>`;
+}
+
 // Data contract: only precomputed text and locally rendered posters, never the analysis request.
 function readingFiles({ skill, title, year, sections, figures, summary, policy }) {
   const outputSections = [...sections, ...plainLanguageSections(skill)];
@@ -17,7 +25,10 @@ function readingFiles({ skill, title, year, sections, figures, summary, policy }
     const data = Buffer.from(svg).toString('base64');
     return `<figure><figcaption>${escape(label)}</figcaption><img src="data:image/svg+xml;base64,${data}" alt="${escape(label)}"></figure>`;
   }).join('');
-  const text = outputSections.map(({ title, paragraphs }, i) => `<section id="s${i}"><h2><span>${count(i)}</span>${escape(title)}</h2>${paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}</section>`).join('');
+  const text = outputSections.map(({ title, paragraphs, evidence }, i) => {
+    const details = skill === 'bazi' && evidence ? evidenceDetails(evidence) : '';
+    return `<section id="s${i}"><h2><span>${count(i)}</span>${escape(title)}</h2>${details}${paragraphs.map(p => `<p>${escape(p)}</p>`).join('')}</section>`;
+  }).join('');
   const edition = [`岁序 v${version}`, policy].filter(Boolean).join(' · ');
   const guide = summary ? `<section class="guide"><h2>这一年怎么看</h2><p>${escape(summary)}</p><small>${escape(edition)}</small></section>` : '';
   const html = `${reportHeader(css)}

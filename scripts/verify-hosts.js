@@ -16,6 +16,27 @@ const CLI = require.resolve('./agent-install/cli');
 const SAMPLE = { ...ZIWEI_PROBE_INPUT, targetYear: 2045 };
 const CHARTS = ['bazi', 'ziwei'];
 
+function checkWindow(run, entry, out) {
+  const { birthTime, ...birth } = ZIWEI_PROBE_INPUT;
+  const input = { ...birth, birthTimeRange: { start: birthTime, end: '01:30' } };
+  const receipt = run([entry, '--birth-window', '--out', out], JSON.stringify(input));
+  assert.equal(receipt.status, 'ready');
+  assert.equal(receipt.count, 2);
+  for (const file of [receipt.visuals.page, receipt.visuals.image]) {
+    assert.equal(path.dirname(file), out);
+    const content = fs.readFileSync(file, 'utf8');
+    assert.match(content, /01:00:00/);
+    assert.doesNotMatch(content, /<script|utcOffsetMinutes|undefined/);
+  }
+}
+
+function checkEvidence(run, entry) {
+  const claim = { id: 'main:23:00:calculation.四柱结果.年', source: 'calculation.四柱结果', field: '年', value: '甲辰' };
+  const verify = value => run([entry], JSON.stringify({ birth: SAMPLE, claims: [{ ...claim, value }] }));
+  assert.equal(verify(claim.value).status, 'verified');
+  assert.throws(() => verify('癸卯'), error => error.status === 1 && JSON.parse(error.stderr).status === 'error');
+}
+
 function checkChart(run, skills, skill, out) {
   const entry = path.join(skills, skill, 'scripts', 'calculate.js');
   const { status, visuals } = run([entry, OUTPUT.deliver, out], JSON.stringify(SAMPLE));
@@ -32,7 +53,11 @@ function checkChart(run, skills, skill, out) {
   }
   const html = fs.readFileSync(visuals.page, 'utf8');
   assert.match(html, /id="historyEditor"/);
+  assert.match(html, /id="share"/);
+  checkWindow(run, entry, `${out}-window`);
   if (skill === 'bazi') {
+    assert.match(fs.readFileSync(visuals.report, 'utf8'), /查看依据/);
+    checkEvidence(run, path.join(skills, skill, 'scripts', 'check-claims.js'));
     assert.match(html, /id="lifeTrend"/);
     assert.match(fs.readFileSync(visuals.life, 'utf8'), /十年趋势/);
   }
@@ -43,7 +68,7 @@ async function checkInstallation(target, scope, withDiscovery) {
   const homeDir = path.join(root, 'home'), projectDir = path.join(root, 'project');
   const env = { HOME: homeDir, USERPROFILE: homeDir, PATH: process.env.PATH, UV_THREADPOOL_SIZE: '1' };
   const run = (args, input = '') => JSON.parse(execFileSync(process.execPath, args,
-    { cwd: projectDir, env, input, encoding: 'utf8', timeout: 30000 }));
+    { cwd: projectDir, env, input, stdio: 'pipe', encoding: 'utf8', timeout: 30000 }));
   const cli = command => run([CLI, command, '--agent', target, '--scope', scope]);
   const links = resolveSkillsRoot({ target, scope, homeDir, projectDir });
   const result = { target, scope, version, discovery: 'not-run', modelInvocation: 'not-run' };
@@ -59,6 +84,8 @@ async function checkInstallation(target, scope, withDiscovery) {
     result.links = verified.linkCount;
     for (const skill of CHARTS) checkChart(run, links, skill, path.join(root, skill));
     result.directCharts = CHARTS;
+    result.birthWindow = CHARTS;
+    result.baziClaims = 'valid-and-invalid-passed';
     if (withDiscovery && scope === 'project' && HOSTS.includes(target)) {
       result.discovery = await discover(target, env, projectDir);
     }
@@ -75,7 +102,7 @@ async function main(args) {
   const results = [];
   for (const target of targets.length ? new Set(targets) : TARGETS) {
     for (const scope of SCOPES) {
-      console.error(`[${target}/${scope}] install → verify → charts → uninstall`);
+      console.error(`[${target}/${scope}] install → verify → charts + windows + claims → uninstall`);
       const result = await checkInstallation(target, scope, withDiscovery);
       if (result.discovery === 'blocked') process.exitCode = 1;
       results.push(result);

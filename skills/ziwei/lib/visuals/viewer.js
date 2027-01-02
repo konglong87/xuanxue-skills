@@ -1,7 +1,7 @@
 'use strict';
 
 // This function is embedded in the CSP-hashed script. Keep browser code independent of Node APIs.
-function mount(bindChartExport, model, selectView, poster, explain, bindHistory, historyFor) {
+function mount(bindChartExport, shareCard, model, selectView, poster, explain, bindHistory, historyFor) {
   const el = id => document.getElementById(id);
   const board = el('board');
   const picker = el('period');
@@ -138,6 +138,7 @@ function mount(bindChartExport, model, selectView, poster, explain, bindHistory,
       model.target,
     );
 
+  bindChartExport(el('share'), el('notice'), shareCard, { share: true });
   bindChartExport(el('save'), el('notice'), () => ({
     name: `紫微斗数-${view.focus.name}-${view.flow.year}`,
     svg: poster(view),

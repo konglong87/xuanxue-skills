@@ -19,6 +19,8 @@ Commands:
   verify     Verify an existing installation
   uninstall  Remove links owned by this installer
   pdf       Export an existing report.html to PDF with local Chrome
+  birth-window [--out <new-directory>] Compare possible birth times (Bazi + Ziwei)
+  check-claims Recompute and verify structured facts for one Bazi chart
   cross-check Compare independent Bazi and Ziwei policies and evidence
 
 Run with Node.js 18 or newer.
@@ -58,6 +60,10 @@ if (require.main === module && Object.hasOwn(OUTPUT, process.argv[2])) {
   } else {
     CHART_RUNNERS[skill]([OUTPUT[process.argv[2]], args[1], ...pdf]);
   }
+} else if (require.main === module && process.argv[2] === 'birth-window') {
+  require('../../skills/_shared/window-cli').runWindow(process.argv.slice(3));
+} else if (require.main === module && process.argv[2] === 'check-claims') {
+  require('../../skills/bazi/scripts/check-claims').run(process.argv.slice(3));
 } else if (require.main === module && process.argv[2] === 'cross-check') {
   require('./cross-check').run();
 } else if (require.main === module && process.argv[2] === 'pdf') {

@@ -1,11 +1,12 @@
 'use strict';
 
-const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
+const { viewerStyles, chartActions } = require('../../../_shared/chart-page');
 const { createHash } = require('node:crypto');
 const { PILLARS } = require('../../../../core/ganzhi/compatibility');
 const { escape: e, COLORS } = require('./model');
 const { landscape } = require('./art');
 const { bindChartExport } = require('../../../_shared/chart-export');
+const { shareSource } = require('../../../_shared/chart-share');
 const { mount } = require('./viewer');
 
 const TABS = ['互动判读', '四柱交互', '十神互看', '五行对照', '婚恋信号'];
@@ -95,14 +96,14 @@ function sheet(model, view, index, svg) {
 }
 
 function page(model, posters) {
-  const js = `(${mount.toString()})(${bindChartExport.toString()});`.replace(/\r\n?/g, '\n');
+  const js = `(${mount.toString()})(${bindChartExport.toString()}, ${shareSource('love-marriage')});`.replace(/\r\n?/g, '\n');
   const colors = Object.values(COLORS).map(color => `.${colorClass(color)}{color:${color}}`).join('');
   const css = viewerStyles(__dirname) + colors;
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'sha256-${sha(css)}'; script-src 'sha256-${sha(js)}'; base-uri 'none'; form-action 'none'">
   <title>婚恋合盘 · 岁序</title><style>${css}</style></head><body><main>
-  <header><div class="brand">岁序 <span>双人命盘</span></div><button id="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存 PNG</button></header>
-${readingLink(model.year)}
+  <header><div class="brand">岁序 <span>双人命盘</span></div><button id="save" title="保存原图，含个人命盘信息"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存 PNG</button></header>
+${chartActions(model.year)}
   <div class="hero"><svg aria-hidden="true" viewBox="0 0 1024 256">${landscape()}</svg><h1>婚恋合盘<span>四柱</span></h1><p>甲乙对照　·　${e(model.year)} ${e(model.views[0].annual)}年</p></div>
   <noscript>请启用 JavaScript 切换视图和保存图片。</noscript>
   <div class="paper">${switches(model)}${model.views.map((v, i) => sheet(model, v, i, posters[i])).join('')}

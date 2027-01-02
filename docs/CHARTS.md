@@ -1,5 +1,24 @@
 # 八字、紫微与双人合盘 · 离线图表
 
+## 先核对，再分享
+
+- 只知道一个时间范围：[出生时段对照](BIRTH-WINDOW.md)会逐段标明不同字段，不擅自选取一个时刻。
+- 打开八字 `report.html`，点结论旁的「查看依据」。主盘和对照盘分别列出换日点、字段值及来源。交互页切换不会改写报告。展开内容仅覆盖列出的计算事实，不代表整段文字已获得证明。
+- 八字、事业、紫微和双人合盘的交互页可点「脱敏分享图」。浏览器在本地另绘 **1080 × 1440 PNG**，只包含主题插画、固定寄语和问题；同主题不随用户资料、选中年份或历史变化。不上传，失败不回退到个人原图。普通保存、长图、对照图、PDF 与报告仍需私密保管。
+
+## 八字结构化引用复核
+
+从 `node skills/bazi/scripts/calculate.js < birth.json` 的完整输出 `evidenceIndex` 选择引用。每批只选同一盘，不改写字段或类型；`--deliver` 的简短回执不含索引。将原计算请求（补齐本次实际的整数 `targetYear`）与选中引用组成如下对象：
+
+```json
+{
+  "birth":{"birthDate":"1997-09-13","birthTime":"23:26","longitude":120,"utcOffsetMinutes":480,"gender":"male","targetYear":2027,"options":{"useTrueSolar":false,"dayBoundary":"00:00"}},
+  "claims":[{"id":"main:00:00:calculation.四柱结果.日","source":"calculation.四柱结果","field":"日","value":"戊午"}]
+}
+```
+
+运行 `node scripts/agent-install/cli.js check-claims < claims.json`，或从已安装的八字目录执行 `node scripts/check-claims.js < claims.json`。脚本本地重算、重建白名单，再检查每条的 `id/source/field/value`。空批次、重复、额外字段、混盘或值不一致均失败（退出码 1）。只有 `verified` 才表示这些字段与所给输入计算一致；不接受模型提供的索引作凭据，不验证输入真实性、任意自然语言或现实因果，也不自动拦截宿主的其他输出。
+
 ## 给使用者
 
 直接对宿主说「算完八字，给我大运流年图片和交互页面」。有文件交付能力的 Agent 可在排盘时一并生成。要只读文本时说「不要保存文件」。可以在页面编辑[个人回溯标记](CROSS-SYSTEM.md)，更换出生资料仍需重新排盘。

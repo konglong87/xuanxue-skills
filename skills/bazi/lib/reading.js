@@ -3,8 +3,7 @@ const { PILLARS } = require('../../../core/ganzhi');
 const { TREND } = require('../../../core/ganzhi/structure-usage');
 const { historySection } = require('../../_shared/history-check');
 const { readingSummary, beforeBirthSummary } = require('../../_shared/reading-summary');
-const { targetLayers } = require('./layers');
-const { structureFor } = require('./structure');
+const { evidenceCharts } = require('./evidence');
 
 const { GUIDE, QUESTIONS } = require('./layer-guide');
 const list = items => items.join('、') || '未见';
@@ -51,7 +50,7 @@ function yearSection(chart, layers) {
   return { title: `${f.年份} ${f.干支}年 · 原局与岁运`, paragraphs };
 }
 
-function sectionsFor(chart, structure = structureFor(chart), layers = targetLayers(chart), label, includeSummary = false) {
+function sectionsFor({ chart, structure, layers, label, facts }, includeSummary = false) {
   const { 四柱结果: raw, 命盘详情: detail } = chart;
   const { 日主, 月令, 通根, 透干, 旺衰, 格局, 取用 } = structure;
   const roots = 通根.map(r => `${r.柱}支${r.地支}藏${r.干}（${r.类型}）`);
@@ -62,39 +61,50 @@ function sectionsFor(chart, structure = structureFor(chart), layers = targetLaye
   const intro = includeSummary ? summaryFor(chart, structure, layers, nearBoundary) : [];
   if (raw.termRisk && includeSummary) intro.unshift(raw.termRisk.message);
   if (!includeSummary && nearBoundary) intro.push('时间校正接近边界，先核实出生记录精度。');
+  const basis = (conclusion, ...groups) => ({
+    scope: `${label} · ${structure.换日} 换日`, conclusion,
+    rows: groups.flat().map(({ label, claim }) => ({ label, ...claim })),
+  });
+  const year = layers[0].facts ? `岁干${chart.目标流年.天干}为${chart.目标流年.天干十神}` : '仅核对历年干支';
   return [
-    { title: `${label} · ${structure.换日} 换日`, paragraphs: [
-      ...intro,
-      `按${raw.采用规则.useTrueSolar ? '真太阳时' : '民用时间'}排日时。年、月、日、时依次是${PILLARS.map(k => raw[k]).join('、')}。以日干${日主.天干}为观察点，日主属${日主.五行}，时干${raw.时[0]}对应${detail.四柱.时.天干十神}。`,
-      `明八字中${日主.五行}出现${count}次。这个数只描述组成；判断强弱还要看季节和根气。${月令.月支}月本气${月令.本气}${月令.五行}，对日主为${月令.十神}。`,
-      `通根看地支所藏是否和日主同五行：${list(roots)}。透干看藏干是否也出现在年、月、时干：${list(shown)}。`,
-    ] },
-    { title: `旺衰为什么${旺衰.倾向 === TREND.OPEN ? '保留判断' : '倾向' + 旺衰.倾向}`, paragraphs: [
-      `${evidence[0]}一侧的依据：${list(旺衰.证据)}。`,
-      `另一侧的反证（${evidence[1]}）：${list(旺衰.反证)}。${月令.日主时令 === '死' ? '“死”在这里仅指五行时令，不指生命或健康。' : ''}`,
-      `${旺衰.限制.join('；')}。`,
-    ] },
-    yearSection(chart, layers),
-    { title: '格局候选与三种取用', paragraphs: [
-      ...格局.候选.map(p => `${p.名称}列为候选，是因为${p.依据}。还要${p.复核}。`),
-      `${[...格局.制化线索, ...格局.限制].join('；')}。`,
-      ...['扶抑', '调候', '通关'].map(key => `${key}：${[...取用[key].依据, 取用[key].限制].join('；')}。`),
-      `${取用.分歧.join('；')}。`,
-    ] },
+    { title: `${label} · ${structure.换日} 换日`,
+      evidence: basis(`日主${日主.天干}${日主.五行}，时干为${detail.四柱.时.天干十神}`, facts.policy, facts.pillars, facts.day, facts.gods),
+      paragraphs: [
+        ...intro,
+        `按${raw.采用规则.useTrueSolar ? '真太阳时' : '民用时间'}排日时。年、月、日、时依次是${PILLARS.map(k => raw[k]).join('、')}。以日干${日主.天干}为观察点，日主属${日主.五行}，时干${raw.时[0]}对应${detail.四柱.时.天干十神}。`,
+        `明八字中${日主.五行}出现${count}次。这个数只描述组成；判断强弱还要看季节和根气。${月令.月支}月本气${月令.本气}${月令.五行}，对日主为${月令.十神}。`,
+        `通根看地支所藏是否和日主同五行：${list(roots)}。透干看藏干是否也出现在年、月、时干：${list(shown)}。`,
+      ],
+    },
+    { title: `旺衰为什么${旺衰.倾向 === TREND.OPEN ? '保留判断' : '倾向' + 旺衰.倾向}`,
+      evidence: basis(`旺衰${旺衰.倾向}，核对月令与干支`, facts.strength, facts.month, facts.pillars, facts.gods, facts.counts),
+      paragraphs: [
+        `${evidence[0]}一侧的依据：${list(旺衰.证据)}。`,
+        `另一侧的反证（${evidence[1]}）：${list(旺衰.反证)}。${月令.日主时令 === '死' ? '“死”在这里仅指五行时令，不指生命或健康。' : ''}`,
+        `${旺衰.限制.join('；')}。`,
+      ],
+    },
+    { ...yearSection(chart, layers), evidence: basis(year, facts.annual, layers[0].facts ? facts.day : [], facts.cycles) },
+    { title: '格局候选与三种取用',
+      evidence: basis(`${月令.月支}月本气${月令.本气}为${月令.十神}`, facts.month, facts.pillars, facts.gods),
+      paragraphs: [
+        ...格局.候选.map(p => `${p.名称}列为候选，是因为${p.依据}。还要${p.复核}。`),
+        `${[...格局.制化线索, ...格局.限制].join('；')}。`,
+        ...['扶抑', '调候', '通关'].map(key => `${key}：${[...取用[key].依据, 取用[key].限制].join('；')}。`),
+        `${取用.分歧.join('；')}。`,
+      ],
+    },
   ];
 }
 
 function reading(result, { includeSummary = true } = {}) {
-  if (result?.status !== 'ready' || result.research?.一致性校验?.status !== 'passed' ||
-      !result.calculation || (result.calculation.四柱结果.另一派.是否不同 && !result.alternateCalculation)) {
-    throw new Error('缺少通过校验的完整八字命盘');
-  }
-  const sections = sectionsFor(result.calculation, result.structure, result.layers, '主盘', includeSummary);
-  if (result.alternateCalculation) {
+  const [main, alternate] = evidenceCharts(result);
+  const sections = sectionsFor(main, includeSummary);
+  if (alternate) {
     sections[0].paragraphs.unshift('两种换日口径得出不同日柱。静态图使用主盘，后文另列对照盘，不跨盘合并证据。');
-    sections.push(...sectionsFor(result.alternateCalculation, result.alternateStructure, result.alternateLayers, '对照盘'));
+    sections.push(...sectionsFor(alternate));
   }
-  if (result.flowCalendar && result.layers[0].facts) {
+  if (result.flowCalendar && main.layers[0].facts) {
     const { year, months } = result.flowCalendar;
     sections.push({ title: `${year} 年 · 十二节月`, paragraphs: [
       '固定 UTC+8，以交节时刻为起点，不按农历初一换月。流日按所选换日点切分，交节当天可能跨两个节月。',

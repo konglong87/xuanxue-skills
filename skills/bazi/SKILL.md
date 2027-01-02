@@ -11,6 +11,16 @@ description: Use when the user supplies or wants to supply a 出生日期 and �
 
 若四柱或流月含 `termRisk`，先列明交节日期分歧，沿用内联结果，提醒复核月柱和起运。判读前逐条核对人物、领域、年份、日界；同口径证据冲突须并列。节月结束时刻不属于本段，缺少下一段时不能仅凭上段结束推断下月干支。
 
+## 只知道出生时段时
+
+不要擅选中点。确认起止时间、是否跨日及当时偏移。用 `birthTimeRange`（例如 `{"start":"22:40","end":"00:30","nextDay":true}`）替代 `birthTime`，只配合 `birthDate`、`longitude`、`gender`、偏移或标准经线、可选 `timeZone` 和 `options`（如 `useTrueSolar`、`dayBoundary`）。不传目标年、历史或研究计划。用本技能绝对路径调用 `scripts/calculate.js --birth-window`，从标准输入传 JSON；要图页再加 `--out 新目录`，返回的是文件回执。区间含起点、不含终点，最多 24 小时。分别说明八字与紫微稳定项、变化项及换日分歧；时段长度不是概率。未核实时不要合盘、断定唯一出生时间或推断精确起运。
+
+## 结构化引用复核
+
+生成八字结构化引用时，必须从完整计算结果 `evidenceIndex` 逐条选取 `{id,source,field,value}`，主盘与对照盘分批。向同目录 `scripts/check-claims.js` 的标准输入传 `{"birth":原始计算请求,"claims":[所选引用]}`；`birth` 要显式补齐本次计算的整数 `targetYear`，保留原口径。只收到 `--deliver` 回执时需先按原输入取完整计算，不能猜字段。若未返回 `verified`，停止使用该批引用并复核。这个步骤只校验所列字段，不证明自然语言结论、因果或现实预测。用户可在 `report.html` 展开「查看依据」。
+
+交互页「脱敏分享图」只在本机生成固定插画和寄语，不含命盘。原图、长图、报告与对照图含个人信息，不能当作分享卡代发。
+
 ## 执行流程
 
 1. 把用户资料整理为 JSON：`birthDate`、`birthTime`、`longitude`、`utcOffsetMinutes` 或 `standardMeridian`、`gender`。`targetYear`（目标年份）可选，未提供时脚本按调用时当前干支年（立春为界）注入并在结果中披露。出生时间必须保留出生地当时的民用墙钟语义。只传已声明字段；可选 `latitude`、`options`（只接受 `dayBoundary`、`useTrueSolar`）和 `timeZone`（IANA 名称，如 `Asia/Shanghai`）。时区名仅校验当日偏移或标准经线，不能替代它们；夏令时回拨时须明确实际偏移。交节与起运差统一按 UTC+8 比较，真太阳时只影响日、时。

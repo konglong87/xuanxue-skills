@@ -11,6 +11,8 @@ description: Use when the user supplies 出生日期 and 出生时间 and explic
 
 运行资源必须从已安装本技能 `SKILL.md` 的真实路径解析，再定位同一安装包内的 `../bazi/`、`../qimen/`、`../_shared/` 与仓库 `core/`；不得依赖当前工作目录或 shell 工作目录。任一共享资源不可达时停止判读，不退化为模型心算。
 
+交互页「脱敏分享图」只在本机生成固定插画和寄语，不含命盘。原图、长图、报告与对照图含个人信息，不能当作分享卡代发。
+
 ## 图文交付
 
 需要专题图片时，从本技能真实目录运行 `node scripts/calculate.js --deliver "<新目录>"`，通过 stdin 传同一份 JSON；要保留完整判读数据改用 `--chart`，无参数仅计算。`visuals.image` 是当前十年事业财运图，`visuals.life` 是八步大运关系分布，`visuals.page` 可切换年份、换日与折算，`visuals.report`、`visuals.text` 为固定口径的报告。专题图仅使用通过校验的八字，按岁干十神提供核验问题，不含外部奇门盘；用户要求奇门增强时仍须另按下述流程核对完整 JSON。不要把柱对数量或颜色解释成吉凶、收益率或职业等级。

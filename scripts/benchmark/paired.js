@@ -40,7 +40,9 @@ async function collectPair(packet, options, run = collect) {
         debug('%s %s attempt=%d %s ms=%d', q.id, arm, event.attempt, event.outcome, event.ms);
         options.onAttempt?.({ id: q.id, arm, ...event });
       };
-      const { answers } = await run({ ...packet, cases: [q] }, { ...options, context, onAttempt });
+      const instructions = arm === 'assisted' && options.assistedInstructions
+        ? options.assistedInstructions : packet.instructions;
+      const { answers } = await run({ ...packet, instructions, cases: [q] }, { ...options, context, onAttempt });
       submissions[arm].answers.push(...answers);
       debug('%s %s %s', q.id, arm, answers.length ? 'received' : 'missing');
       if (process.exitCode) return submissions;

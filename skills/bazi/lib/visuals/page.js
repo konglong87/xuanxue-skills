@@ -1,10 +1,11 @@
 'use strict';
-const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
+const { viewerStyles, chartActions } = require('../../../_shared/chart-page');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
 const { poster } = require('./poster');
 const { renderNatal } = require('./natal');
 const { bindChartExport } = require('../../../_shared/chart-export');
+const { shareSource } = require('../../../_shared/chart-share');
 const { renderTimeline } = require('./timeline');
 const { atlas } = require('./atlas');
 const { monthView, renderMonths } = require('./months');
@@ -29,7 +30,7 @@ function page(model, landscape, initial = 'cycles') {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
   const helpers = { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas, monthView, renderMonths, baziHistory, longPoster };
   const bundle = Object.entries(helpers).map(([name, fn]) => `${name}:${fn.toString()}`).join(',\n');
-  const code = `(${mount.toString()})({${bundle},bindHistory:${editorSource()}}, ${data}, ${JSON.stringify(initial)});`.replace(
+  const code = `(${mount.toString()})({${bundle},shareCard:${shareSource('bazi')},bindHistory:${editorSource()}}, ${data}, ${JSON.stringify(initial)});`.replace(
     /\r\n?/g,
     '\n',
   );
@@ -41,8 +42,8 @@ function page(model, landscape, initial = 'cycles') {
 <title>${initial === 'career' ? '事业财运' : '大运流年'} · 岁序</title><style>${css}</style></head>
 <body><main>
 <header><div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#174d43"/><circle cx="25" cy="12" r="3.4" fill="#efc586"/><path d="M4 25 15 12l10 14M16 26l10-8 10 9M10 29h20" stroke="#faf5dc" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/></svg>岁序<span>八字命盘</span></div>
-<div class="tools"><button id="settings">${icon('settings')}排盘口径</button><button id="save" class="primary">${icon('save')}保存图片</button></div></header>
-${readingLink(model.target)}
+<div class="tools"><button id="settings">${icon('settings')}排盘口径</button><button id="save" title="保存原图，含个人命盘信息" class="primary">${icon('save')}保存图片</button></div></header>
+${chartActions(model.target)}
 <section class="landscape"><img id="art" alt="" src="${landscape}"><div class="mast"><h1><span id="title">大运流年</span><span class="seal">四柱</span></h1><div id="pillars"></div><div id="profile"></div></div></section>
 <noscript>请启用 JavaScript 查看交互命盘，或直接打开同目录的 SVG 图片。</noscript>
 <p id="alert" hidden></p>

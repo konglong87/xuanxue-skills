@@ -11,6 +11,12 @@ description: Use when the user explicitly asks for 紫微斗数、紫微命盘�
 
 必须调用 `scripts/calculate.js`。历法转换和安星由 `core/ziwei` 执行；模型不得心算、修改星曜或把符号当作现实事实。结构校验通过不代表术数具有科学预测能力。
 
+## 只知道出生时段时
+
+不要擅选中点。确认起止时间、是否跨日及当时偏移。用 `birthTimeRange`（例如 `{"start":"22:40","end":"00:30","nextDay":true}`）替代 `birthTime`，只配合 `birthDate`、`longitude`、`gender`、偏移或标准经线、可选 `timeZone` 和 `options`（如 `useTrueSolar`、`dayBoundary`）。不传目标年、历史或研究计划。用本技能绝对路径调用 `scripts/calculate.js --birth-window`，从标准输入传 JSON；要图页再加 `--out 新目录`，返回的是文件回执。区间含起点、不含终点，最多 24 小时。分别说明八字与紫微稳定项、变化项及换日分歧；时段长度不是概率。未核实时不要合盘、断定唯一出生时间或推断精确起运。
+
+交互页「脱敏分享图」只在本机生成固定插画和寄语，不含命盘。原图、长图、报告与对照图含个人信息，不能当作分享卡代发。
+
 ## 执行流程
 
 1. 一次性收集 `birthDate`（公历 YYYY-MM-DD，1900–2100）、`birthTime`（出生地民用 HH:mm[:ss]）、`longitude`、出生当日 `utcOffsetMinutes` 或 `standardMeridian`、`gender`（male/female）。不要猜历史时区、夏令时或缺失出生资料。

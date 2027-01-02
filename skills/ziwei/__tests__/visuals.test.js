@@ -167,6 +167,10 @@ test('offline output has hashed CSP, scriptless SVG, no raw birth inputs and no 
   }
   expect(html).toContain("default-src 'none'");
   expect(html).toContain('image/png');
+  expect(html).toContain('id="save"');
+  expect(html).toContain('id="share"');
+  expect(html).toContain('不含个人命盘，不上传');
+  expect(html).toContain('循光而望');
   expect(svg).toMatch(/^<svg/);
   expect(svg.match(/data-branch=/g)).toHaveLength(12);
   expect(svg).not.toMatch(/<script|foreignObject|\bon\w+=|href=|tabindex/iu);

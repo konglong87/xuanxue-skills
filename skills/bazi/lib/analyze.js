@@ -1,5 +1,7 @@
+const { EVIDENCE_GUIDE } = require('../../_shared/evidence-guide');
 const { targetLayers } = require('./layers');
 const { structureFor } = require('./structure');
+const { buildEvidenceIndex, validateClaims } = require('./evidence');
 const { validateBaziInput } = require('../../../core/calendar/bazi-input');
 const { baziChart, ganzhiYearOf, flowCalendar } = require('../../../core/calendar');
 const { DISCLAIMER_BASE, FORBIDDEN_CLAIMS } = require('../../_shared/safety');
@@ -168,6 +170,7 @@ function buildAnalysisContext(chart, alternateChart, targetYearInjected) {
     },
     流派方法: cloneSchoolMethods(),
     表达规则: [
+      EVIDENCE_GUIDE,
       '每项判断按“算出 -> 依据 -> 可供判读/结论”展开。',
       '把象征性倾向写成可由用户核验的假设，不把它写成已经发生的事实。',
       '每项优势同时说明资源成本，每项风险同时给出可执行的现实行动。',
@@ -219,7 +222,7 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
     targetYearInjected,
   );
   analysisContext.研究模式 = research;
-  return {
+  const result = {
     status: 'ready',
     input: {
       ...calculation.input,
@@ -236,6 +239,8 @@ function analyze(input, { now = new Date(), currentYear } = {}) {
     analysisContext,
     history,
   };
+  result.evidenceIndex = buildEvidenceIndex(result);
+  return result;
 }
 
 module.exports = {
@@ -244,6 +249,8 @@ module.exports = {
   REQUIRED_FIELDS,
   SCHOOL_METHODS,
   analyze,
+  buildEvidenceIndex,
+  validateClaims,
   buildReport,
   toStandardReport,
   missingFields,

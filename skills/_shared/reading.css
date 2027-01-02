@@ -43,6 +43,14 @@ footer { padding:20px 0 30px; color:var(--muted); font-size:13px; border-top:1px
 article,aside { min-width:0; overflow-wrap:anywhere; }
 details { padding:18px 0; color:var(--pine); }
 summary { cursor:pointer; font-weight:600; }
+.reading-evidence { background:#edf3ec; border-radius:9px; padding:0 14px; font-size:14px; }
+.reading-evidence summary { padding:10px 0; }
+.reading-evidence summary span { color:var(--red); margin-left:.5em; white-space:nowrap; text-decoration:underline; text-underline-offset:3px; }
+.reading-evidence small { color:var(--muted); }
+.reading-evidence dl { margin:5px 0 0; padding-bottom:10px; display:grid; gap:0 18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); }
+.reading-evidence dl div { border-top:1px solid #ccd9cf; padding:6px 0; display:grid; grid-template-columns:1fr auto; align-items:baseline; }
+.reading-evidence dd { margin:0; font-weight:600; }
+.reading-evidence .fact-path { grid-column:1/-1; font:12px/1.6 monospace; color:var(--muted); }
 pre { white-space:pre-wrap; font:inherit; background:white; padding:14px; }
 :focus-visible { outline:3px solid var(--red); outline-offset:4px; }
 @media screen and (max-width:420px) {

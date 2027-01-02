@@ -55,6 +55,10 @@ test('写入离线图页，脚本和样式哈希匹配，所有视图仅含展�
   }
   expect(html).not.toMatch(/甲方看甲方|乙方看乙方|[。？！；]{2}|\[object Object\]/);
   expect(html).toContain('image/png');
+  expect(html).toContain('id="save"');
+  expect(html).toContain('id="share"');
+  expect(html).toContain('不含个人命盘，不上传');
+  expect(html).toContain('相听相伴');
   expect(html).toContain('戊午');
   expect(svg).toContain('己土日主');
   expect(svg).toContain('甲木日主');

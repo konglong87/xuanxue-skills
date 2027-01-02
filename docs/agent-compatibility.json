@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectVersion": "0.10.0",
+  "projectVersion": "0.11.0",
   "currentSkills": [
     "bazi",
     "palm",
@@ -26,6 +26,24 @@
         "https://docs.anthropic.com/en/docs/claude-code/slash-commands"
       ],
       "evidence": [
+        {
+          "type": "runtime",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 本机路由、隔离目录。模型调用八字 Skill 和唯一获准的固定示例命令，已安装入口生成三段跨午夜结果；核对 index.html、window.svg 与成功回执。未验证自由命令选择或其他技能。"
+        },
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 本机 CLI 从隔离项目列出六个技能。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 隔离用户级和项目级均完成安装、六个入口、双探针、八字和紫微直接出图及出生时段对照、八字结构化引用正反例与卸载。"
+        },
         {
           "type": "runtime",
           "status": "passed",
@@ -112,6 +130,24 @@
       ],
       "evidence": [
         {
+          "type": "limitation",
+          "status": "blocked",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 CLI 未登录，未验证模型自主调用。"
+        },
+        {
+          "type": "discovery",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 本机 CLI 从隔离项目列出六个技能。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 隔离用户级和项目级均完成安装、六个入口、双探针、八字和紫微直接出图及出生时段对照、八字结构化引用正反例与卸载。"
+        },
+        {
           "type": "discovery",
           "status": "passed",
           "checkedAt": "2027-01-02",
@@ -185,6 +221,18 @@
       ],
       "evidence": [
         {
+          "type": "limitation",
+          "status": "blocked",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 CLI 未登录，未验证宿主发现与模型调用。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 隔离用户级和项目级均完成安装、六个入口、双探针、八字和紫微直接出图及出生时段对照、八字结构化引用正反例与卸载。"
+        },
+        {
           "type": "install",
           "status": "passed",
           "checkedAt": "2027-01-02",
@@ -227,6 +275,18 @@
         "https://docs.trae.ai/ide/skills"
       ],
       "evidence": [
+        {
+          "type": "limitation",
+          "status": "blocked",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 本机无可用宿主。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 隔离用户级和项目级均完成安装、六个入口、双探针、八字和紫微直接出图及出生时段对照、八字结构化引用正反例与卸载。"
+        },
         {
           "type": "install",
           "status": "passed",
@@ -271,6 +331,18 @@
         "WorkBuddy.app v5.3.8 应用包内置路径与本地技能导入逻辑"
       ],
       "evidence": [
+        {
+          "type": "limitation",
+          "status": "blocked",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 本机有应用，缺少可用 CLI，未验证自主调用。"
+        },
+        {
+          "type": "install",
+          "status": "passed",
+          "checkedAt": "2027-01-02",
+          "detail": "v0.11.0 隔离用户级和项目级均完成安装、六个入口、双探针、八字和紫微直接出图及出生时段对照、八字结构化引用正反例与卸载。"
+        },
         {
           "type": "install",
           "status": "passed",

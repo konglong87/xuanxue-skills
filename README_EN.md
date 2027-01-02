@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.10.0" src="https://img.shields.io/badge/version-v0.10.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/konglong87/xuanxue-skills/blob/main/VERSION"><img alt="Version v0.11.0" src="https://img.shields.io/badge/version-v0.11.0-2563eb?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-16a34a?style=flat-square"></a>
   <a href="package.json"><img alt="Node.js 18 or newer" src="https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
   <img alt="Zero runtime dependencies" src="https://img.shields.io/badge/runtime_dependencies-0-7c3aed?style=flat-square">
@@ -109,12 +109,28 @@ If required information is missing, the skill asks for it together instead of gu
 
 These are actual outputs for fictional profiles. Click any image for a larger view.
 
+### Only know an approximate birth time?
+
+Ask: “Compare 22:40 to 00:30 the next day without assuming the midpoint.” Provide the date, sex, longitude and historical UTC offset. The [time comparison](docs/BIRTH-WINDOW.md) shows three intervals here. The last two share a primary chart, but only the middle one differs under the alternative day boundary. **Duration is not probability.**
+
+<p align="center">
+  <a href="docs/images/birth-window.jpg"><img src="docs/images/birth-window.jpg" alt="Three possible time intervals across midnight and the alternative day boundary" width="100%"></a>
+</p>
+
 ### Read the summary first
 
 Open `report.html` for a plain-language summary, a guide to the chart and one question to check against your experience. All four report types include these prompts. Use the top-right link to explore the interactive chart.
 
 <p align="center">
   <a href="docs/images/summary.jpg"><img src="docs/images/summary.jpg" alt="Bazi report with a plain-language summary, reading guide and a question next to the chart" width="100%"></a>
+</p>
+
+### What supports this conclusion?
+
+Expand “查看依据” in the Bazi `report.html` to check the day boundary, day pillar and Ten Gods. Primary and alternate charts stay separate. [check-claims](docs/CHARTS.md) recomputes selected facts, not the meaning of prose or real-world predictions.
+
+<p align="center">
+  <a href="docs/images/evidence.jpg"><img src="docs/images/evidence.jpg" alt="Expanded Bazi evidence with the chart, field values and their sources" width="100%"></a>
 </p>
 
 ### What changed from one year to the next?
@@ -170,6 +186,14 @@ Save a tall PNG with the current view, all twelve solar months and the selected 
 </p>
 
 </details>
+
+### Share an illustration without your chart
+
+Choose “脱敏分享图” to save a 1080 × 1440 PNG locally. These four real exports contain only a fixed illustration, message and reflection question. **Regular images and long posters still contain personal chart data.**
+
+<p align="center">
+  <a href="docs/images/share.jpg"><img src="docs/images/share.jpg" alt="Four illustration-only cards exported without personal chart data" width="100%"></a>
+</p>
 
 ### Generate charts locally
 
@@ -265,13 +289,13 @@ claude --plugin-dir /absolute/path/to/xuanxue-skills
 
 | Agent | Status | Current evidence |
 |---|---|---|
-| `claude-code` | `experimental` | All six project skills listed. The model selected Bazi and Zi Wei and exported charts via a restricted command; other skills remain untested |
+| `claude-code` | `experimental` | All six project skills listed. Restricted model invocation: Bazi time comparison in this release, Bazi and Zi Wei charts in v0.10.0; other skills remain untested |
 | `codex` | `experimental` | The local CLI found all six project skills enabled. Autonomous invocation was not tested for this release |
 | `cursor` | `experimental` | Installer lifecycle and runtime probe pass; real discovery was blocked by the test machine's authentication state |
 | `trae` | `experimental` | Path mapping and installer lifecycle pass; no Trae host was available on the test machine |
 | `workbuddy` | `experimental` | Skill directory and import logic were confirmed; real host discovery and invocation remain pending |
 
-Run `node scripts/verify-hosts.js` from source to test both install scopes, direct Bazi and Zi Wei exports and cleanup for all five hosts. Append `--discover claude-code codex` to query the installed CLIs for project skills. Both checks use disposable directories and send no model prompts.
+Run `node scripts/verify-hosts.js` from source to test both install scopes, direct Bazi and Zi Wei exports, birth windows, valid and invalid Bazi citations, and cleanup for all five hosts. Append `--discover claude-code codex` to query the installed CLIs for project skills. Both checks use disposable directories and send no model prompts.
 
 ### Architecture and verification
 

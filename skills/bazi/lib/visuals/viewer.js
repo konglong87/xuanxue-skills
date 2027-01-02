@@ -1,7 +1,7 @@
 'use strict';
 // This function is bundled as plain JS into each offline document. No birth data or network calls.
 function mount(helpers, model, initial) {
-  const { bindChartExport, selectView, poster, renderNatal, renderTimeline, atlas,
+  const { bindChartExport, shareCard, selectView, poster, renderNatal, renderTimeline, atlas,
     monthView, renderMonths, bindHistory, baziHistory, longPoster } = helpers;
   const el = (id) => document.getElementById(id);
   const state = { plan: 0, method: 0, year: model.target, mode: initial };
@@ -199,6 +199,7 @@ function mount(helpers, model, initial) {
     svg: ['life', 'career'].includes(state.mode) ? atlas(view, el('art').src, state.mode)
       : poster(view, el('art').src, state.mode === 'natal'),
   });
+  bindChartExport(el('share'), el('feedback'), () => shareCard(state.mode), { share: true });
   bindChartExport(el('save'), el('feedback'), snapshot);
   bindChartExport(el('saveLong'), el('feedback'), () => {
     const { name, svg } = snapshot();

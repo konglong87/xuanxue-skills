@@ -106,3 +106,4 @@ output{font-size:14px;text-wrap:balance}.split{grid-template-columns:1fr;gap:16p
 @media(max-width:740px){
 .theme-columns{grid-template-columns:1fr}.theme-card{padding:14px}nav{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{font-size:12px}
 }
+@media(max-width:740px){main .reading-link{margin-inline:4%}}

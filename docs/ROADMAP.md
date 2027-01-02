@@ -3,7 +3,9 @@
 > 这份文档的目标：**换台电脑、换个人，读完这一篇就能接着做。**
 > 每完成一项就勾掉复选框并更新"当前状态"。
 
-**当前状态（v0.10.0）**：[200 年独立年表](CALENDAR-COMPARISON.md)、[两种第三方排盘对照](ORACLE-CHECKS.md)、[逐题双路由盲测](BENCH-COLLECT.md)已完成。四类图文报告新增白话摘要，个人标记支持只读版本比较。Claude Code 在受限出图环境实测八字、紫微；其余[宿主](agent-compatibility.json)自主调用待补。
+**当前状态（v0.11.0）**：[出生时段对照](BIRTH-WINDOW.md)、[八字引用复核、报告依据与四类寄语卡](CHARTS.md)、[双路由同题配对](BENCH-COLLECT.md)已完成。五种安装目标的两种范围均通过。Claude Code 在受限命令下完成时段出图；其余宿主仍缺真实模型调用证据。下一步优先补齐宿主实测和独立留出题，不以单次成绩推断预测能力。
+
+**历史状态（v0.10.0）**：[200 年独立年表](CALENDAR-COMPARISON.md)、[两种第三方排盘对照](ORACLE-CHECKS.md)、[逐题双路由盲测](BENCH-COLLECT.md)已完成。四类图文报告新增白话摘要，个人标记支持只读版本比较。Claude Code 在受限出图环境实测八字、紫微；其余[宿主](agent-compatibility.json)自主调用待补。
 
 **历史状态（v0.9.0）**：紫微标出[历法分歧](CALENDAR-COMPARISON.md)，[单证据评测](XUANXUE-BENCH.md)区分应变与应保持的判断。[人生阶段](CHARTS.md)新增十年趋势，八字、事业、紫微支持[离线回溯标记](CROSS-SYSTEM.md)导入导出。五种安装目标的两种范围已验证，Claude Code、Codex 完成项目技能发现；[宿主自主调用](agent-compatibility.json)仍待验收。
 

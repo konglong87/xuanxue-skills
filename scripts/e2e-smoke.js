@@ -69,16 +69,40 @@ function checkLichun(calculation) {
   ]);
 }
 
+function verifyChartEvidence(birth, chart) {
+  const claim = chart.evidenceIndex.find(c => c.source === 'calculation.四柱结果' && c.field === '日');
+  check('baziCli', () => assert.equal(claim.value, chart.calculation.四柱结果.日));
+  const html = fs.readFileSync(chart.visuals.report, 'utf8');
+  check('baziCli', () => assert.ok(html.includes(`data-evidence-id="${claim.id}"`) && html.includes('查看依据')));
+  const verify = value => spawnSync(process.execPath, [path.join(ROOT, 'scripts/agent-install/cli.js'), 'check-claims'], {
+    input: JSON.stringify({ birth, claims: [{ ...claim, value }] }), encoding: 'utf8', cwd: ROOT,
+  });
+  check('baziCli', () => assert.equal(JSON.parse(verify(claim.value).stdout).status, 'verified'));
+  check('safety', () => assert.equal(verify('错误值').status, 1));
+}
+
 function verifyChartExport() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bazi-visual-'));
   try {
     const dir = path.join(tmp, 'chart');
     const history = { checks: [{ year: 2020, domain: 'career', assessment: 'counter' }] };
-    const chart = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, birthDate: '1991-02-18', history }), ['--chart', dir]);
+    const birth = { ...LICHUN_SAMPLE, birthDate: '1991-02-18', history };
+    const chart = runBaziCli(JSON.stringify(birth), ['--chart', dir]);
     check('baziCli', () => assert.equal(chart.status, 0));
-    const { visuals, calculation, layers, flowCalendar } = JSON.parse(chart.stdout);
+    const result = JSON.parse(chart.stdout);
+    verifyChartEvidence(birth, result);
+    const { visuals, calculation, layers, flowCalendar } = result;
+    const window = runBaziCli(JSON.stringify({ ...LICHUN_SAMPLE, targetYear: undefined, birthTime: undefined,
+      birthTimeRange: { start: '08:27:06', end: '08:27:08' } }), ['--birth-window', '--out', path.join(tmp, 'window')]);
+    check('baziCli', () => assert.equal(window.status, 0));
+    const receipt = JSON.parse(window.stdout);
+    check('baziCli', () => assert.equal(receipt.count, 2));
+    for (const file of Object.values(receipt.visuals)) {
+      check('baziCli', () => assert.match(fs.readFileSync(file, 'utf8'), /癸卯[\s\S]*08:27:07[\s\S]*甲辰/));
+    }
     const long = fs.readFileSync(visuals.long, 'utf8');
     const page = fs.readFileSync(visuals.page, 'utf8');
+    check('baziCli', () => assert.match(page, /id="share"/));
     check('baziCli', () => assert.equal(flowCalendar.months.length, 12));
     check('baziCli', () => assert.ok(flowCalendar.months.every(m => long.includes(m.start))));
     check('baziCli', () => assert.ok(page.includes('保存长图') && page.includes('历史回溯') && page.includes('dayPick')));
@@ -139,6 +163,7 @@ function verifyPackageCharts() {
       check(category, () => assert.match(fs.readFileSync(reading, 'utf8'), /打开交互盘/));
       check(category, () => assert.doesNotMatch(fs.readFileSync(text, 'utf8'), /1991-02-18|1993-07-22|undefined/));
       const html = fs.readFileSync(page, 'utf8'), svg = fs.readFileSync(image, 'utf8');
+      check(category, () => assert.match(html, /id="share"/));
       check(category, () => assert.match(html, /Content-Security-Policy/));
       check(category, () => assert.equal(html.includes('id="historyCompare"'), skill !== 'love-marriage'));
       for (const file of [reading, text]) {

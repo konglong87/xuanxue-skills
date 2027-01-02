@@ -1,10 +1,11 @@
 'use strict';
-const { viewerStyles, readingLink } = require('../../../_shared/chart-page');
+const { viewerStyles, chartActions } = require('../../../_shared/chart-page');
 const { createHash } = require('crypto');
 const { selectView } = require('./model');
 const { createInterpreter } = require('../insight');
 const { poster } = require('./poster');
 const { bindChartExport } = require('../../../_shared/chart-export');
+const { shareSource } = require('../../../_shared/chart-share');
 const { mount, ziweiHistory } = require('./viewer');
 const { editorHTML, editorSource } = require('../../../_shared/history-editor');
 const { version } = require('../../../../package.json');
@@ -15,7 +16,7 @@ function digest(content) {
 
 function page(model) {
   const data = JSON.stringify(model).replaceAll('<', '\\u003c');
-  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${data}, ${selectView.toString()}, ${poster.toString()}, (${createInterpreter.toString()})().explain, ${editorSource()}, ${ziweiHistory.toString()});`.replace(
+  const code = `(${mount.toString()})(${bindChartExport.toString()}, ${shareSource('ziwei')}, ${data}, ${selectView.toString()}, ${poster.toString()}, (${createInterpreter.toString()})().explain, ${editorSource()}, ${ziweiHistory.toString()});`.replace(
     /\r\n?/g,
     '\n',
   );
@@ -26,8 +27,8 @@ function page(model) {
 <title>紫微斗数 · 十二宫星盘</title><style>${css}</style></head>
 <body><main>
 <header><h1><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#164940"/><g fill="#ffe6a7" stroke="#ffe6a7"><path d="m7 16 6-5 6 7 6-1 6 2-2 8-6-2 2-8" fill="none"/><circle cx="7" cy="16" r="1.5"/><circle cx="13" cy="11" r="1.4"/><circle cx="19" cy="18" r="1.5"/><circle cx="25" cy="17" r="1"/><circle cx="31" cy="19" r="1"/><circle cx="29" cy="27" r="1"/><circle cx="23" cy="25" r="1"/></g></svg>紫微斗数<span>十二宫星盘</span></h1>
-<button id="save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存高清 PNG</button></header>
-${readingLink(model.target)}
+<button id="save" title="保存原图，含个人命盘信息"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>保存高清 PNG</button></header>
+${chartActions(model.target)}
 ${model.lunarNotice ? `<p class="calendarAlert">${model.lunarNotice}</p>` : ''}
 <noscript>请开启 JavaScript，或直接打开同目录的 ziwei.svg 查看静态命盘。</noscript>
 <div class="layout">

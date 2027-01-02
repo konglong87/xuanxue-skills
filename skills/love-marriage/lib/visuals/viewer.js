@@ -1,7 +1,7 @@
 'use strict';
 
 // Serialized as a single CSP-hashed script. No request data or generated code.
-function mount(bindChartExport) {
+function mount(bindChartExport, shareCard) {
   const articles = [...document.querySelectorAll('article')];
   const selected = [articles[0].dataset.a, articles[0].dataset.b];
   const save = document.getElementById('save');
@@ -30,7 +30,9 @@ function mount(bindChartExport) {
     cells(article).forEach((button, i) => { button.onclick = () => { cell = i; render(); }; });
   }
   render();
-  bindChartExport(save, document.getElementById('notice'), () => {
+  const notice = document.getElementById('notice');
+  bindChartExport(document.getElementById('share'), notice, shareCard, { share: true });
+  bindChartExport(save, notice, () => {
     const article = articles.find(item => !item.hidden);
     const name = `婚恋合盘-${article.dataset.a}-${article.dataset.b}`.replaceAll(':', '');
     return { name, svg: article.querySelector('template').content.textContent };
